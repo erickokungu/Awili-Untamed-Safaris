@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://awiliuntamedsafaris.com/sitemap.xml
+Sitemap: https://www.awiliuntamedsafaris.com/sitemap.xml
