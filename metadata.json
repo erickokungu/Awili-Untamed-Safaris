@@ -1,0 +1,8 @@
+{
+  "name": "Awili Untamed Safaris",
+  "description": "Tailor-made private safaris across Kenya, Tanzania, Uganda, and Rwanda — wildlife expeditions, Great Migration tours, and gorilla trekking crafted with local expertise.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

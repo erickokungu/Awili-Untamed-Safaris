@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-safari-green: #3A4A2A;
+  --color-safari-dark: #2C3B1F;
+  --color-safari-brown: #8D6E63;
+  --color-golden-sand: #D4AF37;
+  --color-golden-light: #F0E6D2;
+  --color-leopard-brown: #8B6F47;
+  --color-leopard-dark: #6B4E2A;
+  --color-neutral-light: #FAF7F2;
+  --color-neutral-warm: #F2EDE3;
+  --color-neutral-dark: #3D2F1F;
+  --color-cta-orange: #D2691E;
+  --color-footer-dark: #182016;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-heading: "Poppins", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: var(--color-neutral-dark);
+    background-color: var(--color-neutral-light);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.045) translate3d(-0.6%, -0.4%, 0);
+  }
+}
+
+@keyframes kenBurnsAlt {
+  0% {
+    transform: scale(1.01) translate3d(0.4%, 0, 0);
+  }
+  100% {
+    transform: scale(1.055) translate3d(-0.3%, -0.6%, 0);
+  }
+}
+
+.hero-ken-burns {
+  animation: kenBurns 22s ease-out forwards;
+}
+
+.hero-ken-burns-alt {
+  animation: kenBurnsAlt 22s ease-out forwards;
+}
+
+@keyframes partnerMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.partner-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: partnerMarquee 32s linear infinite;
+}
+
+.partner-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ken-burns,
+  .hero-ken-burns-alt,
+  .partner-marquee-track {
+    animation: none;
+  }
+}

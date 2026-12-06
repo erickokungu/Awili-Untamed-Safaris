@@ -1,0 +1,269 @@
+import { useState, useEffect, useRef } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+import { HERO_SLIDES } from '../data/safaris';
+import { SafeImage } from './SafeImage';
+
+interface HeroSlideshowProps {
+  onExplorePackages: () => void;
+  onPlanConsultation: () => void;
+}
+
+const HERO_LINE_TWO_WORDS = ['Beyond', 'the', 'Ordinary'];
+
+export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSlideshowProps) {
+  const [current, setCurrent] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const easeOutExpo: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setCurrent((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const goPrev = () => {
+    setCurrent((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  };
+
+  const goNext = () => {
+    setCurrent((prev) => (prev + 1) % HERO_SLIDES.length);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(deltaX) > 45) {
+      if (deltaX < 0) goNext();
+      else goPrev();
+    }
+  };
+
+  return (
+    <section
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="relative min-h-[600px] h-[92svh] sm:h-screen max-h-[960px] overflow-hidden bg-[#1b2516] select-none"
+      aria-label="East Africa Safari Showcase"
+    >
+      {/* Ken Burns Slideshow */}
+      <div className="absolute inset-0">
+        {HERO_SLIDES.map((slide, index) => {
+          const isActive = index === current;
+          return (
+            <div
+              key={slide.id}
+              className={`absolute inset-0 transition-opacity duration-[1200ms] ease-in-out ${
+                isActive ? 'opacity-100 z-[1]' : 'opacity-0 z-0'
+              }`}
+            >
+              <SafeImage
+                src={slide.image}
+                alt={slide.alt}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                className={`w-full h-full object-cover ${slide.objectPosition ?? 'object-center'} ${
+                  isActive
+                    ? index % 2 === 0
+                      ? 'hero-ken-burns'
+                      : 'hero-ken-burns-alt'
+                    : ''
+                }`}
+              />
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Layered Cinematic Overlays + Dark Contrast Scrim */}
+      <div
+        className="absolute inset-0 z-[2] pointer-events-none bg-black/50"
+      />
+      <div
+        className="absolute inset-0 z-[3] pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(0,0,0,0.32) 0%, transparent 32%, rgba(0,0,0,0.38) 68%, rgba(44,59,31,0.92) 100%)',
+        }}
+      />
+
+      {/* Left/Right Navigation Arrows */}
+      <button
+        type="button"
+        onClick={goPrev}
+        aria-label="Previous slide"
+        className="hidden sm:flex absolute left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 items-center justify-center rounded-full bg-black/30 hover:bg-black/55 text-white/90 border border-white/20 backdrop-blur-sm transition-all cursor-pointer"
+      >
+        <ChevronLeft className="w-5 h-5" />
+      </button>
+      <button
+        type="button"
+        onClick={goNext}
+        aria-label="Next slide"
+        className="hidden sm:flex absolute right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 items-center justify-center rounded-full bg-black/30 hover:bg-black/55 text-white/90 border border-white/20 backdrop-blur-sm transition-all cursor-pointer"
+      >
+        <ChevronRight className="w-5 h-5" />
+      </button>
+
+      {/* Hero Editorial Copy */}
+      <div className="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-10 flex items-end pb-20 sm:items-center sm:pb-0">
+        <div className="max-w-3xl pt-20 sm:pt-28">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.75, ease: easeOutExpo }}
+            className="relative inline-block pl-12 mb-4 sm:mb-6 text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-white"
+            style={{ textShadow: '0 2px 10px rgba(0,0,0,0.6)' }}
+          >
+            <motion.span
+              initial={shouldReduceMotion ? false : { scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.7, delay: 0.08, ease: easeOutExpo }}
+              className="absolute left-0 top-1/2 w-9 h-px bg-white/90 origin-left"
+              aria-hidden="true"
+            />
+            Private journeys through East Africa
+          </motion.div>
+
+          <h1
+            className="text-white font-medium tracking-[-0.04em] leading-[0.9] sm:leading-[0.88] mb-5 sm:mb-7"
+            style={{
+              fontFamily: 'var(--font-serif)',
+              fontSize: 'clamp(2.85rem, 10.5vw, 7.2rem)',
+              textShadow: '0 3px 16px rgba(0,0,0,0.52)',
+            }}
+          >
+            <span className="sr-only">Africa, Beyond the Ordinary</span>
+            <span aria-hidden="true" className="block pb-1.5">
+              <motion.span
+                initial={
+                  shouldReduceMotion
+                    ? false
+                    : { y: -56, opacity: 0 }
+                }
+                animate={{ y: 0, opacity: 1 }}
+                transition={{
+                  duration: 0.95,
+                  delay: 0.1,
+                  ease: easeOutExpo,
+                }}
+                className="inline-block"
+              >
+                Africa,
+              </motion.span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="flex flex-wrap gap-x-[0.26em] italic text-[#F1D39A]"
+              style={{ marginLeft: 'clamp(1.25rem, 7vw, 7.5rem)' }}
+            >
+              {HERO_LINE_TWO_WORDS.map((word, idx) => (
+                <span key={word} className="inline-block pb-2">
+                  <motion.span
+                    initial={
+                      shouldReduceMotion
+                        ? false
+                        : { y: -56, opacity: 0 }
+                    }
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{
+                      duration: 0.95,
+                      delay: 0.22 + idx * 0.09,
+                      ease: easeOutExpo,
+                    }}
+                    className="inline-block"
+                  >
+                    {word}
+                  </motion.span>
+                </span>
+              ))}
+            </span>
+          </h1>
+
+          <motion.p
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.42, ease: easeOutExpo }}
+            className="text-white/95 text-sm sm:text-lg leading-relaxed max-w-xl mb-6 sm:mb-9"
+            style={{
+              marginLeft: 'clamp(0rem, 7vw, 7.5rem)',
+              textShadow: '0 2px 10px rgba(0,0,0,0.6)',
+            }}
+          >
+            Thoughtfully crafted safaris across Kenya, Tanzania, Uganda and Rwanda — guided by
+            local knowledge, shaped around you.
+          </motion.p>
+
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.52, ease: easeOutExpo }}
+            className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-7"
+            style={{ marginLeft: 'clamp(0rem, 7vw, 7.5rem)' }}
+          >
+            <button
+              type="button"
+              onClick={onExplorePackages}
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full font-bold text-base text-white bg-gradient-to-r from-[#D2691E] to-[#D4AF37] hover:from-[#D4AF37] hover:to-[#D2691E] shadow-[0_6px_25px_rgba(210,105,30,0.38)] hover:-translate-y-0.5 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Begin Your Journey</span>
+              <ArrowRight className="w-5 h-5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={onPlanConsultation}
+              className="inline-flex items-center gap-2 text-white/90 hover:text-[#F1D39A] font-medium text-base border-b border-white/40 hover:border-[#F1D39A] pb-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Plan a Private Consultation</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Bottom Slide Indicators + Scroll Indicator */}
+      <div className="absolute bottom-6 left-0 right-0 z-20 max-w-7xl mx-auto px-6 sm:px-10 flex items-center justify-between">
+        <div className="flex items-center gap-1" role="tablist" aria-label="Hero slides">
+          {HERO_SLIDES.map((slide, idx) => (
+            <button
+              key={slide.id}
+              type="button"
+              role="tab"
+              aria-selected={idx === current}
+              aria-label={`Slide ${idx + 1}: ${slide.location}`}
+              onClick={() => setCurrent(idx)}
+              className="py-3 px-1 flex items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4AF37] rounded"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-all ${
+                  idx === current
+                    ? 'w-9 bg-[#D4AF37]'
+                    : 'w-2.5 bg-white/45 hover:bg-white/75'
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            document.getElementById('safaris')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }}
+          className="hidden md:inline-flex items-center gap-3 text-[11px] tracking-[0.22em] uppercase text-[#F0E6D2]/90 hover:text-[#F2D49B] transition-colors cursor-pointer py-2 px-1"
+        >
+          <span>{HERO_SLIDES[current].location}</span>
+          <span aria-hidden="true">·</span>
+          <span>Explore Safaris</span>
+        </button>
+      </div>
+    </section>
+  );
+}

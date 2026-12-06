@@ -1,0 +1,256 @@
+import { useEffect, useState } from 'react';
+import { AboutPage } from './components/AboutPage';
+import { CartDrawer, CartItem } from './components/CartDrawer';
+import { CinematicAndReviews } from './components/CinematicAndReviews';
+import { ContactPage } from './components/ContactPage';
+import { ContactSection } from './components/ContactSection';
+import { FaqSection } from './components/FaqSection';
+import { Footer } from './components/Footer';
+import { HeroSlideshow } from './components/HeroSlideshow';
+import { JournalPage } from './components/JournalPage';
+import { LegalDocType, LegalModal } from './components/LegalModal';
+import { ActivePage, CountryFilter, Navbar } from './components/Navbar';
+import { PackageDetailsPage } from './components/PackageDetailsPage';
+import { PackagesCatalog } from './components/PackagesCatalog';
+import { WhatsAppIcon } from './components/SocialIcons';
+import { StatsAndFeatured } from './components/StatsAndFeatured';
+import { WhyAwiliAndDestinations } from './components/WhyAwiliAndDestinations';
+import { SAFARI_PACKAGES, SafariPackage } from './data/safaris';
+
+export default function App() {
+  const [activePage, setActivePage] = useState<ActivePage>('home');
+  const [previousPage, setPreviousPage] = useState<ActivePage>('packages');
+  const [selectedCountry, setSelectedCountry] = useState<CountryFilter>('all');
+  const [selectedPackage, setSelectedPackage] = useState<SafariPackage | null>(null);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
+
+  useEffect(() => {
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (activePage === 'package-details' && selectedPackage) {
+      document.title = `${selectedPackage.title} ($${selectedPackage.price.toLocaleString()}) | Awili Untamed Safaris`;
+      metaDesc?.setAttribute('content', selectedPackage.shortDescription);
+      return;
+    }
+
+    const pageSeo: Record<Exclude<ActivePage, 'package-details'>, { title: string; desc: string }> = {
+      home: {
+        title: 'Awili Untamed Safaris | Private Kenya, Tanzania, Uganda & Rwanda Safaris',
+        desc: 'Private East Africa safaris crafted by local Nairobi specialists. Book Maasai Mara Great Migration tours, Nairobi National Park day trips, Amboseli, Serengeti, and Bwindi gorilla trekking.',
+      },
+      packages: {
+        title: 'East Africa Safari Packages (Kenya, Tanzania, Uganda & Rwanda) | Awili Untamed Safaris',
+        desc: 'Browse curated private 4x4 safari packages across Kenya, Tanzania, Uganda, and Rwanda with transparent group pricing and local naturalist guides.',
+      },
+      about: {
+        title: 'About Awili Untamed Safaris | Local Nairobi Safari Specialists',
+        desc: 'Meet Awili Untamed Safaris—licensed East Africa safari specialists crafting private wildlife and primate journeys across Kenya, Tanzania, Uganda, and Rwanda.',
+      },
+      journal: {
+        title: 'Safari Journal & East Africa Travel Guides | Awili Untamed Safaris',
+        desc: 'In-depth East Africa safari guides covering the Great Migration, Bwindi mountain gorilla trekking permits, and Amboseli vs. Maasai Mara planning.',
+      },
+      contact: {
+        title: 'Contact Awili Untamed Safaris | Plan Your Custom East Africa Safari',
+        desc: 'Contact our Nairobi safari specialists by form, email, or WhatsApp (+254 722 792 069) for a custom East Africa safari itinerary within 24 hours.',
+      },
+    };
+
+    if (activePage !== 'package-details') {
+      const seo = pageSeo[activePage];
+      document.title = seo.title;
+      metaDesc?.setAttribute('content', seo.desc);
+    }
+  }, [activePage, selectedPackage]);
+
+  const handleSelectPackage = (pkg: SafariPackage) => {
+    if (activePage !== 'package-details') {
+      setPreviousPage(activePage);
+    }
+    setSelectedPackage(pkg);
+    setActivePage('package-details');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavigate = (page: ActivePage, country?: CountryFilter, hash?: string) => {
+    setActivePage(page);
+    if (page !== 'package-details') {
+      setSelectedPackage(null);
+    }
+    if (country) {
+      setSelectedCountry(country);
+    } else if (page === 'packages' && !country) {
+      setSelectedCountry('all');
+    }
+
+    if (hash) {
+      window.setTimeout(() => {
+        const target = document.querySelector(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 80);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleBookPackage = (pkg: SafariPackage, guests = 2) => {
+    setCartItems((prev) => {
+      const existing = prev.find((item) => item.pkg.id === pkg.id);
+      if (existing) {
+        return prev.map((item) =>
+          item.pkg.id === pkg.id ? { ...item, guests } : item
+        );
+      }
+      return [
+        ...prev,
+        {
+          pkg,
+          guests,
+          travelDate: '',
+        },
+      ];
+    });
+    setCartOpen(true);
+  };
+
+  const handleUpdateGuests = (id: string, guests: number) => {
+    setCartItems((prev) =>
+      prev.map((item) => (item.pkg.id === id ? { ...item, guests } : item))
+    );
+  };
+
+  const handleUpdateDate = (id: string, travelDate: string) => {
+    setCartItems((prev) =>
+      prev.map((item) => (item.pkg.id === id ? { ...item, travelDate } : item))
+    );
+  };
+
+  const handleRemoveItem = (id: string) => {
+    setCartItems((prev) => prev.filter((item) => item.pkg.id !== id));
+  };
+
+  const scrollToContact = () => {
+    if (activePage !== 'home') {
+      handleNavigate('home', undefined, '#contact');
+    } else {
+      const el = document.getElementById('contact');
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#3D2F1F]">
+      <Navbar
+        activePage={activePage}
+        onNavigate={handleNavigate}
+        cartCount={cartItems.length}
+        onOpenCart={() => setCartOpen(true)}
+      />
+
+      <main className="flex-1">
+        {activePage === 'home' && (
+          <>
+            <HeroSlideshow
+              onExplorePackages={() => handleNavigate('packages', 'all')}
+              onPlanConsultation={scrollToContact}
+            />
+            <StatsAndFeatured
+              packages={SAFARI_PACKAGES}
+              onSelectPackage={handleSelectPackage}
+              onBookPackage={handleBookPackage}
+              onViewAllPackages={() => handleNavigate('packages', 'all')}
+            />
+            <WhyAwiliAndDestinations
+              onSelectDestination={(country) => handleNavigate('packages', country)}
+            />
+            <CinematicAndReviews
+              onBrowsePackages={() => handleNavigate('packages', 'all')}
+              onPlanConsultation={scrollToContact}
+            />
+            <FaqSection onContact={scrollToContact} />
+            <ContactSection />
+          </>
+        )}
+
+        {activePage === 'packages' && (
+          <>
+            <PackagesCatalog
+              packages={SAFARI_PACKAGES}
+              selectedCountry={selectedCountry}
+              onChangeCountry={setSelectedCountry}
+              onSelectPackage={handleSelectPackage}
+              onBookPackage={handleBookPackage}
+            />
+            <ContactSection />
+          </>
+        )}
+
+        {activePage === 'package-details' && selectedPackage && (
+          <>
+            <PackageDetailsPage
+              pkg={selectedPackage}
+              allPackages={SAFARI_PACKAGES}
+              onBack={() => handleNavigate(previousPage === 'package-details' ? 'packages' : previousPage)}
+              onSelectPackage={handleSelectPackage}
+              onBookPackage={handleBookPackage}
+            />
+            <ContactSection />
+          </>
+        )}
+
+        {activePage === 'about' && (
+          <>
+            <AboutPage
+              onExplorePackages={() => handleNavigate('packages', 'all')}
+              onContact={scrollToContact}
+            />
+            <ContactSection />
+          </>
+        )}
+
+        {activePage === 'journal' && (
+          <>
+            <JournalPage
+              onExplorePackages={() => handleNavigate('packages', 'all')}
+              onContact={() => handleNavigate('contact')}
+            />
+            <ContactSection />
+          </>
+        )}
+
+        {activePage === 'contact' && <ContactPage />}
+      </main>
+
+      <Footer onNavigate={handleNavigate} onOpenLegal={setLegalDoc} />
+
+      {/* Legal Policy & Terms Modal */}
+      <LegalModal docType={legalDoc} onClose={() => setLegalDoc(null)} />
+
+      {/* Trip Planner Cart Drawer */}
+      <CartDrawer
+        open={cartOpen}
+        items={cartItems}
+        onClose={() => setCartOpen(false)}
+        onUpdateGuests={handleUpdateGuests}
+        onUpdateDate={handleUpdateDate}
+        onRemoveItem={handleRemoveItem}
+        onClearCart={() => setCartItems([])}
+        onBrowsePackages={() => handleNavigate('packages', 'all')}
+      />
+
+      {/* Floating Real WhatsApp Chat Button */}
+      <a
+        href="https://wa.me/254722792069?text=Hi%20Awili%20Untamed%20Safaris%2C%20I%27m%20interested%20in%20your%20safari%20services"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Awili Untamed Safaris on WhatsApp"
+        className="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-[0_8px_28px_rgba(37,211,102,0.45)] ring-2 ring-white/85 flex items-center justify-center hover:scale-105 transition-all"
+      >
+        <WhatsAppIcon className="w-7 h-7" />
+      </a>
+    </div>
+  );
+}
