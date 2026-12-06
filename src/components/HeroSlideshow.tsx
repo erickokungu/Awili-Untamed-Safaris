@@ -13,6 +13,7 @@ const HERO_LINE_TWO_WORDS = ['Beyond', 'the', 'Ordinary'];
 
 export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSlideshowProps) {
   const [current, setCurrent] = useState(0);
+  const [mountedSlides, setMountedSlides] = useState<Set<number>>(() => new Set([0]));
   const touchStartX = useRef<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const easeOutExpo: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -22,6 +23,32 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
       setCurrent((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 4500);
     return () => window.clearInterval(timer);
+  }, []);
+
+  // Only mount current slide and preload next slide after initial paint so LCP isn't competing with 9 other images
+  useEffect(() => {
+    setMountedSlides((prev) => {
+      const nextIdx = (current + 1) % HERO_SLIDES.length;
+      if (prev.has(current) && prev.has(nextIdx)) return prev;
+      const updated = new Set(prev);
+      updated.add(current);
+      if (current > 0) {
+        updated.add(nextIdx);
+      }
+      return updated;
+    });
+  }, [current]);
+
+  useEffect(() => {
+    const preloadNext = window.setTimeout(() => {
+      setMountedSlides((prev) => {
+        if (prev.has(1)) return prev;
+        const updated = new Set(prev);
+        updated.add(1);
+        return updated;
+      });
+    }, 2200);
+    return () => window.clearTimeout(preloadNext);
   }, []);
 
   const goPrev = () => {
@@ -56,6 +83,7 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
       {/* Ken Burns Slideshow */}
       <div className="absolute inset-0">
         {HERO_SLIDES.map((slide, index) => {
+          if (!mountedSlides.has(index)) return null;
           const isActive = index === current;
           return (
             <div
@@ -66,8 +94,11 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
             >
               <SafeImage
                 src={slide.image}
+                mobileSrc={slide.mobileImage}
                 alt={slide.alt}
                 loading={index === 0 ? 'eager' : 'lazy'}
+                fetchPriority={index === 0 ? 'high' : 'low'}
+                decoding={index === 0 ? 'sync' : 'async'}
                 className={`w-full h-full object-cover ${slide.objectPosition ?? 'object-center'} ${
                   isActive
                     ? index % 2 === 0

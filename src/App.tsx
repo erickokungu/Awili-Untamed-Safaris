@@ -1,21 +1,57 @@
-import { useEffect, useState } from 'react';
-import { AboutPage } from './components/AboutPage';
-import { CartDrawer, CartItem } from './components/CartDrawer';
-import { CinematicAndReviews } from './components/CinematicAndReviews';
-import { ContactPage } from './components/ContactPage';
-import { ContactSection } from './components/ContactSection';
-import { FaqSection } from './components/FaqSection';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import type { CartItem } from './components/CartDrawer';
 import { Footer } from './components/Footer';
 import { HeroSlideshow } from './components/HeroSlideshow';
-import { JournalPage } from './components/JournalPage';
-import { LegalDocType, LegalModal } from './components/LegalModal';
+import type { LegalDocType } from './components/LegalModal';
 import { ActivePage, CountryFilter, Navbar } from './components/Navbar';
-import { PackageDetailsPage } from './components/PackageDetailsPage';
-import { PackagesCatalog } from './components/PackagesCatalog';
 import { WhatsAppIcon } from './components/SocialIcons';
 import { StatsAndFeatured } from './components/StatsAndFeatured';
-import { WhyAwiliAndDestinations } from './components/WhyAwiliAndDestinations';
 import { SAFARI_PACKAGES, SafariPackage } from './data/safaris';
+
+// Lazy-load below-the-fold homepage sections and secondary pages for fast initial FCP/LCP
+const WhyAwiliAndDestinations = lazy(() =>
+  import('./components/WhyAwiliAndDestinations').then((m) => ({
+    default: m.WhyAwiliAndDestinations,
+  }))
+);
+const CinematicAndReviews = lazy(() =>
+  import('./components/CinematicAndReviews').then((m) => ({ default: m.CinematicAndReviews }))
+);
+const FaqSection = lazy(() =>
+  import('./components/FaqSection').then((m) => ({ default: m.FaqSection }))
+);
+const ContactSection = lazy(() =>
+  import('./components/ContactSection').then((m) => ({ default: m.ContactSection }))
+);
+const PackagesCatalog = lazy(() =>
+  import('./components/PackagesCatalog').then((m) => ({ default: m.PackagesCatalog }))
+);
+const PackageDetailsPage = lazy(() =>
+  import('./components/PackageDetailsPage').then((m) => ({ default: m.PackageDetailsPage }))
+);
+const AboutPage = lazy(() =>
+  import('./components/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const JournalPage = lazy(() =>
+  import('./components/JournalPage').then((m) => ({ default: m.JournalPage }))
+);
+const ContactPage = lazy(() =>
+  import('./components/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const CartDrawer = lazy(() =>
+  import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer }))
+);
+const LegalModal = lazy(() =>
+  import('./components/LegalModal').then((m) => ({ default: m.LegalModal }))
+);
+
+function PageFallback() {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center bg-[#FAF7F2] pt-24">
+      <div className="w-8 h-8 rounded-full border-2 border-[#D2691E] border-t-transparent animate-spin" />
+    </div>
+  );
+}
 
 export default function App() {
   const [activePage, setActivePage] = useState<ActivePage>('home');
@@ -163,20 +199,22 @@ export default function App() {
               onBookPackage={handleBookPackage}
               onViewAllPackages={() => handleNavigate('packages', 'all')}
             />
-            <WhyAwiliAndDestinations
-              onSelectDestination={(country) => handleNavigate('packages', country)}
-            />
-            <CinematicAndReviews
-              onBrowsePackages={() => handleNavigate('packages', 'all')}
-              onPlanConsultation={scrollToContact}
-            />
-            <FaqSection onContact={scrollToContact} />
-            <ContactSection />
+            <Suspense fallback={null}>
+              <WhyAwiliAndDestinations
+                onSelectDestination={(country) => handleNavigate('packages', country)}
+              />
+              <CinematicAndReviews
+                onBrowsePackages={() => handleNavigate('packages', 'all')}
+                onPlanConsultation={scrollToContact}
+              />
+              <FaqSection onContact={scrollToContact} />
+              <ContactSection />
+            </Suspense>
           </>
         )}
 
         {activePage === 'packages' && (
-          <>
+          <Suspense fallback={<PageFallback />}>
             <PackagesCatalog
               packages={SAFARI_PACKAGES}
               selectedCountry={selectedCountry}
@@ -185,11 +223,11 @@ export default function App() {
               onBookPackage={handleBookPackage}
             />
             <ContactSection />
-          </>
+          </Suspense>
         )}
 
         {activePage === 'package-details' && selectedPackage && (
-          <>
+          <Suspense fallback={<PageFallback />}>
             <PackageDetailsPage
               pkg={selectedPackage}
               allPackages={SAFARI_PACKAGES}
@@ -198,48 +236,60 @@ export default function App() {
               onBookPackage={handleBookPackage}
             />
             <ContactSection />
-          </>
+          </Suspense>
         )}
 
         {activePage === 'about' && (
-          <>
+          <Suspense fallback={<PageFallback />}>
             <AboutPage
               onExplorePackages={() => handleNavigate('packages', 'all')}
               onContact={scrollToContact}
             />
             <ContactSection />
-          </>
+          </Suspense>
         )}
 
         {activePage === 'journal' && (
-          <>
+          <Suspense fallback={<PageFallback />}>
             <JournalPage
               onExplorePackages={() => handleNavigate('packages', 'all')}
               onContact={() => handleNavigate('contact')}
             />
             <ContactSection />
-          </>
+          </Suspense>
         )}
 
-        {activePage === 'contact' && <ContactPage />}
+        {activePage === 'contact' && (
+          <Suspense fallback={<PageFallback />}>
+            <ContactPage />
+          </Suspense>
+        )}
       </main>
 
       <Footer onNavigate={handleNavigate} onOpenLegal={setLegalDoc} />
 
       {/* Legal Policy & Terms Modal */}
-      <LegalModal docType={legalDoc} onClose={() => setLegalDoc(null)} />
+      {legalDoc && (
+        <Suspense fallback={null}>
+          <LegalModal docType={legalDoc} onClose={() => setLegalDoc(null)} />
+        </Suspense>
+      )}
 
       {/* Trip Planner Cart Drawer */}
-      <CartDrawer
-        open={cartOpen}
-        items={cartItems}
-        onClose={() => setCartOpen(false)}
-        onUpdateGuests={handleUpdateGuests}
-        onUpdateDate={handleUpdateDate}
-        onRemoveItem={handleRemoveItem}
-        onClearCart={() => setCartItems([])}
-        onBrowsePackages={() => handleNavigate('packages', 'all')}
-      />
+      {(cartOpen || cartItems.length > 0) && (
+        <Suspense fallback={null}>
+          <CartDrawer
+            open={cartOpen}
+            items={cartItems}
+            onClose={() => setCartOpen(false)}
+            onUpdateGuests={handleUpdateGuests}
+            onUpdateDate={handleUpdateDate}
+            onRemoveItem={handleRemoveItem}
+            onClearCart={() => setCartItems([])}
+            onBrowsePackages={() => handleNavigate('packages', 'all')}
+          />
+        </Suspense>
+      )}
 
       {/* Floating Real WhatsApp Chat Button */}
       <a

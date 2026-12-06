@@ -3,17 +3,23 @@ import { Compass } from 'lucide-react';
 
 interface SafeImageProps {
   src: string;
+  mobileSrc?: string;
   alt: string;
   className?: string;
   loading?: 'lazy' | 'eager';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  decoding?: 'sync' | 'async' | 'auto';
   fallbackTitle?: string;
 }
 
 export function SafeImage({
   src,
+  mobileSrc,
   alt,
   className = '',
   loading = 'lazy',
+  fetchPriority,
+  decoding = 'async',
   fallbackTitle,
 }: SafeImageProps) {
   const [hasError, setHasError] = useState(false);
@@ -33,14 +39,27 @@ export function SafeImage({
     );
   }
 
-  return (
+  const imgEl = (
     <img
       src={src}
       alt={alt}
       loading={loading}
+      decoding={decoding}
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
     />
   );
+
+  if (mobileSrc) {
+    return (
+      <picture className="block w-full h-full">
+        <source media="(max-width: 767px)" srcSet={mobileSrc} type="image/webp" />
+        {imgEl}
+      </picture>
+    );
+  }
+
+  return imgEl;
 }

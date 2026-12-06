@@ -36,6 +36,7 @@ export interface SafariPackage {
 export interface HeroSlide {
   id: string;
   image: string;
+  mobileImage?: string;
   alt: string;
   location: string;
   objectPosition?: string;
@@ -78,87 +79,88 @@ export interface JournalArticle {
 }
 
 export const IMAGES = {
-  maraSunset: '/src/assets/images/hero_masai_mara_sunset_1794821092493.jpg',
-  serengetiMigration: '/src/assets/images/hero_serengeti_migration_1794821092428.jpg',
-  amboseliKilimanjaro: '/src/assets/images/hero_amboseli_kilimanjaro_1794821093363.jpg',
-  leopardAcacia: '/src/assets/images/hero_leopard_acacia_1794821095245.jpg',
-  kenyaMara: '/src/assets/images/dest_kenya_mara_1794821095525.jpg',
-  tanzaniaSerengeti: '/src/assets/images/dest_tanzania_serengeti_1794821094406.jpg',
-  ugandaGorilla: '/src/assets/images/dest_uganda_gorilla_1794821096401.jpg',
-  rwandaVolcanoes: '/src/assets/images/dest_rwanda_volcanoes_1794821096961.jpg',
-  lakeNakuru: '/src/assets/images/safari_lake_nakuru_1794821096290.jpg',
-  dianiBeach: '/src/assets/images/safari_diani_beach_1794821096830.jpg',
-  luxuryCamp: '/src/assets/images/safari_luxury_camp_1794821097317.jpg',
-  hotAirBalloon: '/src/assets/images/safari_hot_air_balloon_1794823896374.jpg',
-  lionPride: '/src/assets/images/wildlife_lion_pride_savannah_1796467159472.jpg',
-  cheetahMara: '/src/assets/images/wildlife_cheetah_mara_1796467159396.jpg',
-  blackRhinoNakuru: '/src/assets/images/wildlife_black_rhino_nakuru_1796467160424.jpg',
-  elephantAmboseli: '/src/assets/images/wildlife_elephant_family_amboseli_1796467161287.jpg',
-  gorillaBwindi: '/src/assets/images/wildlife_mountain_gorilla_bwindi_1796467162970.jpg',
-  giraffeSamburu: '/src/assets/images/wildlife_giraffe_samburu_1796467162693.jpg',
-  nairobiNationalPark: '/src/assets/images/safari_nairobi_national_park.jpg',
+  maraSunset: '/src/assets/images/hero_masai_mara_sunset_1794821092493.webp',
+  serengetiMigration: '/src/assets/images/hero_serengeti_migration_1794821092428.webp',
+  amboseliKilimanjaro: '/src/assets/images/hero_amboseli_kilimanjaro_1794821093363.webp',
+  leopardAcacia: '/src/assets/images/hero_leopard_acacia_1794821095245.webp',
+  kenyaMara: '/src/assets/images/dest_kenya_mara_1794821095525.webp',
+  tanzaniaSerengeti: '/src/assets/images/dest_tanzania_serengeti_1794821094406.webp',
+  ugandaGorilla: '/src/assets/images/dest_uganda_gorilla_1794821096401.webp',
+  rwandaVolcanoes: '/src/assets/images/dest_rwanda_volcanoes_1794821096961.webp',
+  lakeNakuru: '/src/assets/images/safari_lake_nakuru_1794821096290.webp',
+  dianiBeach: '/src/assets/images/safari_diani_beach_1794821096830.webp',
+  luxuryCamp: '/src/assets/images/safari_luxury_camp_1794821097317.webp',
+  hotAirBalloon: '/src/assets/images/safari_hot_air_balloon_1794823896374.webp',
+  lionPride: '/src/assets/images/wildlife_lion_pride_savannah_1796467159472.webp',
+  cheetahMara: '/src/assets/images/wildlife_cheetah_mara_1796467159396.webp',
+  blackRhinoNakuru: '/src/assets/images/wildlife_black_rhino_nakuru_1796467160424.webp',
+  elephantAmboseli: '/src/assets/images/wildlife_elephant_family_amboseli_1796467161287.webp',
+  gorillaBwindi: '/src/assets/images/wildlife_mountain_gorilla_bwindi_1796467162970.webp',
+  giraffeSamburu: '/src/assets/images/wildlife_giraffe_samburu_1796467162693.webp',
+  nairobiNationalPark: '/src/assets/images/safari_nairobi_national_park.webp',
 };
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-1',
-    image: '/src/assets/hero/01_leopard_acacia_dusk.jpg',
+    image: '/src/assets/hero/01_leopard_acacia_dusk.webp',
+    mobileImage: '/src/assets/hero/01_leopard_acacia_dusk_mobile.webp',
     alt: 'Leopard resting on an acacia branch at dusk in East Africa',
     location: 'Samburu & Laikipia, Kenya',
     objectPosition: 'object-[26%_center] sm:object-center',
   },
   {
     id: 'slide-2',
-    image: '/src/assets/hero/02_cruiser_interior.jpeg',
+    image: '/src/assets/hero/02_cruiser_interior.webp',
     alt: 'Smiling travelers and guide inside a custom pop-top 4x4 safari Land Cruiser',
     location: 'East Africa Safari Fleet',
   },
   {
     id: 'slide-3',
-    image: '/src/assets/hero/03_amboseli_kilimanjaro.jpg',
+    image: '/src/assets/hero/03_amboseli_kilimanjaro.webp',
     alt: 'Bull elephant walking in Amboseli beneath snow-capped Mount Kilimanjaro',
     location: 'Amboseli, Kenya',
   },
   {
     id: 'slide-5',
-    image: '/src/assets/hero/05_maasai_guides_sunset.jpg',
+    image: '/src/assets/hero/05_maasai_guides_sunset.webp',
     alt: 'Maasai guides silhouetted against a golden East African sunset',
     location: 'Maasai Mara, Kenya',
   },
   {
     id: 'slide-6',
-    image: '/src/assets/hero/06_luxury_safari_suite.jpg',
+    image: '/src/assets/hero/06_luxury_safari_suite.webp',
     alt: 'Open-air canopy luxury safari suite overlooking the savannah horizon',
     location: 'Luxury Safari Lodges, East Africa',
   },
   {
     id: 'slide-7',
-    image: '/src/assets/hero/07_4x4_popup_sunset.jpeg',
+    image: '/src/assets/hero/07_4x4_popup_sunset.webp',
     alt: 'Guests and guide enjoying a golden-hour game drive from the pop-up roof of a 4x4 safari Land Cruiser',
     location: 'Private 4x4 Game Drives, Kenya',
     objectPosition: 'object-[center_42%]',
   },
   {
     id: 'slide-8',
-    image: '/src/assets/hero/08_guided_giraffe_walk.jpeg',
+    image: '/src/assets/hero/08_guided_giraffe_walk.webp',
     alt: 'Guided walking safari approaching a herd of giraffes among acacia trees',
     location: 'Guided Bush Walks, Kenya',
   },
   {
     id: 'slide-9',
-    image: '/src/assets/hero/09_maasai_mara_elephants_sunset.jpg',
+    image: '/src/assets/hero/09_maasai_mara_elephants_sunset.webp',
     alt: 'Elephants crossing the Maasai Mara savannah at golden sunset',
     location: 'Maasai Mara, Kenya',
   },
   {
     id: 'slide-10',
-    image: '/src/assets/hero/10_serengeti_migration.jpg',
+    image: '/src/assets/hero/10_serengeti_migration.webp',
     alt: 'Great Migration wildebeest and zebra herds across the Serengeti at sunrise',
     location: 'Serengeti Plains, Tanzania',
   },
   {
     id: 'slide-11',
-    image: '/src/assets/hero/11_lake_nakuru_rhino.jpg',
+    image: '/src/assets/hero/11_lake_nakuru_rhino.webp',
     alt: 'White rhino with pelicans and pink flamingos along the Lake Nakuru shoreline',
     location: 'Lake Nakuru National Park, Kenya',
   },
