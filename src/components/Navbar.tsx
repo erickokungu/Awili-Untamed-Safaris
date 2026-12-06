@@ -2,7 +2,15 @@ import { useState, useEffect, useRef } from 'react';
 import { ChevronDown, Menu, ShoppingBag, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 
-export type ActivePage = 'home' | 'packages' | 'package-details' | 'about' | 'journal' | 'contact';
+export type ActivePage =
+  | 'home'
+  | 'packages'
+  | 'package-details'
+  | 'about'
+  | 'journal'
+  | 'contact'
+  | 'privacy'
+  | 'terms';
 export type CountryFilter = 'all' | 'kenya' | 'tanzania' | 'uganda' | 'rwanda';
 
 interface NavbarProps {

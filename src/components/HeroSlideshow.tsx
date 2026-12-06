@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
 import { HERO_SLIDES } from '../data/safaris';
 import { SafeImage } from './SafeImage';
 
@@ -15,8 +14,6 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
   const [current, setCurrent] = useState(0);
   const [mountedSlides, setMountedSlides] = useState<Set<number>>(() => new Set([0]));
   const touchStartX = useRef<number | null>(null);
-  const shouldReduceMotion = useReducedMotion();
-  const easeOutExpo: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -145,22 +142,16 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
       {/* Hero Editorial Copy */}
       <div className="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-10 flex items-end pb-20 sm:items-center sm:pb-0">
         <div className="max-w-3xl pt-20 sm:pt-28">
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.75, ease: easeOutExpo }}
-            className="relative inline-block pl-12 mb-4 sm:mb-6 text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-white"
+          <div
+            className="hero-eyebrow relative inline-block pl-12 mb-4 sm:mb-6 text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-white"
             style={{ textShadow: '0 2px 10px rgba(0,0,0,0.6)' }}
           >
-            <motion.span
-              initial={shouldReduceMotion ? false : { scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.7, delay: 0.08, ease: easeOutExpo }}
-              className="absolute left-0 top-1/2 w-9 h-px bg-white/90 origin-left"
+            <span
+              className="absolute left-0 top-1/2 w-9 h-px bg-white/90"
               aria-hidden="true"
             />
             Private journeys through East Africa
-          </motion.div>
+          </div>
 
           <h1
             className="text-white font-medium tracking-[-0.04em] leading-[0.9] sm:leading-[0.88] mb-5 sm:mb-7"
@@ -172,22 +163,12 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
           >
             <span className="sr-only">Africa, Beyond the Ordinary</span>
             <span aria-hidden="true" className="block pb-1.5">
-              <motion.span
-                initial={
-                  shouldReduceMotion
-                    ? false
-                    : { y: -56, opacity: 0 }
-                }
-                animate={{ y: 0, opacity: 1 }}
-                transition={{
-                  duration: 0.95,
-                  delay: 0.1,
-                  ease: easeOutExpo,
-                }}
-                className="inline-block"
+              <span
+                className="hero-drop inline-block"
+                style={{ animationDelay: '0.08s' }}
               >
                 Africa,
-              </motion.span>
+              </span>
             </span>
             <span
               aria-hidden="true"
@@ -196,47 +177,35 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
             >
               {HERO_LINE_TWO_WORDS.map((word, idx) => (
                 <span key={word} className="inline-block pb-2">
-                  <motion.span
-                    initial={
-                      shouldReduceMotion
-                        ? false
-                        : { y: -56, opacity: 0 }
-                    }
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{
-                      duration: 0.95,
-                      delay: 0.22 + idx * 0.09,
-                      ease: easeOutExpo,
-                    }}
-                    className="inline-block"
+                  <span
+                    className="hero-drop inline-block"
+                    style={{ animationDelay: `${0.18 + idx * 0.08}s` }}
                   >
                     {word}
-                  </motion.span>
+                  </span>
                 </span>
               ))}
             </span>
           </h1>
 
-          <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.42, ease: easeOutExpo }}
-            className="text-white/95 text-sm sm:text-lg leading-relaxed max-w-xl mb-6 sm:mb-9"
+          <p
+            className="hero-fade-up text-white/95 text-sm sm:text-lg leading-relaxed max-w-xl mb-6 sm:mb-9"
             style={{
               marginLeft: 'clamp(0rem, 7vw, 7.5rem)',
               textShadow: '0 2px 10px rgba(0,0,0,0.6)',
+              animationDelay: '0.35s',
             }}
           >
             Thoughtfully crafted safaris across Kenya, Tanzania, Uganda and Rwanda — guided by
             local knowledge, shaped around you.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.52, ease: easeOutExpo }}
-            className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-7"
-            style={{ marginLeft: 'clamp(0rem, 7vw, 7.5rem)' }}
+          <div
+            className="hero-fade-up flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-7"
+            style={{
+              marginLeft: 'clamp(0rem, 7vw, 7.5rem)',
+              animationDelay: '0.45s',
+            }}
           >
             <button
               type="button"
@@ -255,7 +224,7 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
               <span>Plan a Private Consultation</span>
               <ArrowRight className="w-4 h-4" />
             </button>
-          </motion.div>
+          </div>
         </div>
       </div>
 

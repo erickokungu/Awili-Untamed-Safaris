@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import type { CartItem } from './components/CartDrawer';
 import { Footer } from './components/Footer';
 import { HeroSlideshow } from './components/HeroSlideshow';
-import type { LegalDocType } from './components/LegalModal';
 import { ActivePage, CountryFilter, Navbar } from './components/Navbar';
 import { WhatsAppIcon } from './components/SocialIcons';
 import { StatsAndFeatured } from './components/StatsAndFeatured';
@@ -41,8 +40,8 @@ const ContactPage = lazy(() =>
 const CartDrawer = lazy(() =>
   import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer }))
 );
-const LegalModal = lazy(() =>
-  import('./components/LegalModal').then((m) => ({ default: m.LegalModal }))
+const LegalPage = lazy(() =>
+  import('./components/LegalPage').then((m) => ({ default: m.LegalPage }))
 );
 
 function PageFallback() {
@@ -60,7 +59,6 @@ export default function App() {
   const [selectedPackage, setSelectedPackage] = useState<SafariPackage | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
 
   useEffect(() => {
     const metaDesc = document.querySelector('meta[name="description"]');
@@ -90,6 +88,14 @@ export default function App() {
       contact: {
         title: 'Contact Awili Untamed Safaris | Plan Your Custom East Africa Safari',
         desc: 'Contact our Nairobi safari specialists by form, email, or WhatsApp (+254 722 792 069) for a custom East Africa safari itinerary within 24 hours.',
+      },
+      privacy: {
+        title: 'Privacy Policy | Awili Untamed Safaris',
+        desc: 'Learn how Awili Untamed Safaris protects your personal travel inquiry and safari booking information.',
+      },
+      terms: {
+        title: 'Booking Terms & Conditions | Awili Untamed Safaris',
+        desc: 'Read Awili Untamed Safaris booking terms covering deposits, gorilla permits, cancellations, rescheduling, and travel insurance.',
       },
     };
 
@@ -264,16 +270,20 @@ export default function App() {
             <ContactPage />
           </Suspense>
         )}
+
+        {(activePage === 'privacy' || activePage === 'terms') && (
+          <Suspense fallback={<PageFallback />}>
+            <LegalPage
+              docType={activePage}
+              onSwitchDoc={(doc) => handleNavigate(doc)}
+              onBack={() => handleNavigate('home')}
+              onContact={() => handleNavigate('contact')}
+            />
+          </Suspense>
+        )}
       </main>
 
-      <Footer onNavigate={handleNavigate} onOpenLegal={setLegalDoc} />
-
-      {/* Legal Policy & Terms Modal */}
-      {legalDoc && (
-        <Suspense fallback={null}>
-          <LegalModal docType={legalDoc} onClose={() => setLegalDoc(null)} />
-        </Suspense>
-      )}
+      <Footer onNavigate={handleNavigate} />
 
       {/* Trip Planner Cart Drawer */}
       {(cartOpen || cartItems.length > 0) && (

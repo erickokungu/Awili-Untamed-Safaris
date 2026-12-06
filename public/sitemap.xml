@@ -3,129 +3,141 @@
   <!-- Core Pages -->
   <url>
     <loc>https://www.awiliuntamedsafaris.com/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.awiliuntamedsafaris.com/packages</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.awiliuntamedsafaris.com/packages/kenya</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.awiliuntamedsafaris.com/packages/tanzania</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.awiliuntamedsafaris.com/packages/uganda</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.awiliuntamedsafaris.com/packages/rwanda</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.awiliuntamedsafaris.com/about</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.awiliuntamedsafaris.com/journal</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.awiliuntamedsafaris.com/contact</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.awiliuntamedsafaris.com/privacy-policy</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.awiliuntamedsafaris.com/booking-terms</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
 
-  <!-- Safari Packages -->
+  <!-- Safari Packages (SEO-Friendly Slugs) -->
   <url>
-    <loc>https://www.awiliuntamedsafaris.com/packages/awili-nairobi-01</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://www.awiliuntamedsafaris.com/packages/nairobi-national-park-wildlife-safari</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.awiliuntamedsafaris.com/packages/awili-001</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://www.awiliuntamedsafaris.com/packages/6-day-maasai-mara-lake-naivasha-amboseli-safari</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.awiliuntamedsafaris.com/packages/awili-002</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://www.awiliuntamedsafaris.com/packages/serengeti-great-migration-ngorongoro-crater</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.awiliuntamedsafaris.com/packages/awili-003</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://www.awiliuntamedsafaris.com/packages/uganda-bwindi-gorilla-trekking-adventure</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.awiliuntamedsafaris.com/packages/awili-004</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://www.awiliuntamedsafaris.com/packages/amboseli-tsavo-red-elephants-skyflight-safari</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.awiliuntamedsafaris.com/packages/awili-005</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://www.awiliuntamedsafaris.com/packages/lake-nakuru-flamingo-rhino-sanctuary</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.awiliuntamedsafaris.com/packages/awili-balloon-02</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://www.awiliuntamedsafaris.com/packages/maasai-mara-sunrise-skyflight-champagne-breakfast</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.awiliuntamedsafaris.com/packages/awili-006</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://www.awiliuntamedsafaris.com/packages/3-day-akagera-wildlife-rwanda-volcanoes-escape</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.awiliuntamedsafaris.com/packages/awili-007</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://www.awiliuntamedsafaris.com/packages/13-day-kenya-wildlife-diani-beach-escape</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.awiliuntamedsafaris.com/packages/awili-008</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://www.awiliuntamedsafaris.com/packages/8-day-maasai-mara-serengeti-cross-border-luxury</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.awiliuntamedsafaris.com/packages/awili-009</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://www.awiliuntamedsafaris.com/packages/4-day-samburu-wild-frontier-leopard-tracking</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.awiliuntamedsafaris.com/packages/awili-010</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://www.awiliuntamedsafaris.com/packages/10-day-uganda-grand-primate-savannah-explorer</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -133,19 +145,19 @@
   <!-- Journal / Field Guide Articles -->
   <url>
     <loc>https://www.awiliuntamedsafaris.com/journal/when-to-witness-the-great-migration-month-by-month</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.awiliuntamedsafaris.com/journal/mountain-gorilla-trekking-bwindi-volcanoes-guide</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.awiliuntamedsafaris.com/journal/amboseli-vs-maasai-mara-first-kenya-safari</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

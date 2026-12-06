@@ -1,15 +1,13 @@
 import { ArrowUpRight } from 'lucide-react';
 import { BrandMark } from './BrandMark';
-import { LegalDocType } from './LegalModal';
 import { ActivePage, CountryFilter } from './Navbar';
 import { SOCIAL_HANDLES, SocialPlatformIcon, WhatsAppIcon } from './SocialIcons';
 
 interface FooterProps {
   onNavigate: (page: ActivePage, country?: CountryFilter, hash?: string) => void;
-  onOpenLegal: (doc: LegalDocType) => void;
 }
 
-export function Footer({ onNavigate, onOpenLegal }: FooterProps) {
+export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="bg-[#182016] text-[#F6F1E6] pt-16 pb-8 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
@@ -213,14 +211,14 @@ export function Footer({ onNavigate, onOpenLegal }: FooterProps) {
           <div className="flex flex-wrap items-center gap-5">
             <button
               type="button"
-              onClick={() => onOpenLegal('privacy')}
+              onClick={() => onNavigate('privacy')}
               className="hover:text-white transition-colors cursor-pointer"
             >
               Privacy Policy
             </button>
             <button
               type="button"
-              onClick={() => onOpenLegal('terms')}
+              onClick={() => onNavigate('terms')}
               className="hover:text-white transition-colors cursor-pointer"
             >
               Booking Terms

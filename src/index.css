@@ -77,10 +77,63 @@
   animation-play-state: paused;
 }
 
+@keyframes heroDropIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -48px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroSlideRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-drop {
+  opacity: 0;
+  animation: heroDropIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-eyebrow {
+  opacity: 0;
+  animation: heroSlideRight 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-fade-up {
+  opacity: 0;
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-ken-burns,
   .hero-ken-burns-alt,
-  .partner-marquee-track {
+  .partner-marquee-track,
+  .hero-drop,
+  .hero-eyebrow,
+  .hero-fade-up {
     animation: none;
+    opacity: 1;
+    transform: none;
   }
 }
