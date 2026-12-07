@@ -90,6 +90,7 @@ export const IMAGES = {
   kenyaMara: cld('awili/images/dest_kenya_mara_1794821095525', 1600, 'best'),
   tanzaniaSerengeti: cld('awili/images/dest_tanzania_serengeti_1794821094406', 1600, 'best'),
   ugandaGorilla: cld('awili/images/dest_uganda_gorilla_1794821096401', 1600, 'best'),
+  ugandaChimpanzee: cld('awili/images/safari_uganda_kibale_chimpanzee', 1600, 'best'),
   rwandaVolcanoes: cld('awili/images/dest_rwanda_volcanoes_1794821096961', 1600, 'best'),
   lakeNakuru: cld('awili/images/safari_lake_nakuru_1794821096290', 1600, 'best'),
   dianiBeach: cld('awili/images/safari_diani_beach_1794821096830', 1600, 'best'),
@@ -1088,7 +1089,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Entebbe airport pickup & drop-off',
     ],
     excludes: ['International flights & Uganda visa', 'Tips & personal laundry'],
-    image: IMAGES.ugandaGorilla,
+    image: IMAGES.ugandaChimpanzee,
     isFeatured: false,
     itinerary: [
       {
