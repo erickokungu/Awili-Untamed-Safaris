@@ -108,7 +108,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-1',
     image: cld('awili/hero/01_leopard_acacia_dusk', 1440),
-    mobileImage: cld('awili/hero/01_leopard_acacia_dusk', 720),
+    mobileImage: 'https://res.cloudinary.com/i8j3uh9x/image/upload/f_auto,q_auto:eco,c_limit,w_640/awili/hero/01_leopard_acacia_dusk',
     alt: 'Leopard resting on an acacia branch at dusk in East Africa',
     location: 'Samburu & Laikipia, Kenya',
     objectPosition: 'object-[26%_center] sm:object-center',

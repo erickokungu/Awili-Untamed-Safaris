@@ -68,7 +68,7 @@ export function FaqSection({ onContact }: FaqSectionProps) {
     <section id="faq" className="px-4 sm:px-6 py-16 md:py-24 bg-[#FAF7F2]">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12 max-w-2xl mx-auto">
-          <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#B85414] mb-3">
+          <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#9A430D] mb-3">
             Traveler Planning Guide
           </div>
           <h2
@@ -97,7 +97,7 @@ export function FaqSection({ onContact }: FaqSectionProps) {
                   type="button"
                   onClick={() => toggleItem(item.id)}
                   aria-expanded={isOpen}
-                  aria-controls={`faq-panel-${item.id}`}
+                  aria-controls={isOpen ? `faq-panel-${item.id}` : undefined}
                   className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
                 >
                   <span
@@ -143,7 +143,7 @@ export function FaqSection({ onContact }: FaqSectionProps) {
               href="https://wa.me/254722792069?text=Hi%20Awili%20Untamed%20Safaris%2C%20I%20have%20a%20question%20about%20planning%20my%20safari."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold transition-colors"
             >
               <WhatsAppIcon className="w-4 h-4" />
               <span>Chat on WhatsApp</span>
