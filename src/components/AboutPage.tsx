@@ -9,7 +9,7 @@ interface AboutPageProps {
 
 export function AboutPage({ onExplorePackages, onContact }: AboutPageProps) {
   return (
-    <div className="pt-[70px] bg-[#FAF7F2]">
+    <div className="pt-[70px] bg-[#FAF7F2] overflow-x-clip">
       {/* Hero Banner */}
       <section className="relative min-h-[380px] md:min-h-[440px] flex items-center justify-center overflow-hidden bg-[#1b2516] px-6 py-20">
         <div className="absolute inset-0">
@@ -46,9 +46,9 @@ export function AboutPage({ onExplorePackages, onContact }: AboutPageProps) {
       </section>
 
       {/* Narrative Split */}
-      <section className="px-4 sm:px-6 py-16 md:py-24 max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-stretch">
-          <div className="rounded-3xl overflow-hidden shadow-xl aspect-[4/3] lg:aspect-auto lg:h-full min-h-[320px]">
+      <section className="px-4 sm:px-6 py-14 md:py-24 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-stretch">
+          <div className="w-full min-w-0 rounded-3xl overflow-hidden shadow-xl aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[360px]">
             <SafeImage
               src={IMAGES.luxuryCamp}
               alt="Awili Untamed Safaris private camp deck overlooking the savannah"
@@ -56,12 +56,12 @@ export function AboutPage({ onExplorePackages, onContact }: AboutPageProps) {
             />
           </div>
 
-          <div className="space-y-5 flex flex-col justify-center">
-            <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#B85414]">
+          <div className="min-w-0 space-y-5 flex flex-col justify-center">
+            <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#9A430D]">
               About Us
             </div>
             <h2
-              className="text-3xl sm:text-4xl font-bold text-[#2C3B1F] leading-tight"
+              className="text-2xl sm:text-4xl font-bold text-[#2C3B1F] leading-tight"
               style={{ fontFamily: 'var(--font-heading)' }}
             >
               Experiences That Create Memories to Last a Lifetime
@@ -82,11 +82,11 @@ export function AboutPage({ onExplorePackages, onContact }: AboutPageProps) {
               memories to last a lifetime.
             </p>
 
-            <div className="pt-3 flex flex-wrap gap-4">
+            <div className="pt-3 flex flex-wrap gap-3.5 sm:gap-4">
               <button
                 type="button"
                 onClick={onExplorePackages}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-white bg-gradient-to-r from-[#D2691E] to-[#D4AF37] hover:shadow-lg transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-[#182016] bg-gradient-to-r from-[#D4AF37] to-[#E8C868] hover:shadow-lg transition-all cursor-pointer"
               >
                 <span>Explore Safaris</span>
                 <ArrowRight className="w-4 h-4" />

@@ -101,29 +101,29 @@ export function Navbar({ activePage, onNavigate, cartCount, onOpenCart }: Navbar
         }`}
       >
       <div
-        className={`max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-6 transition-all duration-300 ${
-          isOverHero ? 'h-[82px]' : 'h-[70px]'
+        className={`max-w-7xl mx-auto px-3.5 sm:px-6 flex items-center justify-between gap-2 sm:gap-6 transition-all duration-300 ${
+          isOverHero ? 'h-[76px] sm:h-[82px]' : 'h-[70px]'
         }`}
       >
         {/* Zone 1: Brand Mark */}
         <button
           type="button"
           onClick={() => handleLinkClick('home')}
-          className="flex items-center gap-3.5 text-left group whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4AF37] rounded-lg"
+          className="flex items-center gap-2.5 sm:gap-3.5 text-left group whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4AF37] rounded-lg"
           aria-label="Awili Untamed Safaris home"
         >
           <BrandMark
             className={`transition-all duration-300 group-hover:scale-105 shrink-0 ${
               isOverHero
-                ? 'w-12 h-12 sm:w-14 sm:h-14 shadow-[0_4px_18px_rgba(0,0,0,0.45)] ring-2 ring-[#D4AF37]/60'
-                : 'w-11 h-11'
+                ? 'w-10 h-10 sm:w-14 sm:h-14 shadow-[0_4px_18px_rgba(0,0,0,0.45)] ring-2 ring-[#D4AF37]/60'
+                : 'w-10 h-10 sm:w-11 sm:h-11'
             }`}
           />
           <span
             className={`font-semibold tracking-[-0.02em] leading-none transition-colors whitespace-nowrap shrink-0 ${
               isOverHero
-                ? 'text-2xl sm:text-[27px] text-white group-hover:text-[#F2D49B] drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]'
-                : 'text-xl sm:text-2xl text-[#2C3B1F] group-hover:text-[#D2691E]'
+                ? 'text-[19px] min-[390px]:text-2xl sm:text-[27px] text-white group-hover:text-[#F2D49B] drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]'
+                : 'text-[18px] min-[390px]:text-xl sm:text-2xl text-[#2C3B1F] group-hover:text-[#D2691E]'
             }`}
             style={{ fontFamily: 'var(--font-serif)' }}
           >

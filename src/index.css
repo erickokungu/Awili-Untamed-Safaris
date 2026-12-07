@@ -25,10 +25,11 @@
     font-family: var(--font-body);
     color: var(--color-neutral-dark);
     background-color: var(--color-neutral-light);
+    overflow-x: clip;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
