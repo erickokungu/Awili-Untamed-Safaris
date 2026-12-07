@@ -15,13 +15,9 @@ interface SafeImageProps {
 
 function buildCloudinarySrcSet(url: string): string | undefined {
   if (!url.includes('res.cloudinary.com') || !url.includes(',w_')) return undefined;
-  const widths = [320, 480, 720, 1080];
+  const widths = [480, 768, 1080, 1440, 1920];
   return widths
-    .map((w) =>
-      `${url
-        .replace(/q_auto:good/, 'q_auto:eco')
-        .replace(/,w_\d+/, `,w_${w}`)} ${w}w`
-    )
+    .map((w) => `${url.replace(/,w_\d+/, `,w_${w}`)} ${w}w`)
     .join(', ');
 }
 

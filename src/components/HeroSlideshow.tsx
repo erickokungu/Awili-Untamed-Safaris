@@ -92,6 +92,7 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
               <SafeImage
                 src={slide.image}
                 mobileSrc={slide.mobileImage}
+                sizes="100vw"
                 alt={slide.alt}
                 loading={index === 0 ? 'eager' : 'lazy'}
                 fetchPriority={index === 0 ? 'high' : 'low'}

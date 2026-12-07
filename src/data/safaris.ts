@@ -79,8 +79,8 @@ export interface JournalArticle {
 }
 
 const CLD_BASE = 'https://res.cloudinary.com/i8j3uh9x/image/upload';
-export const cld = (publicId: string, width = 800) =>
-  `${CLD_BASE}/f_auto,q_auto:good,c_limit,w_${width}/${publicId}`;
+export const cld = (publicId: string, width = 800, quality: 'good' | 'best' = 'good') =>
+  `${CLD_BASE}/f_auto,q_auto:${quality},c_limit,w_${width}/${publicId}`;
 
 export const IMAGES = {
   maraSunset: cld('awili/images/hero_masai_mara_sunset_1794821092493', 800),
@@ -107,64 +107,64 @@ export const IMAGES = {
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-1',
-    image: cld('awili/hero/01_leopard_acacia_dusk', 1440),
-    mobileImage: 'https://res.cloudinary.com/i8j3uh9x/image/upload/f_auto,q_auto:eco,c_limit,w_640/awili/hero/01_leopard_acacia_dusk',
+    image: cld('awili/hero/01_leopard_acacia_dusk', 1920, 'best'),
+    mobileImage: cld('awili/hero/01_leopard_acacia_dusk', 1200, 'best'),
     alt: 'Leopard resting on an acacia branch at dusk in East Africa',
     location: 'Samburu & Laikipia, Kenya',
     objectPosition: 'object-[26%_center] sm:object-center',
   },
   {
     id: 'slide-2',
-    image: cld('awili/hero/02_cruiser_interior', 1440),
+    image: cld('awili/hero/02_cruiser_interior', 1920, 'best'),
     alt: 'Smiling travelers and guide inside a custom pop-top 4x4 safari Land Cruiser',
     location: 'East Africa Safari Fleet',
   },
   {
     id: 'slide-3',
-    image: cld('awili/hero/03_amboseli_kilimanjaro', 1440),
+    image: cld('awili/hero/03_amboseli_kilimanjaro', 1920, 'best'),
     alt: 'Bull elephant walking in Amboseli beneath snow-capped Mount Kilimanjaro',
     location: 'Amboseli, Kenya',
   },
   {
     id: 'slide-5',
-    image: cld('awili/hero/05_maasai_guides_sunset', 1440),
+    image: cld('awili/hero/05_maasai_guides_sunset', 1920, 'best'),
     alt: 'Maasai guides silhouetted against a golden East African sunset',
     location: 'Maasai Mara, Kenya',
   },
   {
     id: 'slide-6',
-    image: cld('awili/hero/06_luxury_safari_suite', 1440),
+    image: cld('awili/hero/06_luxury_safari_suite', 1920, 'best'),
     alt: 'Open-air canopy luxury safari suite overlooking the savannah horizon',
     location: 'Luxury Safari Lodges, East Africa',
   },
   {
     id: 'slide-7',
-    image: cld('awili/hero/07_4x4_popup_sunset', 1440),
+    image: cld('awili/hero/07_4x4_popup_sunset', 1920, 'best'),
     alt: 'Guests and guide enjoying a golden-hour game drive from the pop-up roof of a 4x4 safari Land Cruiser',
     location: 'Private 4x4 Game Drives, Kenya',
     objectPosition: 'object-[center_42%]',
   },
   {
     id: 'slide-8',
-    image: cld('awili/hero/08_guided_giraffe_walk', 1440),
+    image: cld('awili/hero/08_guided_giraffe_walk', 1920, 'best'),
     alt: 'Guided walking safari approaching a herd of giraffes among acacia trees',
     location: 'Guided Bush Walks, Kenya',
   },
   {
     id: 'slide-9',
-    image: cld('awili/hero/09_maasai_mara_elephants_sunset', 1440),
+    image: cld('awili/hero/09_maasai_mara_elephants_sunset', 1920, 'best'),
     alt: 'Elephants crossing the Maasai Mara savannah at golden sunset',
     location: 'Maasai Mara, Kenya',
   },
   {
     id: 'slide-10',
-    image: cld('awili/hero/10_serengeti_migration', 1440),
+    image: cld('awili/hero/10_serengeti_migration', 1920, 'best'),
     alt: 'Great Migration wildebeest and zebra herds across the Serengeti at sunrise',
     location: 'Serengeti Plains, Tanzania',
   },
   {
     id: 'slide-11',
-    image: cld('awili/hero/11_lake_nakuru_rhino', 1440),
+    image: cld('awili/hero/11_lake_nakuru_rhino', 1920, 'best'),
     alt: 'White rhino with pelicans and pink flamingos along the Lake Nakuru shoreline',
     location: 'Lake Nakuru National Park, Kenya',
   },
