@@ -37,6 +37,7 @@ export interface HeroSlide {
   id: string;
   image: string;
   mobileImage?: string;
+  mobileAvifImage?: string;
   alt: string;
   location: string;
   objectPosition?: string;
@@ -109,10 +110,11 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-1',
     image: cld('awili/hero/01_leopard_acacia_dusk', 1920, 'best'),
-    mobileImage: cld('awili/hero/01_leopard_acacia_dusk', 1440, 'best'),
+    mobileAvifImage: '/assets/hero-mobile-lcp.avif',
+    mobileImage: '/assets/hero-mobile-lcp.webp',
     alt: 'Leopard resting on an acacia branch at dusk in East Africa',
     location: 'Samburu & Laikipia, Kenya',
-    objectPosition: 'object-[26%_center] sm:object-center',
+    objectPosition: 'object-center',
   },
   {
     id: 'slide-2',

@@ -91,6 +91,7 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
             >
               <SafeImage
                 src={slide.image}
+                mobileAvifSrc={slide.mobileAvifImage}
                 mobileSrc={slide.mobileImage}
                 sizes="100vw"
                 alt={slide.alt}

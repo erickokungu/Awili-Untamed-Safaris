@@ -4,6 +4,7 @@ import { Compass } from 'lucide-react';
 interface SafeImageProps {
   src: string;
   mobileSrc?: string;
+  mobileAvifSrc?: string;
   alt: string;
   className?: string;
   sizes?: string;
@@ -15,15 +16,24 @@ interface SafeImageProps {
 
 function buildCloudinarySrcSet(url: string): string | undefined {
   if (!url.includes('res.cloudinary.com') || !url.includes(',w_')) return undefined;
-  const widths = [800, 1200, 1600, 1920];
-  return widths
-    .map((w) => `${url.replace(/,w_\d+/, `,w_${w}`)} ${w}w`)
+  const entries = [
+    { w: 640, q: 'q_auto:good' },
+    { w: 960, q: 'q_auto:best' },
+    { w: 1280, q: 'q_auto:best' },
+    { w: 1920, q: 'q_auto:best' },
+  ];
+  return entries
+    .map(
+      ({ w, q }) =>
+        `${url.replace(/q_auto:(?:eco|good|best)/, q).replace(/,w_\d+/, `,w_${w}`)} ${w}w`
+    )
     .join(', ');
 }
 
 export function SafeImage({
   src,
   mobileSrc,
+  mobileAvifSrc,
   alt,
   className = '',
   sizes = '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 32vw',
@@ -49,7 +59,7 @@ export function SafeImage({
     );
   }
 
-  const srcSet = mobileSrc ? undefined : buildCloudinarySrcSet(src);
+  const srcSet = mobileSrc || mobileAvifSrc ? undefined : buildCloudinarySrcSet(src);
 
   const imgEl = (
     <img
@@ -66,10 +76,15 @@ export function SafeImage({
     />
   );
 
-  if (mobileSrc) {
+  if (mobileSrc || mobileAvifSrc) {
     return (
       <picture className="block w-full h-full">
-        <source media="(max-width: 767px)" srcSet={mobileSrc} />
+        {mobileAvifSrc && (
+          <source media="(max-width: 767px)" srcSet={mobileAvifSrc} type="image/avif" />
+        )}
+        {mobileSrc && (
+          <source media="(max-width: 767px)" srcSet={mobileSrc} type="image/webp" />
+        )}
         {imgEl}
       </picture>
     );
