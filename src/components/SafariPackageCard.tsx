@@ -69,7 +69,7 @@ export function SafariPackageCard({
 
       {/* Card Content */}
       <div className={`flex flex-col flex-1 ${isList ? 'p-6 sm:p-8' : 'p-6 sm:p-7'}`}>
-        <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#B85414] mb-2">
+        <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#9A430D] mb-2">
           {pkg.category}
         </div>
 
@@ -152,7 +152,7 @@ export function SafariPackageCard({
             <button
               type="button"
               onClick={() => onBookPackage(pkg)}
-              className="flex-1 py-2.5 px-4 text-sm font-semibold rounded-xl text-white bg-gradient-to-r from-[#D2691E] to-[#B85A19] hover:from-[#B85A19] hover:to-[#9F4B12] shadow-sm hover:shadow-md transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
+              className="flex-1 py-2.5 px-4 text-sm font-semibold rounded-xl text-white bg-gradient-to-r from-[#B85414] to-[#9A430D] hover:from-[#9A430D] hover:to-[#7F3609] shadow-sm hover:shadow-md transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
             >
               Book Now
             </button>

@@ -273,7 +273,7 @@ export function Navbar({ activePage, onNavigate, cartCount, onOpenCart }: Navbar
           <button
             type="button"
             onClick={() => handleLinkClick('contact')}
-            className="hidden sm:inline-flex items-center justify-center px-6 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#D2691E] to-[#B85A19] hover:from-[#B85A19] hover:to-[#9F4B12] shadow-[0_4px_15px_rgba(210,105,30,0.28)] hover:shadow-[0_6px_20px_rgba(210,105,30,0.38)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden sm:inline-flex items-center justify-center px-6 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#B85414] to-[#9A430D] hover:from-[#9A430D] hover:to-[#7F3609] shadow-[0_4px_15px_rgba(184,84,20,0.28)] hover:shadow-[0_6px_20px_rgba(184,84,20,0.38)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
             Get Quote
           </button>

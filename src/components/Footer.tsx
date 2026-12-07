@@ -54,7 +54,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 Safaris
               </span>
             </div>
-            <p className="text-sm text-white/70 leading-relaxed max-w-xs mb-5">
+            <p className="text-sm text-white/85 leading-relaxed max-w-xs mb-5">
               Tailor-made East African journeys, created with local knowledge and an enduring
               respect for wildlife and communities.
             </p>
@@ -95,7 +95,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <div className="text-[10px] uppercase tracking-[0.2em] text-[#D9BA7B] mb-4 font-semibold">
               Explore
             </div>
-            <ul className="space-y-2.5 text-sm text-white/70">
+            <ul className="space-y-2.5 text-sm text-white/85">
               <li>
                 <button
                   type="button"
@@ -148,7 +148,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <div className="text-[10px] uppercase tracking-[0.2em] text-[#D9BA7B] mb-4 font-semibold">
               Destinations
             </div>
-            <ul className="space-y-2.5 text-sm text-white/70">
+            <ul className="space-y-2.5 text-sm text-white/85">
               {(['kenya', 'tanzania', 'uganda', 'rwanda'] as const).map((country) => (
                 <li key={country}>
                   <button
@@ -167,7 +167,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <div className="text-[10px] uppercase tracking-[0.2em] text-[#D9BA7B] mb-4 font-semibold">
               Talk to Us
             </div>
-            <div className="space-y-2 text-sm text-white/70">
+            <div className="space-y-2 text-sm text-white/85">
               <div>
                 <a
                   href="tel:+254722792069"
@@ -195,10 +195,10 @@ export function Footer({ onNavigate }: FooterProps) {
                   <span>WhatsApp Chat</span>
                 </a>
               </div>
-              <div className="text-xs text-white/70 pt-1">
+              <div className="text-xs text-white/85 pt-1">
                 Greenspot Tower, Kamakis Eastern Bypass, 3rd Floor
               </div>
-              <div className="text-xs text-white/70 pt-1">
+              <div className="text-xs text-white/85 pt-1">
                 @awiliuntamedsafaris
               </div>
             </div>
@@ -206,7 +206,7 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="pt-6 border-t border-white/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/70">
+        <div className="pt-6 border-t border-white/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/85">
           <span>&copy; 2026 Awili Untamed Safaris. All rights reserved.</span>
           <div className="flex flex-wrap items-center gap-5">
             <button

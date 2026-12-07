@@ -6,10 +6,19 @@ interface SafeImageProps {
   mobileSrc?: string;
   alt: string;
   className?: string;
+  sizes?: string;
   loading?: 'lazy' | 'eager';
   fetchPriority?: 'high' | 'low' | 'auto';
   decoding?: 'sync' | 'async' | 'auto';
   fallbackTitle?: string;
+}
+
+function buildCloudinarySrcSet(url: string): string | undefined {
+  if (!url.includes('res.cloudinary.com') || !url.includes(',w_')) return undefined;
+  const widths = [400, 640, 960, 1440];
+  return widths
+    .map((w) => `${url.replace(/,w_\d+/, `,w_${w}`)} ${w}w`)
+    .join(', ');
 }
 
 export function SafeImage({
@@ -17,6 +26,7 @@ export function SafeImage({
   mobileSrc,
   alt,
   className = '',
+  sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw',
   loading = 'lazy',
   fetchPriority,
   decoding = 'async',
@@ -39,9 +49,13 @@ export function SafeImage({
     );
   }
 
+  const srcSet = mobileSrc ? undefined : buildCloudinarySrcSet(src);
+
   const imgEl = (
     <img
       src={src}
+      srcSet={srcSet}
+      sizes={srcSet ? sizes : undefined}
       alt={alt}
       loading={loading}
       decoding={decoding}
@@ -55,7 +69,7 @@ export function SafeImage({
   if (mobileSrc) {
     return (
       <picture className="block w-full h-full">
-        <source media="(max-width: 767px)" srcSet={mobileSrc} type="image/webp" />
+        <source media="(max-width: 767px)" srcSet={mobileSrc} />
         {imgEl}
       </picture>
     );

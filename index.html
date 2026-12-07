@@ -46,20 +46,20 @@
       title="Awili Untamed Safaris AI & Agent Summary"
     />
 
-    <!-- Preload LCP Hero Image (mobile vs desktop) -->
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+
+    <!-- Preload LCP Hero Image (Cloudinary responsive mobile vs desktop) -->
     <link
       rel="preload"
       as="image"
-      type="image/webp"
-      href="/src/assets/hero/01_leopard_acacia_dusk_mobile.webp"
+      href="https://res.cloudinary.com/i8j3uh9x/image/upload/f_auto,q_auto:good,c_limit,w_720/awili/hero/01_leopard_acacia_dusk"
       media="(max-width: 767px)"
       fetchpriority="high"
     />
     <link
       rel="preload"
       as="image"
-      type="image/webp"
-      href="/src/assets/hero/01_leopard_acacia_dusk.webp"
+      href="https://res.cloudinary.com/i8j3uh9x/image/upload/f_auto,q_auto:good,c_limit,w_1440/awili/hero/01_leopard_acacia_dusk"
       media="(min-width: 768px)"
       fetchpriority="high"
     />
@@ -125,9 +125,9 @@
       <!-- Instant-paint hero shell for sub-1s Mobile LCP before React hydrates -->
       <div style="position:relative;min-height:600px;height:92svh;max-height:960px;overflow:hidden;background:#1b2516;">
         <picture style="display:block;width:100%;height:100%;">
-          <source media="(max-width: 767px)" srcset="/src/assets/hero/01_leopard_acacia_dusk_mobile.webp" type="image/webp" />
+          <source media="(max-width: 767px)" srcset="https://res.cloudinary.com/i8j3uh9x/image/upload/f_auto,q_auto:good,c_limit,w_720/awili/hero/01_leopard_acacia_dusk" />
           <img
-            src="/src/assets/hero/01_leopard_acacia_dusk.webp"
+            src="https://res.cloudinary.com/i8j3uh9x/image/upload/f_auto,q_auto:good,c_limit,w_1440/awili/hero/01_leopard_acacia_dusk"
             alt="Leopard resting on an acacia branch at dusk in East Africa"
             fetchpriority="high"
             decoding="sync"

@@ -210,7 +210,7 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
             <button
               type="button"
               onClick={onExplorePackages}
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full font-bold text-base text-white bg-gradient-to-r from-[#D2691E] to-[#D4AF37] hover:from-[#D4AF37] hover:to-[#D2691E] shadow-[0_6px_25px_rgba(210,105,30,0.38)] hover:-translate-y-0.5 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full font-bold text-base text-[#182016] bg-gradient-to-r from-[#D4AF37] to-[#E8C868] hover:from-[#E8C868] hover:to-[#D4AF37] shadow-[0_6px_25px_rgba(212,175,55,0.38)] hover:-translate-y-0.5 transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Begin Your Journey</span>
               <ArrowRight className="w-5 h-5" />

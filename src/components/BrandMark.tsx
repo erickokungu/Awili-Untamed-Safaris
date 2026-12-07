@@ -6,7 +6,7 @@ interface BrandMarkProps {
 export function BrandMark({ className = 'w-11 h-11' }: BrandMarkProps) {
   return (
     <img
-      src="/assets/awili-logo.webp"
+      src="https://res.cloudinary.com/i8j3uh9x/image/upload/f_auto,q_auto,c_fill,w_112,h_112/awili/awili-logo"
       alt="Awili Untamed Safaris"
       width={56}
       height={56}

@@ -66,7 +66,7 @@ export function ContactSection() {
             href="https://wa.me/254722792069?text=Hi%20Awili%20Untamed%20Safaris%2C%20I%27d%20love%20to%20plan%20an%20East%20Africa%20safari."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-bold text-sm sm:text-base text-white bg-[#25D366] hover:bg-[#1EBE5D] shadow-[0_6px_22px_rgba(37,211,102,0.35)] transition-all"
+            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-bold text-sm sm:text-base text-white bg-[#15803D] hover:bg-[#166534] shadow-[0_6px_22px_rgba(21,128,61,0.35)] transition-all"
           >
             <WhatsAppIcon className="w-5 h-5" />
             <span>Chat on WhatsApp</span>
@@ -331,7 +331,7 @@ export function ContactSection() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex-1 py-3.5 px-5 rounded-xl font-bold text-base text-white bg-gradient-to-r from-[#D4AF37] to-[#D2691E] hover:from-[#D2691E] hover:to-[#D4AF37] transition-all cursor-pointer disabled:opacity-60"
+                className="flex-1 py-3.5 px-5 rounded-xl font-bold text-base text-[#182016] bg-gradient-to-r from-[#D4AF37] to-[#E8C868] hover:from-[#E8C868] hover:to-[#D4AF37] transition-all cursor-pointer disabled:opacity-60"
               >
                 {submitting ? 'Sending Inquiry...' : 'Send Safari Inquiry'}
               </button>

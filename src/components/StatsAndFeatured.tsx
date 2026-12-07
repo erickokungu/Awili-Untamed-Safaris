@@ -61,7 +61,7 @@ export function StatsAndFeatured({
       <section id="safaris" className="px-4 sm:px-6 py-16 md:py-24 bg-[#FAF7F2]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14 max-w-2xl mx-auto">
-            <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#B85414] mb-3">
+            <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#9A430D] mb-3">
               Curated Experiences
             </div>
             <h2
