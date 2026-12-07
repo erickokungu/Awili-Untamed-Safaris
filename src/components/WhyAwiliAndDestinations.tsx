@@ -53,7 +53,7 @@ export function WhyAwiliAndDestinations({ onSelectDestination }: WhyAwiliAndDest
       <section className="px-4 sm:px-6 py-16 md:py-24 bg-gradient-to-b from-[#F2EDE3] to-[#FAF7F2]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14 max-w-3xl mx-auto">
-            <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#B85414] mb-3">
+            <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#9A430D] mb-3">
               Why Awili Untamed Safaris
             </div>
             <h2
@@ -106,7 +106,7 @@ export function WhyAwiliAndDestinations({ onSelectDestination }: WhyAwiliAndDest
       <section className="px-4 sm:px-6 py-16 md:py-24 bg-[#FAF7F2]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14 max-w-2xl mx-auto">
-            <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#B85414] mb-3">
+            <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#9A430D] mb-3">
               Top Destinations
             </div>
             <h2
@@ -150,8 +150,8 @@ export function WhyAwiliAndDestinations({ onSelectDestination }: WhyAwiliAndDest
                   >
                     {dest.name}
                   </h3>
-                  <p className="text-sm text-white/75 mb-3">{dest.highlights}</p>
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#D4AF37] group-hover:translate-x-1 transition-transform">
+                  <p className="text-sm text-white/95 mb-3">{dest.highlights}</p>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#F2D49B] group-hover:translate-x-1 transition-transform">
                     <span>Explore</span>
                     <ArrowRight className="w-4 h-4" />
                   </span>

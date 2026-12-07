@@ -15,9 +15,13 @@ interface SafeImageProps {
 
 function buildCloudinarySrcSet(url: string): string | undefined {
   if (!url.includes('res.cloudinary.com') || !url.includes(',w_')) return undefined;
-  const widths = [400, 640, 960, 1440];
+  const widths = [320, 480, 720, 1080];
   return widths
-    .map((w) => `${url.replace(/,w_\d+/, `,w_${w}`)} ${w}w`)
+    .map((w) =>
+      `${url
+        .replace(/q_auto:good/, 'q_auto:eco')
+        .replace(/,w_\d+/, `,w_${w}`)} ${w}w`
+    )
     .join(', ');
 }
 
@@ -26,7 +30,7 @@ export function SafeImage({
   mobileSrc,
   alt,
   className = '',
-  sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw',
+  sizes = '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 32vw',
   loading = 'lazy',
   fetchPriority,
   decoding = 'async',

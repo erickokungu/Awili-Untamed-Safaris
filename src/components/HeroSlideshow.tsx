@@ -44,7 +44,7 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
         updated.add(1);
         return updated;
       });
-    }, 2200);
+    }, 4200);
     return () => window.clearTimeout(preloadNext);
   }, []);
 

@@ -59,7 +59,7 @@ export function CinematicAndReviews({
             <button
               type="button"
               onClick={onBrowsePackages}
-              className="px-9 py-4 rounded-full font-bold text-base text-white bg-gradient-to-r from-[#D2691E] to-[#D4AF37] hover:from-[#D4AF37] hover:to-[#D2691E] shadow-[0_6px_24px_rgba(210,105,30,0.35)] hover:-translate-y-0.5 transition-all cursor-pointer"
+              className="px-9 py-4 rounded-full font-bold text-base text-[#182016] bg-gradient-to-r from-[#D4AF37] to-[#E8C868] hover:from-[#E8C868] hover:to-[#D4AF37] shadow-[0_6px_24px_rgba(212,175,55,0.35)] hover:-translate-y-0.5 transition-all cursor-pointer"
             >
               Browse Packages
             </button>
@@ -79,7 +79,7 @@ export function CinematicAndReviews({
       <section className="px-4 sm:px-6 py-16 md:py-24 bg-[#FAF7F2]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14 max-w-2xl mx-auto">
-            <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#B85414] mb-3">
+            <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#9A430D] mb-3">
               Guest Stories
             </div>
             <h2
@@ -129,7 +129,7 @@ export function CinematicAndReviews({
           {/* High-Visibility Social & Review Handles */}
           <div className="mt-12 pt-10 border-t border-black/8">
             <div className="text-center mb-6">
-              <div className="text-xs font-semibold tracking-[0.2em] uppercase text-[#B85414] mb-1">
+              <div className="text-xs font-semibold tracking-[0.2em] uppercase text-[#9A430D] mb-1">
                 Follow Our Daily Safaris &amp; Reviews
               </div>
               <p className="text-sm text-[#5C4426]">
@@ -171,7 +171,7 @@ export function CinematicAndReviews({
       {/* Hospitality Partners */}
       <section className="py-12 md:py-16 bg-[#F2EDE3] overflow-hidden border-y border-black/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-8 text-center">
-          <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#B85414] mb-2">
+          <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#9A430D] mb-2">
             Trusted Partners
           </div>
           <h2
