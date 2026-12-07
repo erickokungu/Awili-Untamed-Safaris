@@ -79,36 +79,36 @@ export interface JournalArticle {
 }
 
 const CLD_BASE = 'https://res.cloudinary.com/i8j3uh9x/image/upload';
-export const cld = (publicId: string, width = 800, quality: 'good' | 'best' = 'good') =>
+export const cld = (publicId: string, width = 1600, quality: 'good' | 'best' = 'best') =>
   `${CLD_BASE}/f_auto,q_auto:${quality},c_limit,w_${width}/${publicId}`;
 
 export const IMAGES = {
-  maraSunset: cld('awili/images/hero_masai_mara_sunset_1794821092493', 800),
-  serengetiMigration: cld('awili/images/hero_serengeti_migration_1794821092428', 800),
-  amboseliKilimanjaro: cld('awili/images/hero_amboseli_kilimanjaro_1794821093363', 800),
-  leopardAcacia: cld('awili/images/hero_leopard_acacia_1794821095245', 800),
-  kenyaMara: cld('awili/images/dest_kenya_mara_1794821095525', 800),
-  tanzaniaSerengeti: cld('awili/images/dest_tanzania_serengeti_1794821094406', 800),
-  ugandaGorilla: cld('awili/images/dest_uganda_gorilla_1794821096401', 800),
-  rwandaVolcanoes: cld('awili/images/dest_rwanda_volcanoes_1794821096961', 800),
-  lakeNakuru: cld('awili/images/safari_lake_nakuru_1794821096290', 800),
-  dianiBeach: cld('awili/images/safari_diani_beach_1794821096830', 800),
-  luxuryCamp: cld('awili/images/safari_luxury_camp_1794821097317', 800),
-  hotAirBalloon: cld('awili/images/safari_hot_air_balloon_1794823896374', 800),
-  lionPride: cld('awili/images/wildlife_lion_pride_savannah_1796467159472', 800),
-  cheetahMara: cld('awili/images/wildlife_cheetah_mara_1796467159396', 800),
-  blackRhinoNakuru: cld('awili/images/wildlife_black_rhino_nakuru_1796467160424', 800),
-  elephantAmboseli: cld('awili/images/wildlife_elephant_family_amboseli_1796467161287', 800),
-  gorillaBwindi: cld('awili/images/wildlife_mountain_gorilla_bwindi_1796467162970', 800),
-  giraffeSamburu: cld('awili/images/wildlife_giraffe_samburu_1796467162693', 800),
-  nairobiNationalPark: cld('awili/images/safari_nairobi_national_park', 800),
+  maraSunset: cld('awili/images/hero_masai_mara_sunset_1794821092493', 1600, 'best'),
+  serengetiMigration: cld('awili/images/hero_serengeti_migration_1794821092428', 1600, 'best'),
+  amboseliKilimanjaro: cld('awili/images/hero_amboseli_kilimanjaro_1794821093363', 1600, 'best'),
+  leopardAcacia: cld('awili/images/hero_leopard_acacia_1794821095245', 1600, 'best'),
+  kenyaMara: cld('awili/images/dest_kenya_mara_1794821095525', 1600, 'best'),
+  tanzaniaSerengeti: cld('awili/images/dest_tanzania_serengeti_1794821094406', 1600, 'best'),
+  ugandaGorilla: cld('awili/images/dest_uganda_gorilla_1794821096401', 1600, 'best'),
+  rwandaVolcanoes: cld('awili/images/dest_rwanda_volcanoes_1794821096961', 1600, 'best'),
+  lakeNakuru: cld('awili/images/safari_lake_nakuru_1794821096290', 1600, 'best'),
+  dianiBeach: cld('awili/images/safari_diani_beach_1794821096830', 1600, 'best'),
+  luxuryCamp: cld('awili/images/safari_luxury_camp_1794821097317', 1600, 'best'),
+  hotAirBalloon: cld('awili/images/safari_hot_air_balloon_1794823896374', 1600, 'best'),
+  lionPride: cld('awili/images/wildlife_lion_pride_savannah_1796467159472', 1600, 'best'),
+  cheetahMara: cld('awili/images/wildlife_cheetah_mara_1796467159396', 1600, 'best'),
+  blackRhinoNakuru: cld('awili/images/wildlife_black_rhino_nakuru_1796467160424', 1600, 'best'),
+  elephantAmboseli: cld('awili/images/wildlife_elephant_family_amboseli_1796467161287', 1600, 'best'),
+  gorillaBwindi: cld('awili/images/wildlife_mountain_gorilla_bwindi_1796467162970', 1600, 'best'),
+  giraffeSamburu: cld('awili/images/wildlife_giraffe_samburu_1796467162693', 1600, 'best'),
+  nairobiNationalPark: cld('awili/images/safari_nairobi_national_park', 1600, 'best'),
 };
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-1',
     image: cld('awili/hero/01_leopard_acacia_dusk', 1920, 'best'),
-    mobileImage: cld('awili/hero/01_leopard_acacia_dusk', 1200, 'best'),
+    mobileImage: cld('awili/hero/01_leopard_acacia_dusk', 1440, 'best'),
     alt: 'Leopard resting on an acacia branch at dusk in East Africa',
     location: 'Samburu & Laikipia, Kenya',
     objectPosition: 'object-[26%_center] sm:object-center',
