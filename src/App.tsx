@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { BackToTopButton } from './components/BackToTopButton';
 import type { CartItem } from './components/CartDrawer';
 import { Footer } from './components/Footer';
 import { HeroSlideshow } from './components/HeroSlideshow';
@@ -300,6 +301,9 @@ export default function App() {
           />
         </Suspense>
       )}
+
+      {/* Auto-hiding Back to Top Button (2s inactivity) */}
+      <BackToTopButton />
 
       {/* Floating Real WhatsApp Chat Button */}
       <a

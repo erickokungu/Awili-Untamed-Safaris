@@ -39,6 +39,12 @@
 
     <meta name="theme-color" content="#2C3B1F" />
     <link rel="icon" type="image/png" href="/assets/awili-logo.png" />
+    <link
+      rel="alternate"
+      type="text/markdown"
+      href="https://www.awiliuntamedsafaris.com/llms.txt"
+      title="Awili Untamed Safaris AI & Agent Summary"
+    />
 
     <!-- Preload LCP Hero Image (mobile vs desktop) -->
     <link
@@ -115,7 +121,22 @@
     </noscript>
   </head>
   <body class="bg-[#FAF7F2] text-[#3D2F1F] antialiased">
-    <div id="root"></div>
+    <div id="root">
+      <!-- Instant-paint hero shell for sub-1s Mobile LCP before React hydrates -->
+      <div style="position:relative;min-height:600px;height:92svh;max-height:960px;overflow:hidden;background:#1b2516;">
+        <picture style="display:block;width:100%;height:100%;">
+          <source media="(max-width: 767px)" srcset="/src/assets/hero/01_leopard_acacia_dusk_mobile.webp" type="image/webp" />
+          <img
+            src="/src/assets/hero/01_leopard_acacia_dusk.webp"
+            alt="Leopard resting on an acacia branch at dusk in East Africa"
+            fetchpriority="high"
+            decoding="sync"
+            style="width:100%;height:100%;object-fit:cover;object-position:26% center;"
+          />
+        </picture>
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,0.5);"></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -299,8 +299,10 @@ export function Navbar({ activePage, onNavigate, cartCount, onOpenCart }: Navbar
       {/* Mobile Left Slide-Out Drawer (100vh x 75% width) */}
       <div
         onClick={() => setMobileOpen(false)}
-        className={`lg:hidden fixed inset-0 z-[60] transition-opacity duration-300 ${
-          mobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        className={`lg:hidden fixed inset-0 z-[60] transition-all duration-300 ${
+          mobileOpen
+            ? 'opacity-100 visible pointer-events-auto'
+            : 'opacity-0 invisible pointer-events-none'
         }`}
         aria-hidden={!mobileOpen}
       >

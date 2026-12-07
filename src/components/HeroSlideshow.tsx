@@ -230,13 +230,12 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
 
       {/* Bottom Slide Indicators + Scroll Indicator */}
       <div className="absolute bottom-6 left-0 right-0 z-20 max-w-7xl mx-auto px-6 sm:px-10 flex items-center justify-between">
-        <div className="flex items-center gap-1" role="tablist" aria-label="Hero slides">
+        <div className="flex items-center gap-1" role="group" aria-label="Hero slide navigation">
           {HERO_SLIDES.map((slide, idx) => (
             <button
               key={slide.id}
               type="button"
-              role="tab"
-              aria-selected={idx === current}
+              aria-current={idx === current ? 'true' : undefined}
               aria-label={`Slide ${idx + 1}: ${slide.location}`}
               onClick={() => setCurrent(idx)}
               className="py-3 px-1 flex items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4AF37] rounded"
