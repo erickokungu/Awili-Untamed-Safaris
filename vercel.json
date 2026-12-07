@@ -2,7 +2,7 @@
   "installCommand": "npm install --legacy-peer-deps",
   "rewrites": [
     {
-      "source": "/((?!assets/|src/|robots\\.txt|sitemap\\.xml|llms\\.txt).*)",
+      "source": "/((?!assets/|src/|robots\\.txt|sitemap\\.xml|llms\\.txt|google58bb705fe49f637e\\.html).*)",
       "destination": "/index.html"
     }
   ],
