@@ -1,28 +1,24 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Calendar, Clock } from 'lucide-react';
 import { IMAGES, JOURNAL_ARTICLES, JournalArticle } from '../data/safaris';
 import { SafeImage } from './SafeImage';
 import { WhatsAppIcon } from './SocialIcons';
 
 interface JournalPageProps {
+  selectedArticle: JournalArticle | null;
+  onSelectArticle: (article: JournalArticle | null) => void;
   onExplorePackages?: () => void;
   onContact?: () => void;
 }
 
-export function JournalPage({ onExplorePackages, onContact }: JournalPageProps) {
-  const [selectedArticle, setSelectedArticle] = useState<JournalArticle | null>(null);
-
+export function JournalPage({
+  selectedArticle,
+  onSelectArticle,
+  onExplorePackages,
+  onContact,
+}: JournalPageProps) {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (selectedArticle) {
-      document.title = `${selectedArticle.title} | Awili Untamed Safaris Journal`;
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) {
-        metaDesc.setAttribute('content', selectedArticle.metaDescription);
-      }
-    } else {
-      document.title = 'Safari Journal & East Africa Travel Guides | Awili Untamed Safaris';
-    }
   }, [selectedArticle]);
 
   if (selectedArticle) {
@@ -51,7 +47,7 @@ export function JournalPage({ onExplorePackages, onContact }: JournalPageProps) 
           <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14">
             <button
               type="button"
-              onClick={() => setSelectedArticle(null)}
+              onClick={() => onSelectArticle(null)}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white text-sm font-semibold mb-6 transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -137,7 +133,7 @@ export function JournalPage({ onExplorePackages, onContact }: JournalPageProps) 
               <div className="mt-10 pt-7 border-t border-black/8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <button
                   type="button"
-                  onClick={() => setSelectedArticle(null)}
+                  onClick={() => onSelectArticle(null)}
                   className="inline-flex items-center gap-2 text-sm font-bold text-[#2C3B1F] hover:text-[#D2691E] transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
@@ -176,7 +172,7 @@ export function JournalPage({ onExplorePackages, onContact }: JournalPageProps) 
                     <button
                       key={article.id}
                       type="button"
-                      onClick={() => setSelectedArticle(article)}
+                      onClick={() => onSelectArticle(article)}
                       className="group w-full flex items-start gap-3.5 text-left p-2.5 -mx-2.5 rounded-2xl hover:bg-[#FAF7F2] transition-colors cursor-pointer"
                     >
                       <div className="w-20 h-16 rounded-xl overflow-hidden shrink-0">
@@ -292,7 +288,7 @@ export function JournalPage({ onExplorePackages, onContact }: JournalPageProps) 
             >
               <button
                 type="button"
-                onClick={() => setSelectedArticle(article)}
+                onClick={() => onSelectArticle(article)}
                 className="flex flex-col flex-1 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden">

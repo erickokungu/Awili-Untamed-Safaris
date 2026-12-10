@@ -8,6 +8,7 @@ export interface ItineraryDay {
 
 export interface SafariPackage {
   id: string;
+  slug: string;
   title: string;
   country: 'Kenya' | 'Tanzania' | 'Uganda' | 'Rwanda' | 'Kenya & Tanzania' | 'East Africa';
   filterCountry: 'kenya' | 'tanzania' | 'uganda' | 'rwanda';
@@ -242,6 +243,7 @@ export const HOSPITALITY_PARTNERS = [
 export const SAFARI_PACKAGES: SafariPackage[] = [
   {
     id: 'awili-nairobi-01',
+    slug: 'nairobi-national-park-wildlife-safari',
     title: 'Nairobi National Park Half-Day & Full-Day Wildlife Safari',
     country: 'Kenya',
     filterCountry: 'kenya',
@@ -294,6 +296,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
   },
   {
     id: 'awili-001',
+    slug: '6-day-maasai-mara-lake-naivasha-amboseli-safari',
     title: '6-Day Maasai Mara, Lake Naivasha & Amboseli Safari',
     country: 'Kenya',
     filterCountry: 'kenya',
@@ -386,6 +389,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
   },
   {
     id: 'awili-002',
+    slug: 'serengeti-great-migration-ngorongoro-crater',
     title: 'Serengeti Great Migration & Ngorongoro Crater',
     country: 'Tanzania',
     filterCountry: 'tanzania',
@@ -477,6 +481,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
   },
   {
     id: 'awili-003',
+    slug: 'uganda-bwindi-gorilla-trekking-adventure',
     title: 'Uganda Bwindi Gorilla Trekking Adventure',
     country: 'Uganda',
     filterCountry: 'uganda',
@@ -544,6 +549,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
   },
   {
     id: 'awili-004',
+    slug: 'amboseli-tsavo-red-elephants-skyflight-safari',
     title: 'Amboseli & Tsavo Red Elephants + Skyflight Safari',
     country: 'Kenya',
     filterCountry: 'kenya',
@@ -605,6 +611,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
   },
   {
     id: 'awili-005',
+    slug: 'lake-nakuru-flamingo-rhino-sanctuary',
     title: 'Lake Nakuru Flamingo & Rhino Sanctuary',
     country: 'Kenya',
     filterCountry: 'kenya',
@@ -658,6 +665,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
   },
   {
     id: 'awili-balloon-02',
+    slug: 'maasai-mara-sunrise-skyflight-champagne-breakfast',
     title: 'Maasai Mara Sunrise Skyflight & Champagne Breakfast',
     country: 'Kenya',
     filterCountry: 'kenya',
@@ -708,6 +716,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
   },
   {
     id: 'awili-006',
+    slug: '3-day-akagera-wildlife-rwanda-volcanoes-escape',
     title: '3-Day Akagera Wildlife & Rwanda Volcanoes Escape',
     country: 'Rwanda',
     filterCountry: 'rwanda',
@@ -769,6 +778,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
   },
   {
     id: 'awili-007',
+    slug: '13-day-kenya-wildlife-diani-beach-escape',
     title: '13-Day Kenya Wildlife & Diani Beach Escape',
     country: 'Kenya',
     filterCountry: 'kenya',
@@ -899,6 +909,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
   },
   {
     id: 'awili-008',
+    slug: '8-day-maasai-mara-serengeti-cross-border-luxury',
     title: '8-Day Maasai Mara & Serengeti Cross-Border Luxury',
     country: 'Kenya & Tanzania',
     filterCountry: 'tanzania',
@@ -994,6 +1005,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
   },
   {
     id: 'awili-009',
+    slug: '4-day-samburu-wild-frontier-leopard-tracking',
     title: '4-Day Samburu Wild Frontier & Leopard Tracking',
     country: 'Kenya',
     filterCountry: 'kenya',
@@ -1059,6 +1071,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
   },
   {
     id: 'awili-010',
+    slug: '10-day-uganda-grand-primate-savannah-explorer',
     title: '10-Day Uganda Grand Primate & Savannah Explorer',
     country: 'Uganda',
     filterCountry: 'uganda',
