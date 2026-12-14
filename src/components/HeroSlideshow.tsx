@@ -142,8 +142,8 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
       </button>
 
       {/* Hero Editorial Copy */}
-      <div className="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-10 flex items-end pb-20 sm:items-center sm:pb-0">
-        <div className="max-w-3xl pt-20 sm:pt-28">
+      <div className="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-10 flex items-center pb-12 sm:pb-0">
+        <div className="max-w-3xl pt-16 sm:pt-28 w-full">
           <div
             className="hero-eyebrow relative inline-block pl-12 mb-4 sm:mb-6 text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-white"
             style={{ textShadow: '0 2px 10px rgba(0,0,0,0.6)' }}
@@ -209,23 +209,31 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
               animationDelay: '0.45s',
             }}
           >
-            <button
-              type="button"
-              onClick={onExplorePackages}
+            <a
+              href="/packages"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                onExplorePackages();
+              }}
               className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full font-bold text-base text-[#182016] bg-gradient-to-r from-[#D4AF37] to-[#E8C868] hover:from-[#E8C868] hover:to-[#D4AF37] shadow-[0_6px_25px_rgba(212,175,55,0.38)] hover:-translate-y-0.5 transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Begin Your Journey</span>
               <ArrowRight className="w-5 h-5" />
-            </button>
+            </a>
 
-            <button
-              type="button"
-              onClick={onPlanConsultation}
+            <a
+              href="/#contact"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                onPlanConsultation();
+              }}
               className="inline-flex items-center gap-2 text-white/90 hover:text-[#F1D39A] font-medium text-base border-b border-white/40 hover:border-[#F1D39A] pb-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Plan a Private Consultation</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
         </div>
       </div>

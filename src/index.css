@@ -1,5 +1,33 @@
 @import "tailwindcss";
 
+/* Metric-matched fallback fonts prevent layout shift (CLS) while Google Fonts load on mobile */
+@font-face {
+  font-family: "Cormorant Garamond Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 86%;
+  ascent-override: 102%;
+  descent-override: 32%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Segoe UI");
+  size-adjust: 100%;
+  ascent-override: 97%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Poppins Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Segoe UI");
+  size-adjust: 108%;
+  ascent-override: 97%;
+  descent-override: 32%;
+  line-gap-override: 0%;
+}
+
 @theme {
   --color-safari-green: #3A4A2A;
   --color-safari-dark: #2C3B1F;
@@ -14,9 +42,9 @@
   --color-cta-orange: #D2691E;
   --color-footer-dark: #182016;
 
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-heading: "Poppins", system-ui, sans-serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "Cormorant Garamond Fallback", Georgia, serif;
+  --font-heading: "Poppins", "Poppins Fallback", system-ui, sans-serif;
+  --font-body: "DM Sans", "DM Sans Fallback", system-ui, sans-serif;
 }
 
 @layer base {

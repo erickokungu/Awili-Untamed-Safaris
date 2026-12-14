@@ -115,7 +115,7 @@
   </head>
   <body class="bg-[#FAF7F2] text-[#3D2F1F] antialiased">
     <div id="root">
-      <!-- Instant-paint hero shell for sub-1s Mobile LCP before React hydrates -->
+      <!-- Instant-paint hero shell for sub-1s Mobile & Desktop LCP before React hydrates -->
       <div style="position:relative;min-height:600px;height:92svh;max-height:960px;overflow:hidden;background:#1b2516;">
         <picture style="display:block;width:100%;height:100%;">
           <source media="(max-width: 767px)" srcset="/assets/hero-mobile-lcp.avif" type="image/avif" />
@@ -130,6 +130,43 @@
         </picture>
         <div style="position:absolute;inset:0;background:rgba(0,0,0,0.5);"></div>
       </div>
+      <!-- Semantic pre-rendered content below the hero shell for AI crawlers and non-JS agents -->
+      <main style="max-width:960px;margin:0 auto;padding:48px 24px;font-family:system-ui,sans-serif;color:#2C3B1F;line-height:1.6;">
+        <nav aria-label="Primary Navigation" style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:24px;">
+          <a href="/">Home</a>
+          <a href="/packages">All Safari Packages</a>
+          <a href="/packages/kenya">Kenya Safaris</a>
+          <a href="/packages/tanzania">Tanzania Safaris</a>
+          <a href="/packages/uganda">Uganda Safaris</a>
+          <a href="/packages/rwanda">Rwanda Safaris</a>
+          <a href="/about">About Us</a>
+          <a href="/journal">Safari Journal</a>
+          <a href="/contact">Contact</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/booking-terms">Booking Terms</a>
+        </nav>
+        <h1>Africa, Beyond the Ordinary — Awili Untamed Safaris</h1>
+        <p>
+          Awili Untamed Safaris is a licensed East Africa safari operator based in Nairobi, Kenya, specializing in
+          private 4x4 wildlife safaris, Great Migration river-crossing expeditions, Nairobi National Park day trips,
+          and mountain gorilla trekking across Kenya, Tanzania, Uganda, and Rwanda. Every journey is guided by
+          experienced local naturalists and tailored around your travel dates, lodge preferences, and pace.
+        </p>
+        <h2>Featured East Africa Safari Packages</h2>
+        <ul>
+          <li><a href="/packages/nairobi-national-park-wildlife-safari">Nairobi National Park Half-Day &amp; Full-Day Wildlife Safari</a> — 1 Day, Kenya, from $220 per person. Track lions, endangered black rhinos, and giraffes framed by the Nairobi skyline.</li>
+          <li><a href="/packages/6-day-maasai-mara-lake-naivasha-amboseli-safari">6-Day Maasai Mara, Lake Naivasha &amp; Amboseli Safari</a> — 6 Days, Kenya, from $1,650 per person. Big Five savannahs, Rift Valley boat cruise, and Mount Kilimanjaro tuskers.</li>
+          <li><a href="/packages/serengeti-great-migration-ngorongoro-crater">Serengeti Great Migration &amp; Ngorongoro Crater</a> — 6 Days, Tanzania, from $3,299 per person. Luxury tented camps across Tarangire, Serengeti, and the Ngorongoro Crater floor.</li>
+          <li><a href="/packages/uganda-bwindi-gorilla-trekking-adventure">Uganda Bwindi Gorilla Trekking Adventure</a> — 3 Days, Uganda, from $2,899 per person including the official $800 gorilla trekking permit.</li>
+          <li><a href="/packages/3-day-akagera-wildlife-rwanda-volcanoes-escape">3-Day Akagera Wildlife &amp; Rwanda Volcanoes Escape</a> — 3 Days, Rwanda, from $1,499 per person. Big Five game drives and Lake Ihema boat safari.</li>
+        </ul>
+        <h2>Plan Your Custom East Africa Safari</h2>
+        <p>
+          Speak directly with our Nairobi safari specialists for a bespoke itinerary within 24 hours. Call or WhatsApp
+          +254 722 792 069, email info@awiliuntamedsafaris.com, or visit our office at Greenspot Tower, Kamakis Eastern
+          Bypass, 3rd Floor, Nairobi, Kenya.
+        </p>
+      </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

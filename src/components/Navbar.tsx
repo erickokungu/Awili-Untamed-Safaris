@@ -72,7 +72,18 @@ export function Navbar({ activePage, onNavigate, cartCount, onOpenCart }: Navbar
     };
   }, []);
 
-  const handleLinkClick = (page: ActivePage, country?: CountryFilter, hash?: string) => {
+  const handleLinkClick = (
+    page: ActivePage,
+    country?: CountryFilter,
+    hash?: string,
+    e?: React.MouseEvent<HTMLAnchorElement>
+  ) => {
+    if (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+        return;
+      }
+      e.preventDefault();
+    }
     setMobileOpen(false);
     setSafarisDropdownOpen(false);
     onNavigate(page, country, hash);
@@ -106,9 +117,9 @@ export function Navbar({ activePage, onNavigate, cartCount, onOpenCart }: Navbar
         }`}
       >
         {/* Zone 1: Brand Mark */}
-        <button
-          type="button"
-          onClick={() => handleLinkClick('home')}
+        <a
+          href="/"
+          onClick={(e) => handleLinkClick('home', undefined, undefined, e)}
           className="flex items-center gap-2.5 sm:gap-3.5 text-left group whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4AF37] rounded-lg"
           aria-label="Awili Untamed Safaris home"
         >
@@ -137,19 +148,19 @@ export function Navbar({ activePage, onNavigate, cartCount, onOpenCart }: Navbar
             </em>{' '}
             Safaris
           </span>
-        </button>
+        </a>
 
         {/* Zone 2: Desktop Navigation */}
         <nav aria-label="Primary Navigation" className="hidden lg:flex items-center">
           <ul className="flex items-center gap-1">
             <li>
-              <button
-                type="button"
-                onClick={() => handleLinkClick('home')}
+              <a
+                href="/"
+                onClick={(e) => handleLinkClick('home', undefined, undefined, e)}
                 className={navLinkClass(activePage === 'home')}
               >
                 Home
-              </button>
+              </a>
             </li>
 
             <li
@@ -181,71 +192,71 @@ export function Navbar({ activePage, onNavigate, cartCount, onOpenCart }: Navbar
                     className="bg-white rounded-2xl shadow-[0_16px_44px_rgba(24,32,22,0.18)] border border-black/8 py-2 overflow-hidden"
                   >
                     {SAFARI_DESTINATIONS.map((dest) => (
-                      <button
+                      <a
                         key={dest.country}
-                        type="button"
+                        href={`/packages/${dest.country}`}
                         role="menuitem"
-                        onClick={() => handleLinkClick('packages', dest.country)}
+                        onClick={(e) => handleLinkClick('packages', dest.country, undefined, e)}
                         className="w-full text-left px-4 py-2.5 hover:bg-[#FAF7F2] transition-colors cursor-pointer block"
                       >
                         <span className="block text-sm font-bold text-[#2C3B1F] hover:text-[#D2691E]">
                           {dest.label}
                         </span>
-                        <span className="block text-xs text-[#8B6F47]">{dest.region}</span>
-                      </button>
+                        <span className="block text-xs text-[#6B4E2A]">{dest.region}</span>
+                      </a>
                     ))}
                     <div className="my-1.5 border-t border-black/8" />
-                    <button
-                      type="button"
+                    <a
+                      href="/#safaris"
                       role="menuitem"
-                      onClick={() => handleLinkClick('home', undefined, '#safaris')}
-                      className="w-full text-left px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#D2691E] hover:bg-[#FAF7F2] transition-colors cursor-pointer"
+                      onClick={(e) => handleLinkClick('home', undefined, '#safaris', e)}
+                      className="block w-full text-left px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#9A430D] hover:bg-[#FAF7F2] transition-colors cursor-pointer"
                     >
                       Featured Safaris
-                    </button>
+                    </a>
                   </div>
                 </div>
               )}
             </li>
 
             <li>
-              <button
-                type="button"
-                onClick={() => handleLinkClick('packages', 'all')}
+              <a
+                href="/packages"
+                onClick={(e) => handleLinkClick('packages', 'all', undefined, e)}
                 className={navLinkClass(activePage === 'packages')}
               >
                 All Packages
-              </button>
+              </a>
             </li>
 
             <li>
-              <button
-                type="button"
-                onClick={() => handleLinkClick('about')}
+              <a
+                href="/about"
+                onClick={(e) => handleLinkClick('about', undefined, undefined, e)}
                 className={navLinkClass(activePage === 'about')}
               >
                 About
-              </button>
+              </a>
             </li>
 
             <li>
-              <button
-                type="button"
-                onClick={() => handleLinkClick('journal')}
+              <a
+                href="/journal"
+                onClick={(e) => handleLinkClick('journal', undefined, undefined, e)}
                 className={navLinkClass(activePage === 'journal')}
               >
                 Journal
-              </button>
+              </a>
             </li>
 
             <li>
-              <button
-                type="button"
-                onClick={() => handleLinkClick('contact')}
+              <a
+                href="/contact"
+                onClick={(e) => handleLinkClick('contact', undefined, undefined, e)}
                 className={navLinkClass(activePage === 'contact')}
               >
                 Contact
-              </button>
+              </a>
             </li>
           </ul>
         </nav>
@@ -270,13 +281,13 @@ export function Navbar({ activePage, onNavigate, cartCount, onOpenCart }: Navbar
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={() => handleLinkClick('contact')}
+          <a
+            href="/contact"
+            onClick={(e) => handleLinkClick('contact', undefined, undefined, e)}
             className="hidden sm:inline-flex items-center justify-center px-6 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#B85414] to-[#9A430D] hover:from-[#9A430D] hover:to-[#7F3609] shadow-[0_4px_15px_rgba(184,84,20,0.28)] hover:shadow-[0_6px_20px_rgba(184,84,20,0.38)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
             Get Quote
-          </button>
+          </a>
 
           {/* Mobile Hamburger */}
           <button

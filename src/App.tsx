@@ -96,7 +96,7 @@ function parsePathname(rawPathname: string): ParsedRoute {
   if (pathname === '/contact') {
     return { page: 'contact', country: 'all', pkg: null, article: null };
   }
-  if (pathname === '/privacy-policy') {
+  if (pathname === '/privacy-policy' || pathname === '/privacy') {
     return { page: 'privacy', country: 'all', pkg: null, article: null };
   }
   if (pathname === '/booking-terms') {

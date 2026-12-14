@@ -8,6 +8,18 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigate }: FooterProps) {
+  const handleNav = (
+    page: ActivePage,
+    country?: CountryFilter,
+    hash?: string
+  ) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onNavigate(page, country, hash);
+  };
+
   return (
     <footer className="bg-[#182016] text-[#F6F1E6] pt-16 pb-8 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
@@ -97,49 +109,49 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
             <ul className="space-y-2.5 text-sm text-white/85">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('packages', 'all')}
+                <a
+                  href="/packages"
+                  onClick={handleNav('packages', 'all')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Safari Packages
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('about')}
+                <a
+                  href="/about"
+                  onClick={handleNav('about')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Our Story
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('journal')}
+                <a
+                  href="/journal"
+                  onClick={handleNav('journal')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Travel Journal
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('home', undefined, '#faq')}
+                <a
+                  href="/#faq"
+                  onClick={handleNav('home', undefined, '#faq')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Safari FAQs
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('home', undefined, '#contact')}
+                <a
+                  href="/contact"
+                  onClick={handleNav('contact')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Custom Consultation
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -151,13 +163,13 @@ export function Footer({ onNavigate }: FooterProps) {
             <ul className="space-y-2.5 text-sm text-white/85">
               {(['kenya', 'tanzania', 'uganda', 'rwanda'] as const).map((country) => (
                 <li key={country}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('packages', country)}
+                  <a
+                    href={`/packages/${country}`}
+                    onClick={handleNav('packages', country)}
                     className="capitalize hover:text-white transition-colors cursor-pointer"
                   >
                     {country} Safaris
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -209,20 +221,20 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="pt-6 border-t border-white/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/85">
           <span>&copy; 2026 Awili Untamed Safaris. All rights reserved.</span>
           <div className="flex flex-wrap items-center gap-5">
-            <button
-              type="button"
-              onClick={() => onNavigate('privacy')}
+            <a
+              href="/privacy-policy"
+              onClick={handleNav('privacy')}
               className="hover:text-white transition-colors cursor-pointer"
             >
               Privacy Policy
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('terms')}
+            </a>
+            <a
+              href="/booking-terms"
+              onClick={handleNav('terms')}
               className="hover:text-white transition-colors cursor-pointer"
             >
               Booking Terms
-            </button>
+            </a>
             <span>Licensed East Africa Safari Operator</span>
           </div>
         </div>
