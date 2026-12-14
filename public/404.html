@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Found (404) | Awili Untamed Safaris</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#2C3B1F" />
+    <link rel="icon" type="image/png" href="/assets/awili-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: #182016;
+        color: #f6f1e6;
+        font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100svh;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.14), transparent 45%),
+          radial-gradient(circle at 82% 78%, rgba(210, 105, 30, 0.16), transparent 48%),
+          linear-gradient(160deg, #182016 0%, #24311a 55%, #182016 100%);
+      }
+
+      header {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 24px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: #ffffff;
+      }
+
+      .brand img {
+        width: 44px;
+        height: 44px;
+        border-radius: 9999px;
+        object-fit: contain;
+        border: 1.5px solid rgba(212, 175, 55, 0.55);
+      }
+
+      .brand-name {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+
+      .brand-name em {
+        font-style: italic;
+        font-weight: 500;
+        color: #f1d39a;
+      }
+
+      .header-cta {
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        color: #182016;
+        background: linear-gradient(90deg, #d4af37, #e8c868);
+        padding: 10px 20px;
+        border-radius: 9999px;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+
+      .header-cta:hover {
+        transform: translateY(-1px);
+        opacity: 0.94;
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 20px 64px;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 720px;
+        background: rgba(250, 247, 242, 0.97);
+        color: #2c3b1f;
+        border-radius: 28px;
+        padding: 48px 36px;
+        text-align: center;
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+        border: 1px solid rgba(212, 175, 55, 0.35);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #9a430d;
+        margin-bottom: 14px;
+      }
+
+      .eyebrow::before,
+      .eyebrow::after {
+        content: "";
+        width: 22px;
+        height: 1px;
+        background: rgba(154, 67, 13, 0.45);
+      }
+
+      .code {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(4.5rem, 14vw, 7.5rem);
+        font-weight: 600;
+        line-height: 0.9;
+        color: #2c3b1f;
+        margin: 0;
+        letter-spacing: -0.04em;
+      }
+
+      h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(1.9rem, 5vw, 2.75rem);
+        font-weight: 600;
+        line-height: 1.1;
+        color: #2c3b1f;
+        margin: 14px 0 14px;
+      }
+
+      h1 em {
+        font-style: italic;
+        color: #9a430d;
+      }
+
+      .lead {
+        font-size: 16px;
+        line-height: 1.65;
+        color: #5c4426;
+        max-width: 520px;
+        margin: 0 auto 30px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        margin-bottom: 32px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 28px;
+        border-radius: 9999px;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        color: #182016;
+        background: linear-gradient(90deg, #d4af37, #e8c868);
+        box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(212, 175, 55, 0.45);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 26px;
+        border-radius: 9999px;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        color: #ffffff;
+        background: #2c3b1f;
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+
+      .btn-secondary:hover {
+        background: #3a4a2a;
+        transform: translateY(-2px);
+      }
+
+      .divider {
+        height: 1px;
+        background: rgba(44, 59, 31, 0.12);
+        margin: 0 auto 22px;
+        max-width: 520px;
+      }
+
+      .quick-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: #6b4e2a;
+        margin-bottom: 14px;
+      }
+
+      .quick-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .quick-links a {
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        color: #2c3b1f;
+        background: #f2ede3;
+        border: 1px solid rgba(44, 59, 31, 0.12);
+        padding: 8px 16px;
+        border-radius: 9999px;
+        transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+      }
+
+      .quick-links a:hover {
+        border-color: #d2691e;
+        color: #9a430d;
+        background: #ffffff;
+      }
+
+      footer {
+        text-align: center;
+        padding: 18px 20px 28px;
+        font-size: 13px;
+        color: rgba(246, 241, 230, 0.72);
+      }
+
+      footer a {
+        color: #f1d39a;
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 520px) {
+        .card {
+          padding: 36px 22px;
+          border-radius: 22px;
+        }
+        .header-cta {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand" aria-label="Awili Untamed Safaris home">
+        <img src="/assets/awili-logo.png" alt="Awili Untamed Safaris logo" width="44" height="44" />
+        <span class="brand-name">Awili <em>Untamed</em> Safaris</span>
+      </a>
+      <a href="/contact" class="header-cta">Plan Your Safari</a>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="not-found-title">
+        <div class="eyebrow">Off the Beaten Track</div>
+        <p class="code" aria-hidden="true">404</p>
+        <h1 id="not-found-title">This trail doesn&apos;t lead <em>anywhere.</em></h1>
+        <p class="lead">
+          The page you&apos;re looking for may have moved or never existed—but East Africa&apos;s
+          wildest horizons are just one click away.
+        </p>
+
+        <div class="actions">
+          <a href="/" class="btn-primary">Return Home</a>
+          <a href="/packages" class="btn-secondary">Explore Safari Packages</a>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="quick-label">Popular Safari Trails</div>
+        <nav class="quick-links" aria-label="Popular destinations">
+          <a href="/packages/kenya">Kenya Safaris</a>
+          <a href="/packages/tanzania">Tanzania Safaris</a>
+          <a href="/packages/uganda">Uganda Gorillas</a>
+          <a href="/packages/rwanda">Rwanda Safaris</a>
+          <a href="/journal">Safari Journal</a>
+          <a href="/contact">Contact Us</a>
+        </nav>
+      </section>
+    </main>
+
+    <footer>
+      Need help planning your safari? Call or WhatsApp
+      <a href="https://wa.me/254722792069" target="_blank" rel="noopener noreferrer">+254 722 792 069</a>
+      or email <a href="mailto:info@awiliuntamedsafaris.com">info@awiliuntamedsafaris.com</a>.
+    </footer>
+  </body>
+</html>
