@@ -65,6 +65,11 @@ export interface JournalSection {
   paragraphs: string[];
 }
 
+export interface JournalFaq {
+  question: string;
+  answer: string;
+}
+
 export interface JournalArticle {
   id: string;
   slug: string;
@@ -78,6 +83,7 @@ export interface JournalArticle {
   image: string;
   paragraphs: string[];
   sections: JournalSection[];
+  faqs: JournalFaq[];
 }
 
 const CLD_BASE = 'https://res.cloudinary.com/i8j3uh9x/image/upload';
@@ -1240,6 +1246,18 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: 'What are the best months to see the Mara River crossings in Kenya?',
+        answer:
+          'Peak Mara River crossings occur from mid-July through October in Kenya’s Maasai Mara and the northern Serengeti, with August and September offering the highest concentration of herds along the riverbanks.',
+      },
+      {
+        question: 'When is Great Migration calving season in Tanzania?',
+        answer:
+          'Calving season takes place from January to March on the nutrient-rich southern Serengeti and Ndutu plains, where over 400,000 wildebeest calves are born alongside intense cheetah, lion, and hyena activity.',
+      },
+    ],
   },
   {
     id: 'journal-2',
@@ -1294,6 +1312,18 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: 'How much does a mountain gorilla trekking permit cost in Uganda vs. Rwanda?',
+        answer:
+          'A Uganda Wildlife Authority gorilla trekking permit in Bwindi Impenetrable National Park costs $800 USD per person, while a Rwanda Development Board permit in Volcanoes National Park costs $1,500 USD per person.',
+      },
+      {
+        question: 'How hard is gorilla trekking in Bwindi Impenetrable Forest?',
+        answer:
+          'Treks range from 2 to 6 hours across steep, humid rainforest terrain depending on the assigned gorilla family. Hiring a local porter ($20 USD) and wearing waterproof hiking boots makes the trek manageable for travelers of moderate fitness.',
+      },
+    ],
   },
   {
     id: 'journal-3',
@@ -1345,6 +1375,18 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
           'If you have 6 days in Kenya, you never have to choose between the two. Our signature 6-Day Maasai Mara, Lake Naivasha & Amboseli circuit starts with two full days of big-cat tracking in the Mara, breaks up the drive with a peaceful hippo boat safari and Crescent Island walk at Lake Naivasha, and finishes with sunrise Kilimanjaro views in Amboseli.',
           'Traveling in a private pop-top 4x4 Land Cruiser with your own Awili Untamed Safaris guide lets you set your own morning departure times, linger at sightings as long as you wish, and tailor lodge comfort to your exact budget.',
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Should I choose Amboseli or Maasai Mara for my first Kenya safari?',
+        answer:
+          'Choose Maasai Mara for high-density big cats, the Big Five, and July–October Great Migration river crossings. Choose Amboseli for iconic Mount Kilimanjaro views and huge free-roaming elephant herds. On a 6-day itinerary, you can comfortably combine both with Lake Naivasha.',
+      },
+      {
+        question: 'Can I visit Nairobi National Park before heading to Amboseli or Maasai Mara?',
+        answer:
+          'Yes. Nairobi National Park is just 20 minutes from downtown Nairobi and JKIA, making a $220 half-day or full-day black rhino and lion safari an ideal Day 1 warm-up before your main Kenya circuit.',
       },
     ],
   },

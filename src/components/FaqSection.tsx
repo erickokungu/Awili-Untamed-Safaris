@@ -46,6 +46,12 @@ const SAFARI_FAQS: FaqItem[] = [
       'Yes. Every journey can be customized around your travel dates, preferred pace, dietary requirements, lodge tier, and bush-to-beach combinations such as Maasai Mara plus Diani Beach or Serengeti plus Zanzibar. Families receive child-friendly lodges and flexible drive timings, while photographers can request beanbags, window seats, and extended golden-hour departures.',
   },
   {
+    id: 'nairobi-np',
+    question: 'How much does a Nairobi National Park safari cost?',
+    answer:
+      'Awili Untamed Safaris offers private 4x4 half-day and full-day Nairobi National Park wildlife safaris starting from $220 USD per person, including hotel or JKIA airport pickup, a private pop-up roof Land Cruiser, a professional naturalist guide, and bottled water.',
+  },
+  {
     id: 'booking-policy',
     question: 'What deposit is required and how do cancellations work?',
     answer:

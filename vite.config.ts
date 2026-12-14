@@ -18,39 +18,6 @@ interface StaticRouteMeta {
   jsonLd?: Record<string, unknown>[];
 }
 
-const JOURNAL_FAQS: Record<string, {q: string; a: string}[]> = {
-  'when-to-witness-the-great-migration-month-by-month': [
-    {
-      q: 'What are the best months to see the Mara River crossings in Kenya?',
-      a: 'Peak Mara River crossings occur from mid-July through October in Kenya’s Maasai Mara and the northern Serengeti, with August and September offering the highest concentration of herds along the riverbanks.',
-    },
-    {
-      q: 'When is Great Migration calving season in Tanzania?',
-      a: 'Calving season takes place from January to March on the nutrient-rich southern Serengeti and Ndutu plains, where over 400,000 wildebeest calves are born alongside intense cheetah, lion, and hyena activity.',
-    },
-  ],
-  'mountain-gorilla-trekking-bwindi-volcanoes-guide': [
-    {
-      q: 'How much does a mountain gorilla trekking permit cost in Uganda vs. Rwanda?',
-      a: 'A Uganda Wildlife Authority gorilla trekking permit in Bwindi Impenetrable National Park costs $800 USD per person, while a Rwanda Development Board permit in Volcanoes National Park costs $1,500 USD per person.',
-    },
-    {
-      q: 'How hard is gorilla trekking in Bwindi Impenetrable Forest?',
-      a: 'Treks range from 2 to 6 hours across steep, humid rainforest terrain depending on the assigned gorilla family. Hiring a local porter ($20 USD) and wearing waterproof hiking boots makes the trek manageable for travelers of moderate fitness.',
-    },
-  ],
-  'amboseli-vs-maasai-mara-first-kenya-safari': [
-    {
-      q: 'Should I choose Amboseli or Maasai Mara for my first Kenya safari?',
-      a: 'Choose Maasai Mara for high-density big cats, the Big Five, and July–October Great Migration river crossings. Choose Amboseli for iconic Mount Kilimanjaro views and huge free-roaming elephant herds. On a 6-day itinerary, you can comfortably combine both with Lake Naivasha.',
-    },
-    {
-      q: 'Can I visit Nairobi National Park before heading to Amboseli or Maasai Mara?',
-      a: 'Yes. Nairobi National Park is just 20 minutes from downtown Nairobi and JKIA, making a $220 half-day or full-day black rhino and lion safari an ideal Day 1 warm-up before your main Kenya circuit.',
-    },
-  ],
-};
-
 function buildLlmsTxt(): string {
   const pkgLines = SAFARI_PACKAGES.map(
     (p) =>
@@ -132,8 +99,8 @@ ${itin}`;
       ...a.paragraphs,
       ...a.sections.map((s) => `#### ${s.heading}\n\n${s.paragraphs.join('\n\n')}`),
     ].join('\n\n');
-    const faqs = (JOURNAL_FAQS[a.slug] ?? [])
-      .map((f) => `- **Q: ${f.q}**\n  A: ${f.a}`)
+    const faqs = (a.faqs ?? [])
+      .map((f) => `- **Q: ${f.question}**\n  A: ${f.answer}`)
       .join('\n');
     return `### ${a.title}
 - **URL:** ${SITE_ORIGIN}/journal/${a.slug}
@@ -385,7 +352,7 @@ function getStaticRoutes(): StaticRouteMeta[] {
   }));
 
   const journalRoutes: StaticRouteMeta[] = JOURNAL_ARTICLES.map((article) => {
-    const faqs = JOURNAL_FAQS[article.slug] ?? [];
+    const faqs = article.faqs ?? [];
     const schemas: Record<string, unknown>[] = [
       {
         '@context': 'https://schema.org',
@@ -429,10 +396,10 @@ function getStaticRoutes(): StaticRouteMeta[] {
         '@type': 'FAQPage',
         mainEntity: faqs.map((f) => ({
           '@type': 'Question',
-          name: f.q,
+          name: f.question,
           acceptedAnswer: {
             '@type': 'Answer',
-            text: f.a,
+            text: f.answer,
           },
         })),
       });
@@ -449,7 +416,7 @@ function getStaticRoutes(): StaticRouteMeta[] {
         <p><strong>${escapeHtml(article.category)}</strong> · ${escapeHtml(article.readTime)} · ${escapeHtml(article.date)}</p>
         ${article.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
         ${article.sections.map((s) => `<h2>${escapeHtml(s.heading)}</h2>${s.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}`).join('')}
-        ${faqs.length > 0 ? `<h2>Frequently Asked Questions</h2>${faqs.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}` : ''}
+        ${faqs.length > 0 ? `<h2>Frequently Asked Questions</h2>${faqs.map((f) => `<h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p>`).join('')}` : ''}
       `,
     };
   });

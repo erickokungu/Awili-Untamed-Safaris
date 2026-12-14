@@ -87,9 +87,15 @@ export function JournalPage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Main Article Body */}
             <article className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-10 md:p-12 border border-black/8 shadow-[0_6px_26px_rgba(44,59,31,0.04)]">
-              <p className="text-lg sm:text-xl text-[#2C3B1F] font-medium leading-relaxed pb-7 mb-7 border-b border-black/8">
-                {selectedArticle.excerpt}
-              </p>
+              {/* AEO Quick Answer Callout */}
+              <div className="mb-8 p-5 sm:p-6 rounded-2xl bg-[#FAF7F2] border-l-4 border-[#D4AF37]">
+                <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9A430D] mb-2">
+                  Quick Answer
+                </div>
+                <p className="text-base sm:text-lg text-[#2C3B1F] font-medium leading-relaxed">
+                  {selectedArticle.excerpt}
+                </p>
+              </div>
 
               <div className="space-y-6 text-[#3D2F1F] leading-[1.85] text-base sm:text-[17px]">
                 {selectedArticle.paragraphs.map((paragraph, idx) => (
@@ -110,6 +116,39 @@ export function JournalPage({
                   </section>
                 ))}
               </div>
+
+              {/* Visible FAQ Block (Matches FAQPage JSON-LD for AEO & Google AI Overviews) */}
+              {selectedArticle.faqs.length > 0 && (
+                <section
+                  aria-label="Frequently Asked Questions"
+                  className="mt-10 pt-8 border-t border-black/8"
+                >
+                  <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9A430D] mb-2">
+                    Frequently Asked Questions
+                  </div>
+                  <h2
+                    className="text-xl sm:text-2xl font-bold text-[#2C3B1F] mb-5"
+                    style={{ fontFamily: 'var(--font-heading)' }}
+                  >
+                    Quick Answers Before You Book
+                  </h2>
+                  <div className="space-y-4">
+                    {selectedArticle.faqs.map((faq) => (
+                      <div
+                        key={faq.question}
+                        className="p-5 rounded-2xl bg-[#FAF7F2] border border-black/8"
+                      >
+                        <h3 className="text-base font-bold text-[#2C3B1F] mb-2">
+                          {faq.question}
+                        </h3>
+                        <p className="text-sm sm:text-[15px] text-[#5C4426] leading-relaxed">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               {/* SEO Topic Tags */}
               {selectedArticle.seoKeywords.length > 0 && (
