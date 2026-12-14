@@ -1,5 +1,7 @@
 {
   "installCommand": "npm install --legacy-peer-deps",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
     {
       "source": "/((?!assets/|src/|robots\\.txt|sitemap\\.xml|llms\\.txt|google58bb705fe49f637e\\.html).*)",
