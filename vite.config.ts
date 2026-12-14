@@ -572,9 +572,36 @@ export default defineConfig(() => {
             fs.writeFileSync(outPath, html, 'utf-8');
           }
 
-          // Auto-generate dynamic /llms.txt and /llms-full.txt directly from live package & journal data
-          fs.writeFileSync(path.join(distDir, 'llms.txt'), buildLlmsTxt(), 'utf-8');
+          // Auto-generate dynamic /llms.txt, /llms-full.txt, and per-route /md/*.md files
+          // directly from live package & journal data (served by Edge middleware on Accept: text/markdown)
+          const llmsTxt = buildLlmsTxt();
+          fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsTxt, 'utf-8');
           fs.writeFileSync(path.join(distDir, 'llms-full.txt'), buildLlmsFullTxt(), 'utf-8');
+
+          const mdDir = path.join(distDir, 'md');
+          fs.mkdirSync(mdDir, {recursive: true});
+          fs.writeFileSync(path.join(mdDir, 'index.md'), llmsTxt, 'utf-8');
+
+          for (const route of routes) {
+            const plainText = route.bodyHtml
+              .replace(/<h2[^>]*>(.*?)<\/h2>/gi, '\n\n## $1\n\n')
+              .replace(/<h3[^>]*>(.*?)<\/h3>/gi, '\n\n### $1\n\n')
+              .replace(/<li[^>]*>(.*?)<\/li>/gi, '- $1\n')
+              .replace(/<p[^>]*>(.*?)<\/p>/gi, '$1\n\n')
+              .replace(/<a\s+href="([^"]+)"[^>]*>(.*?)<\/a>/gi, '[$2]($1)')
+              .replace(/<[^>]+>/g, '')
+              .replace(/&amp;/g, '&')
+              .replace(/&lt;/g, '<')
+              .replace(/&gt;/g, '>')
+              .replace(/&quot;/g, '"')
+              .replace(/\n{3,}/g, '\n\n')
+              .trim();
+
+            const routeMd = `# ${route.heading}\n\n> ${route.description}\n\n- **Canonical URL:** ${SITE_ORIGIN}${route.canonicalPath ?? route.routePath}\n- **Full AI Knowledge Base:** ${SITE_ORIGIN}/llms-full.txt\n\n${plainText}\n`;
+            const mdOutPath = path.join(mdDir, `${route.routePath.replace(/^\/+/, '')}.md`);
+            fs.mkdirSync(path.dirname(mdOutPath), {recursive: true});
+            fs.writeFileSync(mdOutPath, routeMd, 'utf-8');
+          }
         },
       },
     ],
