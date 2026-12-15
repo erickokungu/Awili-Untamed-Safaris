@@ -20,7 +20,6 @@ interface PackageDetailsPageProps {
   allPackages: SafariPackage[];
   onBack: () => void;
   onSelectPackage: (pkg: SafariPackage) => void;
-  onBookPackage: (pkg: SafariPackage, guests?: number) => void;
 }
 
 export function PackageDetailsPage({
@@ -28,7 +27,6 @@ export function PackageDetailsPage({
   allPackages,
   onBack,
   onSelectPackage,
-  onBookPackage,
 }: PackageDetailsPageProps) {
   const [selectedGuests, setSelectedGuests] = useState(2);
 
@@ -50,7 +48,7 @@ export function PackageDetailsPage({
     .slice(0, 3);
 
   const whatsappUrl = `https://wa.me/254722792069?text=${encodeURIComponent(
-    `Hi Awili Untamed Safaris, I would like details and availability for: ${pkg.title} (${activeTier.label} at $${activeTier.pricePerPerson} pp)`
+    `Hi Awili Untamed Safaris, I would like to book: ${pkg.title}\nGroup Size: ${activeTier.label}\nRate: $${activeTier.pricePerPerson.toLocaleString()} pp (Est. $${(activeTier.pricePerPerson * selectedGuests).toLocaleString()} total)\nPlease share availability and next steps.`
   )}`;
 
   return (
@@ -315,23 +313,25 @@ export function PackageDetailsPage({
 
               {/* Primary Booking Actions */}
               <div className="space-y-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => onBookPackage(pkg, selectedGuests)}
-                  className="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#D2691E] to-[#D4AF37] hover:shadow-lg transition-all cursor-pointer"
-                >
-                  Add {activeTier.label} &amp; Book
-                </button>
-
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-sm text-[#2C3B1F] border-2 border-[#2C3B1F]/20 hover:bg-[#2C3B1F] hover:text-white transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-sm text-white bg-[#15803D] hover:bg-[#166534] shadow-[0_6px_20px_rgba(21,128,61,0.3)] transition-all cursor-pointer"
                 >
-                  <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
-                  <span>WhatsApp Specialist</span>
+                  <WhatsAppIcon className="w-5 h-5" />
+                  <span>Book {activeTier.label} via WhatsApp</span>
                 </a>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  className="w-full py-3 px-6 rounded-xl font-bold text-sm text-[#2C3B1F] border-2 border-[#2C3B1F]/20 hover:bg-[#2C3B1F] hover:text-white transition-all cursor-pointer"
+                >
+                  Customize via Inquiry Form
+                </button>
               </div>
 
               {/* Reassurance Notes */}
@@ -372,7 +372,6 @@ export function PackageDetailsPage({
                 pkg={related}
                 variant="grid"
                 onSelectPackage={onSelectPackage}
-                onBookPackage={onBookPackage}
               />
             ))}
           </div>

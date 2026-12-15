@@ -6,16 +6,17 @@ interface SafariPackageCardProps {
   pkg: SafariPackage;
   variant?: 'grid' | 'list';
   onSelectPackage: (pkg: SafariPackage) => void;
-  onBookPackage: (pkg: SafariPackage) => void;
 }
 
 export function SafariPackageCard({
   pkg,
   variant = 'grid',
   onSelectPackage,
-  onBookPackage,
 }: SafariPackageCardProps) {
   const isList = variant === 'list';
+  const directWhatsappUrl = `https://wa.me/254722792069?text=${encodeURIComponent(
+    `Hi Awili Untamed Safaris, I would like to book: ${pkg.title} (${pkg.duration}, ${pkg.country} — from $${pkg.price.toLocaleString()} pp). Please share availability.`
+  )}`;
 
   return (
     <article
@@ -149,13 +150,14 @@ export function SafariPackageCard({
             >
               Details
             </button>
-            <button
-              type="button"
-              onClick={() => onBookPackage(pkg)}
-              className="flex-1 py-2.5 px-4 text-sm font-semibold rounded-xl text-white bg-gradient-to-r from-[#B85414] to-[#9A430D] hover:from-[#9A430D] hover:to-[#7F3609] shadow-sm hover:shadow-md transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
+            <a
+              href={directWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold rounded-xl text-white bg-gradient-to-r from-[#B85414] to-[#9A430D] hover:from-[#9A430D] hover:to-[#7F3609] shadow-sm hover:shadow-md transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
             >
               Book Now
-            </button>
+            </a>
           </div>
         </div>
       </div>

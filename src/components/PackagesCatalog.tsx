@@ -10,7 +10,6 @@ interface PackagesCatalogProps {
   selectedCountry: CountryFilter;
   onChangeCountry: (country: CountryFilter) => void;
   onSelectPackage: (pkg: SafariPackage) => void;
-  onBookPackage: (pkg: SafariPackage) => void;
 }
 
 type SortOption = 'featured' | 'price-low' | 'price-high' | 'duration' | 'rating';
@@ -21,7 +20,6 @@ export function PackagesCatalog({
   selectedCountry,
   onChangeCountry,
   onSelectPackage,
-  onBookPackage,
 }: PackagesCatalogProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [maxPrice, setMaxPrice] = useState(6000);
@@ -456,7 +454,6 @@ export function PackagesCatalog({
                     pkg={pkg}
                     variant={viewMode}
                     onSelectPackage={onSelectPackage}
-                    onBookPackage={onBookPackage}
                   />
                 ))}
               </div>

@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { BackToTopButton } from './components/BackToTopButton';
-import type { CartItem } from './components/CartDrawer';
 import { Footer } from './components/Footer';
 import { HeroSlideshow } from './components/HeroSlideshow';
 import { ActivePage, CountryFilter, Navbar } from './components/Navbar';
@@ -37,9 +36,6 @@ const JournalPage = lazy(() =>
 );
 const ContactPage = lazy(() =>
   import('./components/ContactPage').then((m) => ({ default: m.ContactPage }))
-);
-const CartDrawer = lazy(() =>
-  import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer }))
 );
 const LegalPage = lazy(() =>
   import('./components/LegalPage').then((m) => ({ default: m.LegalPage }))
@@ -148,8 +144,6 @@ export default function App() {
   const [selectedArticle, setSelectedArticle] = useState<JournalArticle | null>(
     initialRoute.article
   );
-  const [cartOpen, setCartOpen] = useState(false);
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
 
   // Handle browser Back / Forward buttons
   useEffect(() => {
@@ -303,42 +297,6 @@ export default function App() {
     }
   };
 
-  const handleBookPackage = (pkg: SafariPackage, guests = 2) => {
-    setCartItems((prev) => {
-      const existing = prev.find((item) => item.pkg.id === pkg.id);
-      if (existing) {
-        return prev.map((item) =>
-          item.pkg.id === pkg.id ? { ...item, guests } : item
-        );
-      }
-      return [
-        ...prev,
-        {
-          pkg,
-          guests,
-          travelDate: '',
-        },
-      ];
-    });
-    setCartOpen(true);
-  };
-
-  const handleUpdateGuests = (id: string, guests: number) => {
-    setCartItems((prev) =>
-      prev.map((item) => (item.pkg.id === id ? { ...item, guests } : item))
-    );
-  };
-
-  const handleUpdateDate = (id: string, travelDate: string) => {
-    setCartItems((prev) =>
-      prev.map((item) => (item.pkg.id === id ? { ...item, travelDate } : item))
-    );
-  };
-
-  const handleRemoveItem = (id: string) => {
-    setCartItems((prev) => prev.filter((item) => item.pkg.id !== id));
-  };
-
   const scrollToContact = () => {
     if (activePage !== 'home') {
       handleNavigate('home', undefined, '#contact');
@@ -350,12 +308,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#3D2F1F]">
-      <Navbar
-        activePage={activePage}
-        onNavigate={handleNavigate}
-        cartCount={cartItems.length}
-        onOpenCart={() => setCartOpen(true)}
-      />
+      <Navbar activePage={activePage} onNavigate={handleNavigate} />
 
       <main className="flex-1">
         {activePage === 'home' && (
@@ -367,7 +320,6 @@ export default function App() {
             <StatsAndFeatured
               packages={SAFARI_PACKAGES}
               onSelectPackage={handleSelectPackage}
-              onBookPackage={handleBookPackage}
               onViewAllPackages={() => handleNavigate('packages', 'all')}
             />
             <Suspense fallback={null}>
@@ -391,7 +343,6 @@ export default function App() {
               selectedCountry={selectedCountry}
               onChangeCountry={handleChangeCountry}
               onSelectPackage={handleSelectPackage}
-              onBookPackage={handleBookPackage}
             />
             <ContactSection />
           </Suspense>
@@ -406,7 +357,6 @@ export default function App() {
                 handleNavigate(previousPage === 'package-details' ? 'packages' : previousPage)
               }
               onSelectPackage={handleSelectPackage}
-              onBookPackage={handleBookPackage}
             />
             <ContactSection />
           </Suspense>
@@ -453,22 +403,6 @@ export default function App() {
       </main>
 
       <Footer onNavigate={handleNavigate} />
-
-      {/* Trip Planner Cart Drawer */}
-      {(cartOpen || cartItems.length > 0) && (
-        <Suspense fallback={null}>
-          <CartDrawer
-            open={cartOpen}
-            items={cartItems}
-            onClose={() => setCartOpen(false)}
-            onUpdateGuests={handleUpdateGuests}
-            onUpdateDate={handleUpdateDate}
-            onRemoveItem={handleRemoveItem}
-            onClearCart={() => setCartItems([])}
-            onBrowsePackages={() => handleNavigate('packages', 'all')}
-          />
-        </Suspense>
-      )}
 
       {/* Auto-hiding Back to Top Button (2s inactivity) */}
       <BackToTopButton />

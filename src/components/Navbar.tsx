@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { ChevronDown, Menu, ShoppingBag, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 
 export type ActivePage =
@@ -16,8 +16,6 @@ export type CountryFilter = 'all' | 'kenya' | 'tanzania' | 'uganda' | 'rwanda';
 interface NavbarProps {
   activePage: ActivePage;
   onNavigate: (page: ActivePage, country?: CountryFilter, hash?: string) => void;
-  cartCount: number;
-  onOpenCart: () => void;
 }
 
 const SAFARI_DESTINATIONS: { country: CountryFilter; label: string; region: string }[] = [
@@ -27,7 +25,7 @@ const SAFARI_DESTINATIONS: { country: CountryFilter; label: string; region: stri
   { country: 'rwanda', label: 'Rwanda Safaris', region: 'Volcanoes · Akagera' },
 ];
 
-export function Navbar({ activePage, onNavigate, cartCount, onOpenCart }: NavbarProps) {
+export function Navbar({ activePage, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [safarisDropdownOpen, setSafarisDropdownOpen] = useState(false);
   const [mobileSafarisOpen, setMobileSafarisOpen] = useState(true);
@@ -263,24 +261,6 @@ export function Navbar({ activePage, onNavigate, cartCount, onOpenCart }: Navbar
 
         {/* Zone 3: Right Actions */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenCart}
-            className={`relative inline-flex items-center justify-center w-10 h-10 rounded-xl transition-colors cursor-pointer shrink-0 ${
-              isOverHero
-                ? 'bg-white/15 text-white hover:bg-white/25 backdrop-blur-xs'
-                : 'bg-[#D2691E]/10 text-[#2C3B1F] hover:bg-[#D2691E]/20'
-            }`}
-            aria-label={`Open safari trip planner (${cartCount} packages)`}
-          >
-            <ShoppingBag className="w-5 h-5" />
-            {cartCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-[#D2691E] text-white text-[11px] font-bold flex items-center justify-center tabular-nums">
-                {cartCount}
-              </span>
-            )}
-          </button>
-
           <a
             href="/contact"
             onClick={(e) => handleLinkClick('contact', undefined, undefined, e)}

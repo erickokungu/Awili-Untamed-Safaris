@@ -5,14 +5,12 @@ import { SafariPackageCard } from './SafariPackageCard';
 interface StatsAndFeaturedProps {
   packages: SafariPackage[];
   onSelectPackage: (pkg: SafariPackage) => void;
-  onBookPackage: (pkg: SafariPackage) => void;
   onViewAllPackages: () => void;
 }
 
 export function StatsAndFeatured({
   packages,
   onSelectPackage,
-  onBookPackage,
   onViewAllPackages,
 }: StatsAndFeaturedProps) {
   const featured = packages.filter((p) => p.isFeatured).slice(0, 6);
@@ -83,7 +81,6 @@ export function StatsAndFeatured({
                 pkg={pkg}
                 variant="grid"
                 onSelectPackage={onSelectPackage}
-                onBookPackage={onBookPackage}
               />
             ))}
           </div>
