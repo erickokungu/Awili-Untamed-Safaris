@@ -71,7 +71,7 @@ export function CartDrawer({
     setFormError('');
 
     if (!guestName.trim() || !guestEmail.trim()) {
-      setFormError('Please enter your name and email address to request this booking.');
+      setFormError('Please fill in your Full Name and Email Address before submitting via WhatsApp.');
       return;
     }
 
@@ -79,6 +79,23 @@ export function CartDrawer({
       setFormError('Please enter a valid email address.');
       return;
     }
+
+    const whatsappText = [
+      'Hi Awili Untamed Safaris, here is my Safari Planner booking request:',
+      ...items.map((item) => {
+        const rate = getPerPersonRateForGuests(item.pkg.price, item.guests);
+        return `• ${item.pkg.title} (${item.guests} travelers at $${rate.toLocaleString()} pp${item.travelDate ? `, start ${item.travelDate}` : ''}) — $${(rate * item.guests).toLocaleString()}`;
+      }),
+      `Estimated Total: $${totalAmount.toLocaleString()}`,
+      `Full Name: ${guestName.trim()}`,
+      `Email: ${guestEmail.trim()}`,
+      guestPhone.trim() ? `Phone / WhatsApp: ${guestPhone.trim()}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const waUrl = `https://wa.me/254722792069?text=${encodeURIComponent(whatsappText)}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
 
     setBookedSuccess(true);
     onClearCart();
@@ -133,9 +150,9 @@ export function CartDrawer({
                 Reservation Request Confirmed
               </h3>
               <p className="text-sm text-[#6B4E2A] leading-relaxed">
-                Thank you, <strong>{guestName}</strong>. Our Awili Untamed Safaris specialists in
-                Nairobi have received your itinerary request and will confirm lodge availability
-                at <strong>{guestEmail}</strong> within 24 hours.
+                Thank you, <strong>{guestName}</strong>. WhatsApp has opened with your complete
+                safari planner request—send the message there and our Nairobi specialists will
+                confirm lodge availability right away.
               </p>
               <button
                 type="button"
@@ -321,33 +338,11 @@ export function CartDrawer({
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-[#D2691E] to-[#D4AF37] hover:shadow-lg transition-all cursor-pointer"
+                  className="w-full py-3.5 rounded-xl font-bold text-white bg-[#15803D] hover:bg-[#166534] shadow-[0_6px_22px_rgba(21,128,61,0.3)] transition-all cursor-pointer inline-flex items-center justify-center gap-2.5"
                 >
-                  Confirm Safari Booking Request
+                  <WhatsAppIcon className="w-5 h-5" />
+                  <span>Send Booking Request via WhatsApp</span>
                 </button>
-
-                <a
-                  href={`https://wa.me/254722792069?text=${encodeURIComponent(
-                    [
-                      'Hi Awili Untamed Safaris, here is my Safari Planner request:',
-                      ...items.map((item) => {
-                        const rate = getPerPersonRateForGuests(item.pkg.price, item.guests);
-                        return `• ${item.pkg.title} (${item.guests} travelers at $${rate.toLocaleString()} pp${item.travelDate ? `, start ${item.travelDate}` : ''}) — $${(rate * item.guests).toLocaleString()}`;
-                      }),
-                      `Estimated Total: $${totalAmount.toLocaleString()}`,
-                      guestName ? `Name: ${guestName}` : null,
-                      guestEmail ? `Email: ${guestEmail}` : null,
-                    ]
-                      .filter(Boolean)
-                      .join('\n')
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 rounded-xl font-semibold text-sm text-[#2C3B1F] border-2 border-[#2C3B1F]/15 hover:bg-[#2C3B1F] hover:text-white transition-colors inline-flex items-center justify-center gap-2"
-                >
-                  <WhatsAppIcon className="w-5 h-5 text-[#25D366]" />
-                  <span>Send Plan via WhatsApp</span>
-                </a>
               </form>
             </>
           )}

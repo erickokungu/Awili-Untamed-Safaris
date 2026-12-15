@@ -11,16 +11,25 @@ export function ContactSection() {
   const [groupSize, setGroupSize] = useState('');
   const [interest, setInterest] = useState('');
   const [message, setMessage] = useState('');
-  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
+    setSubmitted(false);
 
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      setErrorMsg('Please fill in your name, email address, and safari details.');
+    const missing: string[] = [];
+    if (!name.trim()) missing.push('Full Name');
+    if (!email.trim()) missing.push('Email Address');
+    if (!phone.trim()) missing.push('Phone / WhatsApp');
+    if (!travelDates.trim()) missing.push('Preferred Travel Dates');
+    if (!groupSize) missing.push('Group Size');
+    if (!interest) missing.push('Safari Interest');
+    if (!message.trim()) missing.push('Safari Details');
+
+    if (missing.length > 0) {
+      setErrorMsg(`Please complete all required fields: ${missing.join(', ')}.`);
       return;
     }
 
@@ -30,19 +39,32 @@ export function ContactSection() {
       return;
     }
 
-    setSubmitting(true);
-    window.setTimeout(() => {
-      setSubmitting(false);
-      setSubmitted(true);
-      setName('');
-      setEmail('');
-      setPhone('');
-      setSubject('');
-      setTravelDates('');
-      setGroupSize('');
-      setInterest('');
-      setMessage('');
-    }, 450);
+    const whatsappText = [
+      'Hi Awili Untamed Safaris, I would like to submit a safari inquiry:',
+      `Full Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
+      `Phone / WhatsApp: ${phone.trim()}`,
+      subject.trim() ? `Subject: ${subject.trim()}` : null,
+      `Preferred Travel Dates: ${travelDates.trim()}`,
+      `Group Size: ${groupSize}`,
+      `Safari Interest: ${interest}`,
+      `Safari Details: ${message.trim()}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const waUrl = `https://wa.me/254722792069?text=${encodeURIComponent(whatsappText)}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+    setSubmitted(true);
+    setName('');
+    setEmail('');
+    setPhone('');
+    setSubject('');
+    setTravelDates('');
+    setGroupSize('');
+    setInterest('');
+    setMessage('');
   };
 
   return (
@@ -216,11 +238,12 @@ export function ContactSection() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="contact-phone" className="block text-xs font-semibold text-[#F0E6D2] mb-1.5">
-                  Phone / WhatsApp
+                  Phone / WhatsApp *
                 </label>
                 <input
                   id="contact-phone"
                   type="tel"
+                  required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+1 234 567 8900"
@@ -229,7 +252,7 @@ export function ContactSection() {
               </div>
               <div>
                 <label htmlFor="contact-subject" className="block text-xs font-semibold text-[#F0E6D2] mb-1.5">
-                  Subject
+                  Subject <span className="text-white/60 font-normal">(Optional)</span>
                 </label>
                 <input
                   id="contact-subject"
@@ -245,11 +268,12 @@ export function ContactSection() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="contact-dates" className="block text-xs font-semibold text-[#F0E6D2] mb-1.5">
-                  Preferred Travel Dates
+                  Preferred Travel Dates *
                 </label>
                 <input
                   id="contact-dates"
                   type="text"
+                  required
                   value={travelDates}
                   onChange={(e) => setTravelDates(e.target.value)}
                   placeholder="e.g. July 2027"
@@ -258,10 +282,11 @@ export function ContactSection() {
               </div>
               <div>
                 <label htmlFor="contact-group" className="block text-xs font-semibold text-[#F0E6D2] mb-1.5">
-                  Group Size
+                  Group Size *
                 </label>
                 <select
                   id="contact-group"
+                  required
                   value={groupSize}
                   onChange={(e) => setGroupSize(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl bg-white/8 border border-white/15 text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/60"
@@ -277,10 +302,11 @@ export function ContactSection() {
 
             <div>
               <label htmlFor="contact-interest" className="block text-xs font-semibold text-[#F0E6D2] mb-1.5">
-                Safari Interest
+                Safari Interest *
               </label>
               <select
                 id="contact-interest"
+                required
                 value={interest}
                 onChange={(e) => setInterest(e.target.value)}
                 className="w-full px-4 py-3 rounded-xl bg-white/8 border border-white/15 text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/60"
@@ -321,40 +347,20 @@ export function ContactSection() {
               <div className="p-4 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-100 text-sm flex items-center justify-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-emerald-300 shrink-0" />
                 <span>
-                  Asante! Your custom safari inquiry has been received. Our Nairobi specialists will
-                  reply within 24 hours.
+                  Asante! WhatsApp has opened with your safari inquiry details. Send the message
+                  there and our Nairobi specialists will reply shortly.
                 </span>
               </div>
             )}
 
-            <div className="flex flex-col sm:flex-row gap-3 pt-1">
+            <div className="pt-1">
               <button
                 type="submit"
-                disabled={submitting}
-                className="flex-1 py-3.5 px-5 rounded-xl font-bold text-base text-[#182016] bg-gradient-to-r from-[#D4AF37] to-[#E8C868] hover:from-[#E8C868] hover:to-[#D4AF37] transition-all cursor-pointer disabled:opacity-60"
+                className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-xl font-bold text-base text-white bg-[#15803D] hover:bg-[#166534] shadow-[0_6px_22px_rgba(21,128,61,0.35)] transition-all cursor-pointer"
               >
-                {submitting ? 'Sending Inquiry...' : 'Send Safari Inquiry'}
+                <WhatsAppIcon className="w-5 h-5" />
+                <span>Send Safari Inquiry via WhatsApp</span>
               </button>
-              <a
-                href={`https://wa.me/254722792069?text=${encodeURIComponent(
-                  [
-                    'Hi Awili Untamed Safaris, I would like to inquire about a safari:',
-                    name ? `Name: ${name}` : null,
-                    travelDates ? `Dates: ${travelDates}` : null,
-                    groupSize ? `Group: ${groupSize}` : null,
-                    interest ? `Interest: ${interest}` : null,
-                    message ? `Details: ${message}` : null,
-                  ]
-                    .filter(Boolean)
-                    .join('\n')
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl font-bold text-sm text-white border border-white/25 hover:bg-white/10 transition-colors whitespace-nowrap"
-              >
-                <WhatsAppIcon className="w-5 h-5 text-[#25D366]" />
-                <span>Send via WhatsApp</span>
-              </a>
             </div>
           </form>
         </div>
