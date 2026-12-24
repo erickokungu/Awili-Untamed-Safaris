@@ -122,7 +122,7 @@ export function PackageDetailsPage({
           {/* Left Column: Full Trip Details */}
           <div className="lg:col-span-8 space-y-10">
             {/* Overview */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-black/8 shadow-[0_6px_26px_rgba(44,59,31,0.04)]">
+            <div data-aos="fade-up" className="bg-white rounded-3xl p-6 sm:p-8 border border-black/8 shadow-[0_6px_26px_rgba(44,59,31,0.04)]">
               <h2
                 className="text-2xl sm:text-3xl font-bold text-[#2C3B1F] mb-4"
                 style={{ fontFamily: 'var(--font-heading)' }}
@@ -153,7 +153,7 @@ export function PackageDetailsPage({
             </div>
 
             {/* Safari Highlights */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-black/8 shadow-[0_6px_26px_rgba(44,59,31,0.04)]">
+            <div data-aos="fade-up" data-aos-delay="80" className="bg-white rounded-3xl p-6 sm:p-8 border border-black/8 shadow-[0_6px_26px_rgba(44,59,31,0.04)]">
               <h2
                 className="text-2xl sm:text-3xl font-bold text-[#2C3B1F] mb-5"
                 style={{ fontFamily: 'var(--font-heading)' }}

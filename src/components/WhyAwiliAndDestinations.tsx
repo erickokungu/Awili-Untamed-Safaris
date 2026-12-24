@@ -10,9 +10,9 @@ interface WhyAwiliAndDestinationsProps {
 const FEATURES = [
   {
     icon: ShieldCheck,
-    title: 'Expert Local Guides',
+    title: 'Expert Kenyan Guides',
     description:
-      'Born and raised in East Africa, our certified guides bring decades of wildlife tracking expertise and cultural knowledge.',
+      'Born and raised in Kenya, our KPSGA-certified guides bring decades of wildlife tracking expertise and local cultural knowledge.',
   },
   {
     icon: Sliders,
@@ -28,9 +28,9 @@ const FEATURES = [
   },
   {
     icon: Globe2,
-    title: 'Multi-Country Tours',
+    title: 'All Kenya Destinations',
     description:
-      'Seamlessly combine Kenya, Tanzania, Uganda, and Rwanda into one cohesive East African expedition.',
+      'Seamlessly combine Maasai Mara, Amboseli, Nairobi National Park, Lake Nakuru, Samburu, and Diani Beach in one journey.',
   },
   {
     icon: Heart,
@@ -52,7 +52,7 @@ export function WhyAwiliAndDestinations({ onSelectDestination }: WhyAwiliAndDest
       {/* Why Awili */}
       <section className="px-4 sm:px-6 py-16 md:py-24 bg-gradient-to-b from-[#F2EDE3] to-[#FAF7F2]">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-14 max-w-3xl mx-auto">
+          <div data-aos="fade-up" className="text-center mb-14 max-w-3xl mx-auto">
             <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#9A430D] mb-3">
               Why Awili Untamed Safaris
             </div>
@@ -63,9 +63,9 @@ export function WhyAwiliAndDestinations({ onSelectDestination }: WhyAwiliAndDest
               More Than a Trip — Memories to Last a Lifetime
             </h2>
             <p className="text-[#5C4426] text-base sm:text-lg leading-relaxed mb-4">
-              Driven by a passion for wildlife, nature, and authentic African hospitality, we craft
-              personalized luxury safaris, family holidays, and adventurous escapes across Kenya and
-              East Africa.
+              Driven by a passion for wildlife, nature, and authentic Kenyan hospitality, we craft
+              personalized luxury safaris, family holidays, and adventurous escapes across
+              Kenya&apos;s premier national parks and reserves.
             </p>
             <p className="text-[#6B4E2A] text-sm sm:text-base leading-relaxed">
               Our mission is to connect travelers with the beauty of Africa while promoting
@@ -75,11 +75,13 @@ export function WhyAwiliAndDestinations({ onSelectDestination }: WhyAwiliAndDest
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {FEATURES.map((item) => {
+            {FEATURES.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
+                  data-aos="fade-up"
+                  data-aos-delay={String((idx % 3) * 80)}
                   className="group relative bg-white rounded-3xl p-8 border border-black/5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.09)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden"
                 >
                   <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#D4AF37] to-[#D2691E] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
@@ -105,27 +107,29 @@ export function WhyAwiliAndDestinations({ onSelectDestination }: WhyAwiliAndDest
       {/* Top Destinations */}
       <section className="px-4 sm:px-6 py-16 md:py-24 bg-[#FAF7F2]">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-14 max-w-2xl mx-auto">
+          <div data-aos="fade-up" className="text-center mb-14 max-w-2xl mx-auto">
             <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#9A430D] mb-3">
-              Top Destinations
+              Top Kenya Destinations
             </div>
             <h2
               className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#2C3B1F] mb-4"
               style={{ fontFamily: 'var(--font-heading)', textWrap: 'balance' }}
             >
-              Where Will Africa Take You?
+              Where Will Kenya Take You?
             </h2>
             <p className="text-[#5C4426] text-base sm:text-lg leading-relaxed">
-              From the Great Migration to misty mountain gorillas — explore East Africa&apos;s
-              most iconic destinations.
+              From the Maasai Mara Great Migration to Amboseli&apos;s Kilimanjaro elephants and
+              Nairobi National Park — explore Kenya&apos;s most iconic destinations.
             </p>
           </div>
 
           <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {DESTINATIONS.map((dest) => (
+            {DESTINATIONS.map((dest, idx) => (
               <button
                 key={dest.country}
                 type="button"
+                data-aos="fade-up"
+                data-aos-delay={String(idx * 80)}
                 onClick={() => onSelectDestination(dest.country)}
                 className="group relative aspect-[3/4] rounded-3xl overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
               >

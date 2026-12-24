@@ -75,7 +75,7 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       className="relative min-h-[600px] h-[92svh] sm:h-screen max-h-[960px] overflow-hidden bg-[#1b2516] select-none"
-      aria-label="East Africa Safari Showcase"
+      aria-label="Kenya Safari Showcase"
     >
       {/* Ken Burns Slideshow */}
       <div className="absolute inset-0">
@@ -152,7 +152,7 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
               className="absolute left-0 top-1/2 w-9 h-px bg-white/90"
               aria-hidden="true"
             />
-            Private journeys through East Africa
+            Private journeys through Kenya
           </div>
 
           <h1
@@ -198,8 +198,9 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
               animationDelay: '0.35s',
             }}
           >
-            Thoughtfully crafted safaris across Kenya, Tanzania, Uganda and Rwanda — guided by
-            local knowledge, shaped around you.
+            Thoughtfully crafted safaris across Kenya — Maasai Mara, Amboseli, Nairobi National
+            Park, Lake Nakuru, Samburu and Diani Beach — guided by local knowledge, shaped around
+            you.
           </p>
 
           <div

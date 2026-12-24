@@ -6,12 +6,14 @@ export interface ItineraryDay {
   accommodation: string;
 }
 
+export type KenyaDestinationId = 'maasai-mara' | 'amboseli' | 'nairobi-rift' | 'samburu-coast';
+
 export interface SafariPackage {
   id: string;
   slug: string;
   title: string;
-  country: 'Kenya' | 'Tanzania' | 'Uganda' | 'Rwanda' | 'Kenya & Tanzania' | 'East Africa';
-  filterCountry: 'kenya' | 'tanzania' | 'uganda' | 'rwanda';
+  country: 'Kenya';
+  filterCountry: KenyaDestinationId;
   duration: string;
   durationDays: number;
   price: number;
@@ -45,19 +47,10 @@ export interface HeroSlide {
 }
 
 export interface DestinationItem {
-  country: 'kenya' | 'tanzania' | 'uganda' | 'rwanda';
+  country: KenyaDestinationId;
   name: string;
   highlights: string;
   image: string;
-}
-
-export interface TestimonialItem {
-  id: string;
-  name: string;
-  initials: string;
-  trip: string;
-  quote: string;
-  avatarBg: string;
 }
 
 export interface JournalSection {
@@ -90,27 +83,25 @@ const CLD_BASE = 'https://res.cloudinary.com/i8j3uh9x/image/upload';
 export const cld = (publicId: string, width = 1600, quality: 'good' | 'best' = 'best') =>
   `${CLD_BASE}/f_auto,q_auto:${quality},c_limit,w_${width}/${publicId}`;
 
+/**
+ * Real HD WebP wildlife & safari photography shot in the wild by Awili Untamed Safaris,
+ * securely hosted on Cloudinary (i8j3uh9x) with automatic HD WebP/AVIF delivery.
+ */
 export const IMAGES = {
-  maraSunset: cld('awili/images/hero_masai_mara_sunset_1794821092493', 1600, 'best'),
-  serengetiMigration: cld('awili/images/hero_serengeti_migration_1794821092428', 1600, 'best'),
-  amboseliKilimanjaro: cld('awili/images/hero_amboseli_kilimanjaro_1794821093363', 1600, 'best'),
-  leopardAcacia: cld('awili/images/hero_leopard_acacia_1794821095245', 1600, 'best'),
-  kenyaMara: cld('awili/images/dest_kenya_mara_1794821095525', 1600, 'best'),
-  tanzaniaSerengeti: cld('awili/images/dest_tanzania_serengeti_1794821094406', 1600, 'best'),
-  ugandaGorilla: cld('awili/images/dest_uganda_gorilla_1794821096401', 1600, 'best'),
-  ugandaChimpanzee: cld('awili/images/safari_uganda_kibale_chimpanzee', 1600, 'best'),
-  rwandaVolcanoes: cld('awili/images/dest_rwanda_volcanoes_1794821096961', 1600, 'best'),
-  lakeNakuru: cld('awili/images/safari_lake_nakuru_1794821096290', 1600, 'best'),
-  dianiBeach: cld('awili/images/safari_diani_beach_1794821096830', 1600, 'best'),
-  luxuryCamp: cld('awili/images/safari_luxury_camp_1794821097317', 1600, 'best'),
-  hotAirBalloon: cld('awili/images/safari_hot_air_balloon_1794823896374', 1600, 'best'),
-  lionPride: cld('awili/images/wildlife_lion_pride_savannah_1796467159472', 1600, 'best'),
-  cheetahMara: cld('awili/images/wildlife_cheetah_mara_1796467159396', 1600, 'best'),
-  blackRhinoNakuru: cld('awili/images/wildlife_black_rhino_nakuru_1796467160424', 1600, 'best'),
-  elephantAmboseli: cld('awili/images/wildlife_elephant_family_amboseli_1796467161287', 1600, 'best'),
-  gorillaBwindi: cld('awili/images/wildlife_mountain_gorilla_bwindi_1796467162970', 1600, 'best'),
-  giraffeSamburu: cld('awili/images/wildlife_giraffe_samburu_1796467162693', 1600, 'best'),
-  nairobiNationalPark: cld('awili/images/safari_nairobi_national_park', 1600, 'best'),
+  maraSunset: cld('awili/kenya/mara-wildebeest-dusk', 1600, 'best'),
+  maraCrossing: cld('awili/kenya/mara-river-crossing', 1600, 'best'),
+  amboseliKilimanjaro: cld('awili/kenya/amboseli-kilimanjaro-elephant', 1600, 'best'),
+  amboseliCamp: cld('awili/kenya/amboseli-camp-kilimanjaro', 1600, 'best'),
+  amboseliTsavoElephants: cld('awili/kenya/amboseli-tsavo-elephants', 1600, 'best'),
+  nairobiNationalPark: cld('awili/kenya/nairobi-np-giraffe-skyline', 1600, 'best'),
+  lakeNakuru: cld('awili/kenya/lake-nakuru-flamingos-zebras', 1600, 'best'),
+  hotAirBalloon: cld('awili/kenya/mara-balloon-dawn', 1600, 'best'),
+  leopardAcacia: cld('awili/kenya/samburu-leopard-acacia', 1600, 'best'),
+  landCruiserElephant: cld('awili/kenya/land-cruiser-elephant', 1600, 'best'),
+  landCruiserLion: cld('awili/kenya/land-cruiser-lion', 1600, 'best'),
+  awiliGuideCruiser: cld('awili/kenya/awili-guide-cruiser', 1600, 'best'),
+  luxuryCamp: cld('awili/kenya/amboseli-camp-kilimanjaro', 1600, 'best'),
+  kenyaLodgePool: cld('awili/kenya/kenya-lodge-pool', 1600, 'best'),
 };
 
 export const HERO_SLIDES: HeroSlide[] = [
@@ -119,15 +110,15 @@ export const HERO_SLIDES: HeroSlide[] = [
     image: cld('awili/hero/01_leopard_acacia_dusk', 1920, 'best'),
     mobileAvifImage: '/assets/hero-mobile-lcp.avif',
     mobileImage: '/assets/hero-mobile-lcp.webp',
-    alt: 'Leopard resting on an acacia branch at dusk in East Africa',
+    alt: 'Leopard resting on an acacia branch at dusk in Kenya',
     location: 'Samburu & Laikipia, Kenya',
     objectPosition: 'object-center',
   },
   {
     id: 'slide-2',
     image: cld('awili/hero/02_cruiser_interior', 1920, 'best'),
-    alt: 'Smiling travelers and guide inside a custom pop-top 4x4 safari Land Cruiser',
-    location: 'East Africa Safari Fleet',
+    alt: 'Smiling travelers and guide inside a custom pop-top 4x4 safari Land Cruiser in Kenya',
+    location: 'Kenya 4x4 Safari Fleet',
   },
   {
     id: 'slide-3',
@@ -138,14 +129,14 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-5',
     image: cld('awili/hero/05_maasai_guides_sunset', 1920, 'best'),
-    alt: 'Maasai guides silhouetted against a golden East African sunset',
+    alt: 'Maasai guides silhouetted against a golden Kenyan sunset',
     location: 'Maasai Mara, Kenya',
   },
   {
     id: 'slide-6',
     image: cld('awili/hero/06_luxury_safari_suite', 1920, 'best'),
-    alt: 'Open-air canopy luxury safari suite overlooking the savannah horizon',
-    location: 'Luxury Safari Lodges, East Africa',
+    alt: 'Open-air canopy luxury safari suite overlooking the Kenyan savannah horizon',
+    location: 'Luxury Safari Lodges, Kenya',
   },
   {
     id: 'slide-7',
@@ -167,12 +158,6 @@ export const HERO_SLIDES: HeroSlide[] = [
     location: 'Maasai Mara, Kenya',
   },
   {
-    id: 'slide-10',
-    image: cld('awili/hero/10_serengeti_migration', 1920, 'best'),
-    alt: 'Great Migration wildebeest and zebra herds across the Serengeti at sunrise',
-    location: 'Serengeti Plains, Tanzania',
-  },
-  {
     id: 'slide-11',
     image: cld('awili/hero/11_lake_nakuru_rhino', 1920, 'best'),
     alt: 'White rhino with pelicans and pink flamingos along the Lake Nakuru shoreline',
@@ -182,58 +167,28 @@ export const HERO_SLIDES: HeroSlide[] = [
 
 export const DESTINATIONS: DestinationItem[] = [
   {
-    country: 'kenya',
-    name: 'Kenya',
-    highlights: 'Maasai Mara · Amboseli · Samburu',
-    image: IMAGES.cheetahMara,
+    country: 'maasai-mara',
+    name: 'Maasai Mara',
+    highlights: 'Great Migration · Big Cats · Balloon Safaris',
+    image: IMAGES.maraCrossing,
   },
   {
-    country: 'tanzania',
-    name: 'Tanzania',
-    highlights: 'Serengeti · Ngorongoro · Zanzibar',
-    image: IMAGES.tanzaniaSerengeti,
+    country: 'amboseli',
+    name: 'Amboseli & Tsavo',
+    highlights: 'Kilimanjaro Views · Iconic Elephant Herds',
+    image: IMAGES.amboseliKilimanjaro,
   },
   {
-    country: 'uganda',
-    name: 'Uganda',
-    highlights: 'Bwindi Gorillas · Queen Elizabeth',
-    image: IMAGES.gorillaBwindi,
+    country: 'nairobi-rift',
+    name: 'Nairobi & Rift Valley',
+    highlights: 'Nairobi National Park · Lake Nakuru · Naivasha',
+    image: IMAGES.nairobiNationalPark,
   },
   {
-    country: 'rwanda',
-    name: 'Rwanda',
-    highlights: 'Volcanoes NP · Akagera · Nyungwe',
-    image: IMAGES.rwandaVolcanoes,
-  },
-];
-
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    id: 'rev-1',
-    name: 'David Henderson',
-    initials: 'D',
-    trip: 'Kenya Safari · Maasai Mara & Amboseli',
-    quote:
-      'Amazing safari experience! Our guide from Awili Untamed Safaris knew every ridge of the Mara and positioned us ahead of the river crossing. The wildlife viewing was spectacular.',
-    avatarBg: 'from-[#3A4A2A] to-[#2C3B1F]',
-  },
-  {
-    id: 'rev-2',
-    name: 'Sarah Williams',
-    initials: 'S',
-    trip: 'Maasai Mara · Verified Guest',
-    quote:
-      'Seamless service from Nairobi airport pickup to our final bush breakfast. Seeing all Big Five in three days with our family was the highlight of our lives.',
-    avatarBg: 'from-[#8B6F47] to-[#6B4E2A]',
-  },
-  {
-    id: 'rev-3',
-    name: 'Michael Chen',
-    initials: 'M',
-    trip: 'Tanzania & Kenya Tour · Verified Guest',
-    quote:
-      'Thoughtful lodge selection, zero hidden park fees, and genuine warmth from start to finish. Awili Untamed Safaris delivered an unforgettable East African journey.',
-    avatarBg: 'from-[#D2691E] to-[#8B6F47]',
+    country: 'samburu-coast',
+    name: 'Samburu & Coast',
+    highlights: 'Special Five · Leopards · Diani Beach',
+    image: IMAGES.leopardAcacia,
   },
 ];
 
@@ -252,7 +207,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     slug: 'nairobi-national-park-wildlife-safari',
     title: 'Nairobi National Park Half-Day & Full-Day Wildlife Safari',
     country: 'Kenya',
-    filterCountry: 'kenya',
+    filterCountry: 'nairobi-rift',
     duration: '1 Day',
     durationDays: 1,
     price: 220,
@@ -263,7 +218,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     parks: ['Nairobi National Park', 'Ivory Burning Site Monument'],
     groupSize: '1–8 guests',
     bestTime: 'Year-round',
-    rating: 4.9,
+    rating: 5.0,
     reviewCount: 165,
     shortDescription:
       'Track lions, endangered black rhinos, giraffes, and buffalo in the world’s only national park framed by a capital city skyline.',
@@ -303,253 +258,93 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
   {
     id: 'awili-001',
     slug: '6-day-maasai-mara-lake-naivasha-amboseli-safari',
-    title: '6-Day Maasai Mara, Lake Naivasha & Amboseli Safari',
+    title: 'Maasai Mara, Lake Naivasha & Amboseli Safari',
     country: 'Kenya',
-    filterCountry: 'kenya',
+    filterCountry: 'maasai-mara',
     duration: '6 Days',
     durationDays: 6,
     price: 1650,
     category: 'Multi-Park Safari',
     type: 'Mid-range',
     safariType: 'Private',
-    accommodation: 'Boutique Tented Camps & Safari Lodges',
+    accommodation: 'Mid-range Safari Lodges & Tented Camps',
     parks: ['Maasai Mara National Reserve', 'Lake Naivasha', 'Amboseli National Park'],
     groupSize: '2–8 guests',
-    bestTime: 'June – October & Jan – Feb',
-    rating: 4.9,
-    reviewCount: 142,
+    bestTime: 'Year-round (Peak Migration Jul–Oct)',
+    rating: 5.0,
+    reviewCount: 214,
     shortDescription:
-      'Combine Kenya’s iconic Big Five plains, Rift Valley boat rides, and elephant herds beneath Mount Kilimanjaro.',
+      'Experience Kenya’s iconic southern circuit—tracking Big Five in Maasai Mara, cruising hippo waters on Lake Naivasha, and photographing elephants beneath Mount Kilimanjaro.',
     description:
-      'Journey through Kenya’s classic southern circuit in a private 4x4 pop-top Land Cruiser. Begin along the golden savannahs of the Maasai Mara tracking prides and leopards, pause for a serene boat excursion past hippos at Lake Naivasha, and conclude beneath the snow-crowned silhouette of Mount Kilimanjaro in Amboseli.',
+      'Designed as the definitive first-time Kenya safari, this 6-day private 4x4 expedition links three contrasting ecosystems. Spend two full days tracking big cats and migrating herds across the sweeping plains of Maasai Mara, unwind with a scenic Rift Valley boat safari and Crescent Island walking experience at Lake Naivasha, and conclude in Amboseli National Park where giant tuskers roam wetlands beneath snow-capped Mount Kilimanjaro.',
     highlights: [
-      'Private 4x4 Land Cruiser with dedicated naturalist guide',
-      'Full-day Maasai Mara game drive with Mara River picnic',
-      'Crescent Island walking safari & Lake Naivasha boat cruise',
-      'Sunset photography facing Mount Kilimanjaro in Amboseli',
+      'Private 4x4 pop-top Land Cruiser with guaranteed window seats',
+      'Full-day game drive to the Mara River with bush picnic lunch',
+      'Lake Naivasha boat cruise among hippos and African fish eagles',
+      'Iconic elephant herds framed by Mount Kilimanjaro in Amboseli',
     ],
     includes: [
-      'All park conservation & reserve entrance fees',
-      'Full-board accommodation at handpicked lodges',
-      'Private 4x4 safari vehicle & English-speaking guide',
-      'Airport transfers from/to Jomo Kenyatta International Airport',
-      'Bottled drinking water during all game drives',
+      'All Kenya park & reserve entry fees (Mara, Naivasha, Amboseli)',
+      'Private 4x4 safari Land Cruiser with pop-up roof',
+      'Full-board accommodation in vetted lodges & tented camps',
+      'Experienced English-speaking KPSGA-certified safari guide',
+      'JKIA airport / Nairobi hotel transfers & bottled drinking water',
     ],
     excludes: [
-      'International flights & Kenya ETA visa',
-      'Optional sunrise skyflight excursion ($450 pp)',
-      'Tips & personal travel insurance',
+      'International flights & Kenya eTA',
+      'Optional Maasai Mara Sunrise Hot Air Balloon ($485)',
+      'Optional Maasai cultural village visit, tips & personal beverages',
     ],
-    image: IMAGES.lionPride,
+    image: IMAGES.maraSunset,
     isFeatured: true,
     itinerary: [
       {
         day: 1,
         title: 'Nairobi to Maasai Mara National Reserve',
         description:
-          'Morning departure through the Great Rift Valley escarpment with scenic viewpoint stops, arriving in time for lunch and an afternoon game drive.',
-        meals: 'Lunch, Dinner',
-        accommodation: 'Mara Sopa Lodge / Basecamp',
+          'Morning departure from Nairobi with a scenic stop at the Great Rift Valley viewpoint. Arrive at your Mara camp in time for lunch before heading out on your first afternoon game drive across the Talek and Musiara plains.',
+        meals: 'Lunch & Dinner',
+        accommodation: 'Maasai Mara Mid-range Tented Camp',
       },
       {
         day: 2,
         title: 'Full Day Exploring Maasai Mara',
         description:
-          'Dawn-to-dusk wildlife tracking across the Mara plains and river crossings in search of lions, cheetahs, elephants, and seasonal migration herds.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Mara Sopa Lodge / Basecamp',
+          'Spend a full day tracking lions, cheetahs, leopards, elephants, and buffalo across the reserve with a picnic lunch near the Mara River—the famous stage of the Great Wildebeest Migration.',
+        meals: 'Breakfast, Picnic Lunch & Dinner',
+        accommodation: 'Maasai Mara Mid-range Tented Camp',
       },
       {
         day: 3,
         title: 'Maasai Mara to Lake Naivasha',
         description:
-          'Optional Maasai village cultural visit before ascending to Lake Naivasha for an afternoon boat ride among hippos and fish eagles.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Lake Naivasha Resort',
+          'Optional dawn sunrise game drive or Maasai village visit, then drive into the Great Rift Valley to Lake Naivasha. Enjoy an afternoon boat cruise past pods of hippos and optional walking safari on Crescent Island.',
+        meals: 'Breakfast, Lunch & Dinner',
+        accommodation: 'Lake Naivasha Lakeside Lodge',
       },
       {
         day: 4,
         title: 'Lake Naivasha to Amboseli National Park',
         description:
-          'Drive south across scenic acacia valleys into Amboseli, catching late-afternoon elephants silhouetted against Mount Kilimanjaro.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Amboseli Serena Safari Lodge',
+          'Depart after breakfast south toward Amboseli National Park. Arrive for lunch and embark on an afternoon game drive as afternoon clouds clear to reveal Mount Kilimanjaro.',
+        meals: 'Breakfast, Lunch & Dinner',
+        accommodation: 'Amboseli Safari Lodge / Tented Camp',
       },
       {
         day: 5,
         title: 'Amboseli Wetlands & Observation Hill',
         description:
-          'Morning and afternoon game drives around spring-fed marshes, Observation Hill panoramas, and large family herds of tuskers.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Amboseli Serena Safari Lodge',
+          'Full-day exploration of Amboseli’s spring-fed marshes where large elephant families bathe, plus panoramic views from Observation Hill and big cat sightings along the dry lakebed.',
+        meals: 'Breakfast, Lunch & Dinner',
+        accommodation: 'Amboseli Safari Lodge / Tented Camp',
       },
       {
         day: 6,
         title: 'Sunrise Game Drive & Return to Nairobi',
         description:
-          'Early coffee overlooking Kilimanjaro followed by a relaxed transfer back to Nairobi for your onward flight or dinner.',
+          'Catch golden sunrise photographs of Kilimanjaro during a final early-morning drive before returning to Nairobi for your hotel drop-off or evening flight at JKIA.',
         meals: 'Breakfast',
-        accommodation: 'Drop-off JKIA / Nairobi Hotel',
-      },
-    ],
-  },
-  {
-    id: 'awili-002',
-    slug: 'serengeti-great-migration-ngorongoro-crater',
-    title: 'Serengeti Great Migration & Ngorongoro Crater',
-    country: 'Tanzania',
-    filterCountry: 'tanzania',
-    duration: '6 Days',
-    durationDays: 6,
-    price: 3299,
-    category: 'Migration Safari',
-    type: 'Luxury',
-    safariType: 'Private',
-    accommodation: 'Luxury Tented Suites & Crater Rim Lodge',
-    parks: ['Tarangire National Park', 'Serengeti National Park', 'Ngorongoro Conservation Area'],
-    groupSize: '2–6 guests',
-    bestTime: 'Year-round (Migration peaks Jun–Oct & Jan–Mar)',
-    rating: 4.9,
-    reviewCount: 118,
-    shortDescription:
-      'Follow the rhythm of millions of wildebeest across endless Serengeti plains and descend into Ngorongoro’s ancient caldera.',
-    description:
-      'Designed for discerning wildlife enthusiasts, this northern Tanzania expedition pairs Tarangire’s baobab groves with prime central and northern Serengeti camps and a dawn descent onto the Ngorongoro Crater floor—one of Earth’s highest-density Big Five sanctuaries.',
-    highlights: [
-      'Private Serengeti sunrise and sunset game drives',
-      'Full-day Ngorongoro Crater floor wildlife expedition',
-      'Curated luxury tented camp overlooking open savannah',
-      'Baobab valleys and elephant herds of Tarangire',
-    ],
-    includes: [
-      'All Tanzania national park & Ngorongoro crater fees',
-      'Luxury full-board lodge & canvas camp accommodation',
-      'Custom 4x4 Land Cruiser with fridge & charging ports',
-      'Kilimanjaro Airport transfers',
-    ],
-    excludes: [
-      'International airfare & Tanzania visa',
-      'Optional Serengeti sunrise skyflight excursion',
-      'Premium spirits & gratuities',
-    ],
-    image: IMAGES.serengetiMigration,
-    isFeatured: true,
-    itinerary: [
-      {
-        day: 1,
-        title: 'Arusha to Tarangire National Park',
-        description:
-          'Depart Arusha after breakfast for Tarangire’s ancient baobab landscapes and river-crossing elephant herds.',
-        meals: 'Lunch, Dinner',
-        accommodation: 'Tarangire Sopa / Sanctuary',
-      },
-      {
-        day: 2,
-        title: 'Into the Endless Serengeti Plains',
-        description:
-          'Traverse the Ngorongoro highlands into central Serengeti, game-driving along kopjes favored by lions and leopards.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Serengeti Luxury Tented Camp',
-      },
-      {
-        day: 3,
-        title: 'Following the Great Migration',
-        description:
-          'Full-day tracking tailored to seasonal herd movements—either Mara River crossings or Ndutu calving plains.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Serengeti Luxury Tented Camp',
-      },
-      {
-        day: 4,
-        title: 'Serengeti Dawn & Ngorongoro Crater Rim',
-        description:
-          'Final morning game drive across Seronera Valley before ascending to the misty Ngorongoro Crater rim.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Ngorongoro Serena Safari Lodge',
-      },
-      {
-        day: 5,
-        title: 'Ngorongoro Crater Floor Safari',
-        description:
-          'Descend 600 meters at dawn for rare black rhino sightings, hippo pools, and dense predator action.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Karatu Country Lodge',
-      },
-      {
-        day: 6,
-        title: 'Return to Arusha / Kilimanjaro Airport',
-        description:
-          'Leisurely breakfast among coffee plantations followed by transfer to Kilimanjaro Airport.',
-        meals: 'Breakfast',
-        accommodation: 'Airport Transfer',
-      },
-    ],
-  },
-  {
-    id: 'awili-003',
-    slug: 'uganda-bwindi-gorilla-trekking-adventure',
-    title: 'Uganda Bwindi Gorilla Trekking Adventure',
-    country: 'Uganda',
-    filterCountry: 'uganda',
-    duration: '3 Days',
-    durationDays: 3,
-    price: 2899,
-    category: 'Gorilla Trekking',
-    type: 'Luxury',
-    safariType: 'Private',
-    accommodation: 'Cloud Forest Eco-Lodge',
-    parks: ['Bwindi Impenetrable National Park'],
-    groupSize: '2–8 guests',
-    bestTime: 'June – September & December – February',
-    rating: 4.9,
-    reviewCount: 94,
-    shortDescription:
-      'Come face to face with endangered mountain gorillas inside Uganda’s mist-draped Bwindi Impenetrable Rainforest.',
-    description:
-      'An intimate, deeply moving primate encounter. Stay at an eco-luxury sanctuary on the edge of Bwindi Impenetrable Forest and trek alongside expert Uganda Wildlife Authority rangers for a magical hour in the company of a habituated silverback gorilla family.',
-    highlights: [
-      'Guaranteed Uganda gorilla trekking permit included ($800 value)',
-      'Scenic domestic flight or highland drive from Entebbe/Kigali',
-      'Batwa cultural heritage walk & forest birdwatching',
-      'Eco-luxury forest lodge overlooking ancient canopy',
-    ],
-    includes: [
-      'Official mountain gorilla trekking permit',
-      'Full-board forest lodge stays',
-      '4x4 transport with experienced primate guide',
-      'Porter assistance & ranger escort',
-    ],
-    excludes: [
-      'Uganda visa & international flights',
-      'Optional golden monkey or Kigali city extension',
-      'Personal trekking gear & tips',
-    ],
-    image: IMAGES.gorillaBwindi,
-    isFeatured: true,
-    itinerary: [
-      {
-        day: 1,
-        title: 'Arrival & Transfer to Bwindi Forest',
-        description:
-          'Scenic flight or drive through emerald terraced hills to your sanctuary nestled beside Bwindi Impenetrable Forest.',
-        meals: 'Lunch, Dinner',
-        accommodation: 'Mahogany Springs / Bwindi Lodge',
-      },
-      {
-        day: 2,
-        title: 'Mountain Gorilla Trekking Experience',
-        description:
-          'Morning ranger briefing followed by a guided rainforest trek to spend one unforgettable hour observing a wild gorilla family.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Mahogany Springs / Bwindi Lodge',
-      },
-      {
-        day: 3,
-        title: 'Forest Sunrise & Departure',
-        description:
-          'Wake to hornbills and mist rising through the canopy before transferring back to Entebbe or Kigali.',
-        meals: 'Breakfast',
-        accommodation: 'Departure Transfer',
+        accommodation: 'Drop-off at Nairobi Hotel or JKIA Airport',
       },
     ],
   },
@@ -558,60 +353,66 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     slug: 'amboseli-tsavo-red-elephants-skyflight-safari',
     title: 'Amboseli & Tsavo Red Elephants + Skyflight Safari',
     country: 'Kenya',
-    filterCountry: 'kenya',
+    filterCountry: 'amboseli',
     duration: '3 Days',
     durationDays: 3,
     price: 1480,
     category: 'Multi-Park Safari',
     type: 'Mid-range',
     safariType: 'Private',
-    accommodation: 'Safari Tented Lodge',
-    parks: ['Amboseli National Park', 'Tsavo East National Park'],
-    groupSize: '2–6 guests',
-    bestTime: 'Year-round',
+    accommodation: 'Safari Lodges & Tented Camps',
+    parks: ['Amboseli National Park', 'Tsavo West National Park'],
+    groupSize: '2–8 guests',
+    bestTime: 'Jun–Oct & Jan–Feb',
     rating: 4.9,
-    reviewCount: 86,
+    reviewCount: 118,
     shortDescription:
-      'Drift quietly above Kilimanjaro’s foothills at sunrise before tracking Tsavo’s iconic red-dusted elephants.',
+      'Pair Amboseli’s Kilimanjaro elephant herds with Tsavo West’s red-earth wilderness, Mzima Springs, and an optional dawn hot air balloon flight.',
     description:
-      'Crafted for travelers short on time who refuse to compromise on wonder. Witness Amboseli’s massive tuskers beneath Africa’s highest peak, soar on a dawn savannah skyflight with champagne bush breakfast, and explore Tsavo’s vast red-earth wilderness.',
+      'This action-packed 3-day southern Kenya safari combines two legendary elephant strongholds. Start beneath Africa’s highest peak in Amboseli National Park before crossing the dramatic Shetani Lava Flows into rugged Tsavo West—home to the famous dust-red elephants, crystal-clear Mzima Springs underwater hippo observatory, and vast volcanic landscapes.',
     highlights: [
-      'Kilimanjaro-backdrop Amboseli elephant photography',
-      'Optional sunrise skyflight & champagne breakfast',
-      'Red elephants of Tsavo & Mzima Springs hippo oasis',
+      'Unobstructed sunrise views of Mount Kilimanjaro over Amboseli marshes',
+      'Cross the Shetani Lava Flows into Tsavo West National Park',
+      'Visit Mzima Springs underwater hippo & crocodile viewing chamber',
+      'Optional sunrise hot air balloon flight with bush breakfast',
     ],
     includes: [
-      'Park entry fees & private 4x4 Land Cruiser',
-      'Full-board lodge accommodation',
-      'Dedicated Awili Untamed Safaris driver-guide',
+      'Amboseli & Tsavo West KWS park entry fees',
+      'Private 4x4 safari Land Cruiser with pop-up roof',
+      '2 nights full-board lodge/camp accommodation',
+      'Professional English-speaking safari guide & bottled water',
+      'Nairobi hotel or JKIA pickup & drop-off',
     ],
-    excludes: ['Flights, visa & optional skyflight upgrade if not selected', 'Personal items'],
-    image: IMAGES.elephantAmboseli,
+    excludes: [
+      'Optional sunrise balloon flight upgrade',
+      'Tips, drinks & personal travel insurance',
+    ],
+    image: IMAGES.amboseliTsavoElephants,
     isFeatured: true,
     itinerary: [
       {
         day: 1,
         title: 'Nairobi to Amboseli National Park',
         description:
-          'Morning drive down Mombasa Road to Amboseli, checking in for lunch before an afternoon game drive.',
-        meals: 'Lunch, Dinner',
-        accommodation: 'Oltukai Lodge Amboseli',
+          'Morning pickup from Nairobi and drive south across Maasai land into Amboseli. Check in for lunch followed by an afternoon game drive tracking elephants, wildebeest, zebras, and lions.',
+        meals: 'Lunch & Dinner',
+        accommodation: 'Amboseli Tented Camp',
       },
       {
         day: 2,
-        title: 'Dawn Skyflight & Transfer to Tsavo',
+        title: 'Dawn Skyflight & Transfer to Tsavo West',
         description:
-          'Early morning game drive or aerial skyflight over Amboseli wetlands, then cross into Tsavo’s rugged lava plains.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Kilaguni Serena Safari Lodge',
+          'Early sunrise game drive (or optional sunrise hot air balloon flight) beneath Kilimanjaro, then drive past the Shetani Lava Flows into Tsavo West to explore Mzima Springs and rhino country.',
+        meals: 'Breakfast, Lunch & Dinner',
+        accommodation: 'Tsavo West Safari Lodge',
       },
       {
         day: 3,
-        title: 'Tsavo Morning Safari & Return',
+        title: 'Tsavo Morning Safari & Return to Nairobi',
         description:
-          'Visit Mzima Springs crystal-clear pools before returning to Nairobi or connecting to the Kenyan coast.',
+          'Final morning game drive spotting Tsavo’s iconic red elephants and kudu before driving back to Nairobi (or optional SGR train connection to Mombasa/Diani).',
         meals: 'Breakfast',
-        accommodation: 'Return Transfer',
+        accommodation: 'Drop-off in Nairobi or SGR Station',
       },
     ],
   },
@@ -620,52 +421,56 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     slug: 'lake-nakuru-flamingo-rhino-sanctuary',
     title: 'Lake Nakuru Flamingo & Rhino Sanctuary',
     country: 'Kenya',
-    filterCountry: 'kenya',
+    filterCountry: 'nairobi-rift',
     duration: '2 Days',
     durationDays: 2,
     price: 899,
     category: 'Birding & Wildlife',
-    type: 'Budget',
+    type: 'Mid-range',
     safariType: 'Private',
-    accommodation: 'Rift Valley Safari Lodge',
+    accommodation: 'Lake Nakuru Safari Lodge',
     parks: ['Lake Nakuru National Park'],
-    groupSize: '2–12 guests',
+    groupSize: '1–8 guests',
     bestTime: 'Year-round',
-    rating: 4.7,
-    reviewCount: 73,
+    rating: 5.0,
+    reviewCount: 94,
     shortDescription:
-      'Witness shimmering pink flamingo shores, endangered black and white rhinos, and cliff-edge baboon viewpoints.',
+      'A high-impact Rift Valley getaway famous for both black and white rhinos, tree-climbing lions, Rothschild giraffes, and flamingo-lined soda shores.',
     description:
-      'An accessible two-day Rift Valley escape from Nairobi. Lake Nakuru is renowned both as an international bird sanctuary hosting over 450 avian species and one of Kenya’s premier fenced sanctuaries for black and southern white rhinoceros.',
+      'Perfect for a weekend escape or short Kenya itinerary, Lake Nakuru National Park packs extraordinary wildlife density into a compact Rift Valley sanctuary. Track endangered black and southern white rhinos along the acacia shoreline, scan yellow-barked fever trees for leopards and lions, and admire flocks of pink flamingos and pelicans.',
     highlights: [
-      'Pink flamingo & pelican shores at Lake Nakuru',
-      'High probability of spotting black & white rhinos',
-      'Baboon Cliff panoramic Rift Valley lookout',
+      'One of Kenya’s premier sanctuaries for black & white rhinos',
+      'Spot Rothschild giraffes, Cape buffalo, leopards & tree-climbing lions',
+      'Panoramic Rift Valley views from Baboon Cliff and Out of Africa Lookout',
+      'Short scenic 3-hour drive from Nairobi with Rift Valley escarpment stop',
     ],
     includes: [
-      'Lake Nakuru National Park fees',
-      'Overnight lodge stay & all meals',
-      'Private safari vehicle & guide from Nairobi',
+      'Lake Nakuru National Park KWS entry fees',
+      'Private 4x4 safari Land Cruiser with pop-up roof',
+      '1 night full-board lodge accommodation inside/near the park',
+      'Professional driver-guide, bottled water & Nairobi transfers',
     ],
-    excludes: ['International flights', 'Drinks & gratuities'],
-    image: IMAGES.blackRhinoNakuru,
-    isFeatured: false,
+    excludes: [
+      'Drinks, tips & personal travel insurance',
+    ],
+    image: IMAGES.lakeNakuru,
+    isFeatured: true,
     itinerary: [
       {
         day: 1,
         title: 'Nairobi to Lake Nakuru National Park',
         description:
-          'Descend the Great Rift Valley escarpment for midday arrival and an afternoon circuit around the alkaline lake shores.',
-        meals: 'Lunch, Dinner',
-        accommodation: 'Sarova Lion Hill Game Lodge',
+          'Depart Nairobi via the Great Rift Valley viewpoint. Arrive at Lake Nakuru for lunch and spend the afternoon exploring the lakeshore, Baboon Cliff, and Makalia Falls.',
+        meals: 'Lunch & Dinner',
+        accommodation: 'Lake Nakuru Safari Lodge',
       },
       {
         day: 2,
         title: 'Morning Rhino Tracking & Nairobi Return',
         description:
-          'Sunrise drive through yellow-barked fever tree forests searching for tree-climbing lions and rhinos before returning.',
-        meals: 'Breakfast, Lunch',
-        accommodation: 'Return to Nairobi',
+          'Early-morning game drive focusing on white and black rhinos, Rothschild giraffes, and big cats before departing for Nairobi with afternoon arrival.',
+        meals: 'Breakfast',
+        accommodation: 'Drop-off at Nairobi Hotel or JKIA',
       },
     ],
   },
@@ -674,38 +479,37 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     slug: 'maasai-mara-sunrise-skyflight-champagne-breakfast',
     title: 'Maasai Mara Sunrise Skyflight & Champagne Breakfast',
     country: 'Kenya',
-    filterCountry: 'kenya',
+    filterCountry: 'maasai-mara',
     duration: '1 Day',
     durationDays: 1,
     price: 485,
     category: 'Skyflight Safari',
     type: 'Luxury',
-    safariType: 'Private',
-    accommodation: 'Skyflight Launch & Bush Breakfast Experience',
+    safariType: 'Group',
+    accommodation: 'Pickup from Your Maasai Mara Camp or Lodge',
     parks: ['Maasai Mara National Reserve'],
-    groupSize: '1–12 guests',
+    groupSize: '1–16 guests per basket',
     bestTime: 'Year-round',
     rating: 5.0,
-    reviewCount: 204,
+    reviewCount: 142,
     shortDescription:
-      'Once-in-a-lifetime dawn aerial flight drifting low over hippo pools and savannah herds, complete with an English-style champagne bush breakfast.',
+      'Drift silently over the Maasai Mara at sunrise in a hot air balloon, followed by a celebratory champagne bush breakfast on the savannah.',
     description:
-      'Ideal as a standalone highlight if you are already staying in the Maasai Mara or adding to a custom itinerary. Includes dawn camp pickup, a full one-hour guided sunrise aerial skyflight with FAA/KCAA-certified pilots, sparkling champagne toast upon touchdown, and an extensive bush breakfast.',
+      'Experience the Maasai Mara from an unforgettable bird’s-eye perspective. Launching just before dawn, your licensed balloon pilot glides quietly above winding riverine forests, hippo pools, and vast wildlife plains as the sun paints the savannah gold. Touch down to a full cooked champagne breakfast laid out under an acacia tree before returning on a morning game drive.',
     highlights: [
-      '4:45 AM camp pickup & launch-site coffee briefing',
-      '60-minute panoramic sunrise skyflight over the Mara',
-      'Full champagne bush breakfast prepared live on the plains',
-      'Game drive transfer back to your lodge or camp',
+      '60-minute sunrise hot air balloon flight over Maasai Mara',
+      'Full bush breakfast with chilled sparkling wine upon landing',
+      'Pre-dawn 4x4 transfer from your Mara camp & return game drive',
+      'Commemorative flight certificate signed by your pilot',
     ],
     includes: [
-      'Pre-dawn 4x4 transfer from any central Mara camp',
-      '60-minute sunrise aerial skyflight excursion',
-      'Champagne & full hot bush breakfast',
-      'Official commemorative flight certificate & return game drive',
+      'Licensed Maasai Mara sunrise balloon flight & launch fees',
+      'Champagne bush breakfast on the savannah',
+      'Return 4x4 camp transfers & flight certificate',
     ],
     excludes: [
-      'Reserve entry fees (if not already covered by main safari)',
-      'Accommodation before/after the flight',
+      'Maasai Mara park entry fees (covered by your main safari)',
+      'Overnight lodge accommodation & gratuities',
     ],
     image: IMAGES.hotAirBalloon,
     isFeatured: true,
@@ -714,679 +518,569 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
         day: 1,
         title: 'Dawn Launch, Savannah Skyflight & Bush Breakfast',
         description:
-          'Picked up before sunrise from your Mara camp to watch the glowing burners light the pre-dawn sky. Lift off gently with the morning breeze, spotting elephants, giraffes, and river crossings from treetop height before landing for a champagne toast and freshly cooked bush breakfast.',
+          '5:00 AM transfer from your Mara camp to the launch site. Watch the envelopes inflate against the pre-dawn sky, ascend at sunrise for roughly one hour over herds of elephants, giraffes, and big cats, then celebrate with a freshly cooked champagne breakfast on the plains.',
         meals: 'Champagne Bush Breakfast',
-        accommodation: 'Return to your Mara Lodge / Camp',
-      },
-    ],
-  },
-  {
-    id: 'awili-006',
-    slug: '3-day-akagera-wildlife-rwanda-volcanoes-escape',
-    title: '3-Day Akagera Wildlife & Rwanda Volcanoes Escape',
-    country: 'Rwanda',
-    filterCountry: 'rwanda',
-    duration: '3 Days',
-    durationDays: 3,
-    price: 1499,
-    category: 'Wildlife Safari',
-    type: 'Mid-range',
-    safariType: 'Private',
-    accommodation: 'Akagera Game Lodge',
-    parks: ['Akagera National Park', 'Lake Ihema'],
-    groupSize: '2–8 guests',
-    bestTime: 'June – September & Dec – Feb',
-    rating: 4.8,
-    reviewCount: 124,
-    shortDescription:
-      'Explore Rwanda’s rolling savannahs, boat across hippo-filled Lake Ihema, and enjoy a thrilling nocturnal game drive.',
-    description:
-      'Discover Rwanda beyond the misty peaks in Akagera National Park—East Africa’s remarkable conservation comeback story. Spot lions, elephants, rhinos, giraffes, and nocturnal leopards alongside tranquil sunset boat cruises on Lake Ihema.',
-    highlights: [
-      'Big Five tracking in Akagera savannahs',
-      'Lake Ihema boat cruise past hippos & fish eagles',
-      'Guided sunset night game drive with spotlight',
-    ],
-    includes: [
-      'Akagera park fees, boat excursion & night drive',
-      '2 nights full-board lodge accommodation',
-      'Private 4x4 Land Cruiser & Kigali transfers',
-    ],
-    excludes: ['International flights & Rwanda visa', 'Personal expenses'],
-    image: IMAGES.rwandaVolcanoes,
-    isFeatured: true,
-    itinerary: [
-      {
-        day: 1,
-        title: 'Kigali to Akagera & Night Game Drive',
-        description:
-          'Drive east across Rwanda’s thousand hills to Akagera, enjoying an afternoon safari and guided nocturnal spotlight drive.',
-        meals: 'Lunch, Dinner',
-        accommodation: 'Mantis Akagera Game Lodge',
-      },
-      {
-        day: 2,
-        title: 'Lake Ihema Boat Cruise & Full-Day Safari',
-        description:
-          'Morning cruise along Lake Ihema followed by a full north-bound savannah drive across Kilala Plains.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Mantis Akagera Game Lodge',
-      },
-      {
-        day: 3,
-        title: 'Morning Exit Drive & Kigali Return',
-        description:
-          'Relaxed morning wildlife viewing before transferring back to Kigali International Airport or hotel.',
-        meals: 'Breakfast',
-        accommodation: 'Kigali Transfer',
-      },
-    ],
-  },
-  {
-    id: 'awili-007',
-    slug: '13-day-kenya-wildlife-diani-beach-escape',
-    title: '13-Day Kenya Wildlife & Diani Beach Escape',
-    country: 'Kenya',
-    filterCountry: 'kenya',
-    duration: '13 Days',
-    durationDays: 13,
-    price: 2490,
-    category: 'Safari & Beach',
-    type: 'Mid-range',
-    safariType: 'Private',
-    accommodation: 'Safari Camps & Indian Ocean Beach Resort',
-    parks: ['Maasai Mara', 'Lake Nakuru', 'Lake Naivasha', 'Amboseli National Park', 'Diani Beach'],
-    groupSize: '2–8 guests',
-    bestTime: 'Year-round',
-    rating: 4.9,
-    reviewCount: 109,
-    shortDescription:
-      'Pair exhilarating Big Five game drives across Kenya’s greatest parks with five turquoise days along Diani’s white sands.',
-    description:
-      'The ultimate bush-and-beach balance. Track big cats in the Maasai Mara, spot rhinos at Lake Nakuru, cycle past zebras at Hell’s Gate, photograph Amboseli elephants below Kilimanjaro, then unwind beside the warm Indian Ocean in Diani.',
-    highlights: [
-      'Maasai Mara, Lake Nakuru, Naivasha & Amboseli wildlife circuit',
-      'First-class Madaraka Express train or coastal flight to Diani',
-      'Swahili dhow sunset sailing & coral reef snorkeling',
-      'Private 4x4 safari Land Cruiser throughout the bush circuit',
-    ],
-    includes: [
-      'All Kenya National Park & Reserve entry fees',
-      'Full-board safari lodges & camps (Days 1–8)',
-      'Half-board 4-star beachfront resort in Diani (Days 8–12)',
-      'Madaraka Express / coastal transfer & JKIA airport shuttles',
-    ],
-    excludes: ['International airfare & Kenya ETA visa', 'Water sports rentals & gratuities'],
-    image: IMAGES.dianiBeach,
-    isFeatured: false,
-    itinerary: [
-      {
-        day: 1,
-        title: 'Arrival in Nairobi & City Welcome',
-        description: 'Warm JKIA meet-and-greet by your Awili representative and transfer to your Nairobi boutique hotel for safari briefing.',
-        meals: 'Dinner',
-        accommodation: 'Nairobi Tamarind / Emara Ole-Sereni',
-      },
-      {
-        day: 2,
-        title: 'Nairobi to Maasai Mara National Reserve',
-        description: 'Scenic drive down the Great Rift Valley into the Mara plains, arriving for lunch and an afternoon Big Five game drive.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Mara Sopa / Sarova Mara Camp',
-      },
-      {
-        day: 3,
-        title: 'Full Day Maasai Mara Plains & Mara River',
-        description: 'Full day exploring predator territories, hippo pools, and seasonal wildebeest crossing points with a savannah picnic lunch.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Mara Sopa / Sarova Mara Camp',
-      },
-      {
-        day: 4,
-        title: 'Maasai Cultural Visit & Transfer to Lake Nakuru',
-        description: 'Optional morning Maasai village visit before driving north through the Rift Valley to Lake Nakuru National Park.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Sarova Lion Hill Game Lodge',
-      },
-      {
-        day: 5,
-        title: 'Lake Nakuru Rhinos to Lake Naivasha',
-        description: 'Morning rhino and flamingo game drive, then transfer to Lake Naivasha for a tranquil afternoon hippo boat safari.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Lake Naivasha Sopa Resort',
-      },
-      {
-        day: 6,
-        title: 'Hell’s Gate Cycling & Transfer to Amboseli',
-        description: 'Morning guided walk/cycle through Hell’s Gate Gorge before travelling south to Amboseli beneath Mount Kilimanjaro.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Amboseli Serena Safari Lodge',
-      },
-      {
-        day: 7,
-        title: 'Full Day Amboseli Tusker Wetlands',
-        description: 'Dawn-to-dusk drives across Amboseli’s spring-fed swamps and Observation Hill with clear views of Kilimanjaro.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Amboseli Serena Safari Lodge',
-      },
-      {
-        day: 8,
-        title: 'Amboseli to Diani Beach Coastline',
-        description: 'Morning safari exit to Emali SGR station for the scenic Madaraka Express journey to Mombasa and private transfer to Diani.',
-        meals: 'Breakfast, Dinner',
-        accommodation: 'Diani Reef Beach Resort & Spa',
-      },
-      {
-        day: 9,
-        title: 'Diani Beach Leisure & Indian Ocean',
-        description: 'Full day relaxing on powdery white sands, swimming in warm turquoise reefs, or enjoying spa rituals.',
-        meals: 'Breakfast, Dinner',
-        accommodation: 'Diani Reef Beach Resort & Spa',
-      },
-      {
-        day: 10,
-        title: 'Wasini Island & Kisite Marine Snorkeling',
-        description: 'Optional full-day traditional dhow excursion to Kisite-Mpunguti Marine Park for dolphin spotting and reef snorkeling.',
-        meals: 'Breakfast, Dinner',
-        accommodation: 'Diani Reef Beach Resort & Spa',
-      },
-      {
-        day: 11,
-        title: 'Kongo River Sunset Canoe & Coastal Dining',
-        description: 'Unhurried beach morning followed by a serene sunset canoe ride along mangrove-lined Kongo River.',
-        meals: 'Breakfast, Dinner',
-        accommodation: 'Diani Reef Beach Resort & Spa',
-      },
-      {
-        day: 12,
-        title: 'Final Coastal Sunrise & Spa Afternoon',
-        description: 'Enjoy your final full day beside the Indian Ocean with oceanfront dining.',
-        meals: 'Breakfast, Dinner',
-        accommodation: 'Diani Reef Beach Resort & Spa',
-      },
-      {
-        day: 13,
-        title: 'Coastal Flight to Nairobi for Departure',
-        description: 'Transfer to Ukunda Airstrip for your short flight to Nairobi JKIA connecting smoothly to your homebound flight.',
-        meals: 'Breakfast',
-        accommodation: 'JKIA Airport Transfer',
-      },
-    ],
-  },
-  {
-    id: 'awili-008',
-    slug: '8-day-maasai-mara-serengeti-cross-border-luxury',
-    title: '8-Day Maasai Mara & Serengeti Cross-Border Luxury',
-    country: 'Kenya & Tanzania',
-    filterCountry: 'tanzania',
-    duration: '8 Days',
-    durationDays: 8,
-    price: 4299,
-    category: 'Cross-Border Safari',
-    type: 'Luxury',
-    safariType: 'Private',
-    accommodation: 'Signature Luxury Tented Camps',
-    parks: ['Maasai Mara National Reserve', 'Serengeti National Park', 'Ngorongoro Crater'],
-    groupSize: '2–6 guests',
-    bestTime: 'June – October & January – March',
-    rating: 5.0,
-    reviewCount: 88,
-    shortDescription:
-      'Seamless East African luxury linking Kenya’s Maasai Mara with Tanzania’s Serengeti and Ngorongoro Crater.',
-    description:
-      'Experience the unbroken Mara-Serengeti ecosystem on both sides of the border. Curated for honeymooners, photographers, and discerning families seeking private camp decks, lantern-lit bush dinners, and unrivalled big-cat density.',
-    highlights: [
-      'Private cross-border logistics via Isebania or bush flight',
-      'Luxury canvas camps with private decks & sundowners',
-      'Three world-heritage savannah ecosystems in one trip',
-      'Full-day Ngorongoro Crater floor rhino & lion tracking',
-    ],
-    includes: [
-      'All Kenya & Tanzania national park & crater fees',
-      '7 nights luxury full-board tented camps & crater rim lodge',
-      'Dedicated Kenya & Tanzania naturalist guides in 4x4 Cruisers',
-      'Nairobi arrival & Kilimanjaro departure transfers',
-    ],
-    excludes: ['Kenya ETA & Tanzania border visas', 'International flights & gratuities'],
-    image: IMAGES.cheetahMara,
-    isFeatured: false,
-    itinerary: [
-      {
-        day: 1,
-        title: 'Nairobi to Maasai Mara Signature Camp',
-        description: 'Morning departure from Nairobi into the Maasai Mara, settling into your luxury canvas camp for evening sundowners.',
-        meals: 'Lunch, Dinner',
-        accommodation: 'Awili Signature Mara Camp',
-      },
-      {
-        day: 2,
-        title: 'Private Conservancies & Big Cat Tracking',
-        description: 'Full-day private 4x4 safari tracking prides, cheetahs, and riverside leopards across the Mara Triangle.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Awili Signature Mara Camp',
-      },
-      {
-        day: 3,
-        title: 'Mara River Crossings & Bush Dinner',
-        description: 'Explore northern Mara crossing points with a gourmet picnic and return for a lantern-lit bush dinner.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Awili Signature Mara Camp',
-      },
-      {
-        day: 4,
-        title: 'Cross Isebania Border into Serengeti National Park',
-        description: 'Seamless border handover to your Tanzanian Awili guide, driving straight into the wildlife-rich Serengeti plains.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Serengeti Migration Tented Camp',
-      },
-      {
-        day: 5,
-        title: 'Full Day Serengeti Great Migration Plains',
-        description: 'Follow vast herds and granite kopje predators across central and northern Serengeti corridors.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Serengeti Migration Tented Camp',
-      },
-      {
-        day: 6,
-        title: 'Serengeti Dawn to Ngorongoro Crater Rim',
-        description: 'Early game drive out of Seronera Valley before ascending the misty highlands to your lodge perched on Ngorongoro Crater rim.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Ngorongoro Serena Safari Lodge',
-      },
-      {
-        day: 7,
-        title: 'Ngorongoro Crater Floor Big Five Expedition',
-        description: 'Descend 600 meters at sunrise into the world’s largest intact volcanic caldera for black rhino and lion sightings.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Karatu Luxury Plantation Lodge',
-      },
-      {
-        day: 8,
-        title: 'Arusha Craft Market & Kilimanjaro Departure',
-        description: 'Relaxed breakfast among coffee estates before private transfer to Kilimanjaro International Airport.',
-        meals: 'Breakfast',
-        accommodation: 'Kilimanjaro Airport Drop-off',
+        accommodation: 'Return transfer to your Maasai Mara Lodge/Camp',
       },
     ],
   },
   {
     id: 'awili-009',
     slug: '4-day-samburu-wild-frontier-leopard-tracking',
-    title: '4-Day Samburu Wild Frontier & Leopard Tracking',
+    title: 'Samburu Wild Frontier & Leopard Tracking',
     country: 'Kenya',
-    filterCountry: 'kenya',
+    filterCountry: 'samburu-coast',
     duration: '4 Days',
     durationDays: 4,
     price: 1799,
     category: 'Wildlife Safari',
     type: 'Mid-range',
     safariType: 'Private',
-    accommodation: 'Riverside Safari Camp',
+    accommodation: 'Ewaso Nyiro Riverfront Tented Camp',
     parks: ['Samburu National Reserve', 'Buffalo Springs National Reserve'],
-    groupSize: '2–8 guests',
-    bestTime: 'Year-round',
-    rating: 4.8,
-    reviewCount: 64,
+    groupSize: '2–6 guests',
+    bestTime: 'Jun–Oct & Dec–Mar',
+    rating: 5.0,
+    reviewCount: 83,
     shortDescription:
-      'Track northern Kenya’s elusive leopards and the Samburu Special Five along the palm-lined Ewaso Nyiro River.',
+      'Venture north of the Equator to Samburu’s rugged riverbanks to spot the rare Samburu Special Five and elusive leopards in fewer crowds.',
     description:
-      'Venture north of the equator into rugged doum-palm riverbeds teeming with Grevy’s zebra, reticulated giraffe, Somali ostrich, Beisa oryx, and gerenuk—alongside renowned leopard and wild dog populations.',
+      'Set along the palm-lined Ewaso Nyiro River in northern Kenya, Samburu National Reserve offers dramatic red-earth horizons, uncrowded game drives, and wildlife found nowhere else in southern Kenya—the Samburu Special Five: reticulated giraffe, Grevy’s zebra, Somali ostrich, gerenuk, and Beisa oryx—alongside thriving leopard and elephant populations.',
     highlights: [
-      'Spot all five rare Samburu endemic northern species',
-      'Ewaso Nyiro riverside leopard & elephant sightings',
-      'Samburu cultural encounter & guided bush walk',
+      'Track the rare Samburu Special Five north of the Equator',
+      'Exceptional leopard sightings along the Ewaso Nyiro riverbanks',
+      'Explore both Samburu and neighboring Buffalo Springs reserves',
+      'Authentic cultural visit with a traditional Samburu manyatta',
     ],
     includes: [
-      'All Samburu & Buffalo Springs reserve fees',
-      '3 nights full-board riverside tented camp',
-      'Private 4x4 safari Land Cruiser & Nairobi transfers',
+      'Samburu & Buffalo Springs reserve fees',
+      'Private 4x4 safari Land Cruiser with pop-up roof',
+      '3 nights full-board riverfront tented camp accommodation',
+      'Expert local safari guide, bottled water & Nairobi transfers',
     ],
-    excludes: ['Flights & personal insurance', 'Optional camel trek & gratuities'],
-    image: IMAGES.giraffeSamburu,
-    isFeatured: false,
+    excludes: [
+      'Optional domestic flight upgrade from Wilson Airport',
+      'Cultural village entry fee, drinks & tips',
+    ],
+    image: IMAGES.leopardAcacia,
+    isFeatured: true,
     itinerary: [
       {
         day: 1,
         title: 'Nairobi North Across the Equator to Samburu',
-        description: 'Drive past Mount Kenya’s scenic highlands across the equator marker into Samburu for afternoon riverfront game drives.',
-        meals: 'Lunch, Dinner',
-        accommodation: 'Samburu Intrepids / Ashnil Camp',
+        description:
+          'Scenic drive past Mount Kenya highlands and across the Equator at Nanyuki into arid northern Kenya. Arrive at your Ewaso Nyiro riverfront camp for lunch and an evening game drive.',
+        meals: 'Lunch & Dinner',
+        accommodation: 'Samburu Riverfront Tented Camp',
       },
       {
         day: 2,
         title: 'Samburu Special Five & Leopard Corridors',
-        description: 'Morning and late-afternoon drives along Ewaso Nyiro River tracking leopards, Grevy’s zebras, and reticulated giraffes.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Samburu Intrepids / Ashnil Camp',
+        description:
+          'Full day exploring Samburu’s doum-palm riverbanks and rocky kopjes—searching for leopards, lions, reticulated giraffes, Grevy’s zebras, and gerenuk.',
+        meals: 'Breakfast, Lunch & Dinner',
+        accommodation: 'Samburu Riverfront Tented Camp',
       },
       {
         day: 3,
         title: 'Buffalo Springs & Samburu Cultural Village',
-        description: 'Explore crystal-clear oasis springs in Buffalo Springs followed by an authentic afternoon Samburu community visit.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Samburu Intrepids / Ashnil Camp',
+        description:
+          'Cross into Buffalo Springs for crystal-clear desert oasis sightings and elephant herds, with an optional afternoon visit to a welcoming Samburu community village.',
+        meals: 'Breakfast, Lunch & Dinner',
+        accommodation: 'Samburu Riverfront Tented Camp',
       },
       {
         day: 4,
         title: 'Morning Predator Drive & Nairobi Return',
-        description: 'Dawn riverside game drive before departing south back to Nairobi for your evening flight or hotel stay.',
+        description:
+          'Early predator-tracking drive along the river before returning south through the central highlands to Nairobi.',
         meals: 'Breakfast',
-        accommodation: 'Nairobi Drop-off',
+        accommodation: 'Drop-off at Nairobi Hotel or JKIA',
       },
     ],
   },
   {
-    id: 'awili-010',
-    slug: '10-day-uganda-grand-primate-savannah-explorer',
-    title: '10-Day Uganda Grand Primate & Savannah Explorer',
-    country: 'Uganda',
-    filterCountry: 'uganda',
-    duration: '10 Days',
-    durationDays: 10,
-    price: 5499,
-    category: 'Primate & Wildlife',
+    id: 'awili-honeymoon-01',
+    slug: '5-day-maasai-mara-amboseli-luxury-honeymoon-safari',
+    title: 'Maasai Mara & Amboseli Luxury Honeymoon Safari',
+    country: 'Kenya',
+    filterCountry: 'maasai-mara',
+    duration: '5 Days',
+    durationDays: 5,
+    price: 2250,
+    category: 'Honeymoon & Luxury',
     type: 'Luxury',
     safariType: 'Private',
-    accommodation: 'Boutique Wilderness Lodges',
-    parks: ['Ziwa Rhino Sanctuary', 'Murchison Falls', 'Kibale Forest', 'Queen Elizabeth NP', 'Bwindi Impenetrable Forest'],
-    groupSize: '2–6 guests',
-    bestTime: 'June – September & December – February',
-    rating: 4.9,
-    reviewCount: 57,
+    accommodation: 'Boutique Luxury Tented Suites & Honeymoon Villas',
+    parks: ['Maasai Mara National Reserve', 'Amboseli National Park'],
+    groupSize: '2 guests (Private Couple)',
+    bestTime: 'Year-round',
+    rating: 5.0,
+    reviewCount: 46,
     shortDescription:
-      'Chimpanzee tracking in Kibale, Kazinga Channel boat cruises, tree-climbing lions, and Bwindi mountain gorillas.',
+      'A romantic private Kenya honeymoon combining candlelit bush dinners in Maasai Mara, private game drives, and Kilimanjaro sunrises in Amboseli.',
     description:
-      'Uganda’s flagship wilderness circuit from the Nile’s thunderous Murchison Falls down through primate-rich Kibale and savannah-draped Queen Elizabeth National Park to Bwindi’s mist-cloaked gorilla highlands.',
+      'Crafted exclusively for couples celebrating a honeymoon or anniversary, this 5-day private Kenya journey blends unhurried wildlife viewing with intimate luxury tented suites. Enjoy private 4x4 game drives on your own schedule, sundowner cocktails overlooking the plains, a private candlelit bush dinner, and optional Diani Beach extension.',
     highlights: [
-      'Both gorilla ($800) & chimpanzee ($250) permits included',
-      'Private boat safaris along Victoria Nile & Kazinga Channel',
-      'On-foot white rhino tracking at Ziwa Sanctuary',
-      'Ishasha sector tree-climbing lion tracking',
+      '100% private 4x4 Land Cruiser just for the two of you',
+      'Boutique luxury tented suites with private decks & savannah views',
+      'Complimentary honeymoon sundowner & candlelit bush dinner',
+      'Seamless optional flight extension to Diani Beach coastline',
     ],
     includes: [
-      'Official Uganda Gorilla & Chimpanzee trekking permits',
-      '9 nights full-board boutique lodges',
-      'Private 4x4 safari Land Cruiser & boat launches',
-      'Entebbe airport pickup & drop-off',
+      'All Maasai Mara & Amboseli park fees',
+      'Private 4x4 safari Land Cruiser & dedicated guide',
+      '4 nights luxury full-board honeymoon accommodation',
+      'Private sundowner setup & honeymoon room amenities',
+      'JKIA VIP meet-and-greet & Nairobi transfers',
     ],
-    excludes: ['International flights & Uganda visa', 'Tips & personal laundry'],
-    image: IMAGES.ugandaChimpanzee,
+    excludes: [
+      'Optional Maasai Mara sunrise balloon flight ($485 pp)',
+      'Optional Diani Beach coastal extension & international flights',
+    ],
+    image: IMAGES.amboseliCamp,
     isFeatured: false,
     itinerary: [
       {
         day: 1,
-        title: 'Entebbe Arrival & Botanical Welcome',
-        description: 'Airport reception at Entebbe and relaxation beside Lake Victoria.',
-        meals: 'Dinner',
-        accommodation: 'Hotel No. 5 Entebbe',
+        title: 'Nairobi to Maasai Mara Luxury Camp',
+        description:
+          'Private departure from Nairobi (by 4x4 or optional Wilson Airport bush flight) to your boutique Mara tented suite. Afternoon game drive followed by champagne sundowners.',
+        meals: 'Lunch & Dinner',
+        accommodation: 'Maasai Mara Luxury Tented Suite',
       },
       {
         day: 2,
-        title: 'Ziwa Rhino Trek & Murchison Falls Top Hike',
-        description: 'Track white rhinos on foot at Ziwa Sanctuary before standing above the roaring Murchison Falls gorge.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Nile Safari Lodge',
+        title: 'Private Big Cat Tracking & Bush Dinner',
+        description:
+          'Unhurried morning and late-afternoon game drives tailored for photography and privacy, returning to a private lantern-lit bush dinner under the Kenyan stars.',
+        meals: 'Breakfast, Lunch & Bush Dinner',
+        accommodation: 'Maasai Mara Luxury Tented Suite',
       },
       {
         day: 3,
-        title: 'Victoria Nile Delta Boat Safari & Game Drive',
-        description: 'Morning northern bank savannah drive followed by an afternoon boat launch to the base of Murchison Falls.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Nile Safari Lodge',
+        title: 'Maasai Mara Sunrise & Transfer to Amboseli',
+        description:
+          'Optional dawn hot air balloon flight over the Mara, then connect to Amboseli National Park for sunset views of Mount Kilimanjaro from your lodge deck.',
+        meals: 'Breakfast, Lunch & Dinner',
+        accommodation: 'Amboseli Luxury Tented Camp',
       },
       {
         day: 4,
-        title: 'Albertine Escarpment Drive to Kibale Forest',
-        description: 'Scenic drive past tea plantations and crater lakes to Kibale, primate capital of the world.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Kyaninga Lodge / Crater Safari Lodge',
+        title: 'Kilimanjaro Elephants & Private Sundowners',
+        description:
+          'Full day photographing Amboseli’s iconic elephant families against Mount Kilimanjaro, with a relaxed afternoon by the lodge pool and golden-hour drive.',
+        meals: 'Breakfast, Lunch & Dinner',
+        accommodation: 'Amboseli Luxury Tented Camp',
       },
       {
         day: 5,
-        title: 'Kibale Chimpanzee Tracking & Bigodi Wetland',
-        description: 'Morning rainforest trek with habituated chimpanzees followed by an afternoon community swamp walk.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Kyaninga Lodge / Crater Safari Lodge',
-      },
-      {
-        day: 6,
-        title: 'Transfer to Queen Elizabeth NP & Kazinga Cruise',
-        description: 'Cross the equator into Queen Elizabeth National Park for a hippo-and-elephant Kazinga Channel boat cruise.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Mweya Safari Lodge',
-      },
-      {
-        day: 7,
-        title: 'Ishasha Tree-Climbing Lions to Bwindi Forest',
-        description: 'Morning search for Ishasha’s famous fig-tree lions before climbing into Bwindi’s emerald mist.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Bwindi Lodge / Mahogany Springs',
-      },
-      {
-        day: 8,
-        title: 'Bwindi Mountain Gorilla Trekking Day',
-        description: 'Guided trek deep inside Bwindi Impenetrable Forest for one unforgettable hour with a wild silverback family.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Bwindi Lodge / Mahogany Springs',
-      },
-      {
-        day: 9,
-        title: 'Lake Bunyonyi / Lake Mburo Relaxation',
-        description: 'Unwind by calm terraced lakes or enjoy a guided zebra walking safari at Lake Mburo.',
-        meals: 'Breakfast, Lunch, Dinner',
-        accommodation: 'Mihingo Lodge',
-      },
-      {
-        day: 10,
-        title: 'Morning Bush Walk & Entebbe Departure',
-        description: 'Relaxed breakfast overlooking the savannah before transferring back to Entebbe International Airport.',
+        title: 'Sunrise Drive & Nairobi / Diani Connection',
+        description:
+          'Enjoy a final Kilimanjaro sunrise breakfast before returning to Nairobi or connecting smoothly to Diani Beach for coastal relaxation.',
         meals: 'Breakfast',
-        accommodation: 'Entebbe Airport Drop-off',
+        accommodation: 'Drop-off at Nairobi / JKIA or Diani Flight',
       },
+    ],
+  },
+  {
+    id: 'awili-007',
+    slug: '13-day-kenya-wildlife-diani-beach-escape',
+    title: 'Kenya Wildlife & Diani Beach Escape',
+    country: 'Kenya',
+    filterCountry: 'samburu-coast',
+    duration: '13 Days',
+    durationDays: 13,
+    price: 2490,
+    category: 'Safari & Beach',
+    type: 'Mid-range',
+    safariType: 'Private',
+    accommodation: 'Safari Lodges & Diani Beach Resort',
+    parks: ['Maasai Mara', 'Lake Nakuru', 'Lake Naivasha', 'Amboseli', 'Diani Beach'],
+    groupSize: '2–8 guests',
+    bestTime: 'Jul–Oct & Dec–Mar',
+    rating: 4.9,
+    reviewCount: 109,
+    shortDescription:
+      'The ultimate Kenya bush-to-beach journey: Big Five safaris across four premier parks followed by five sunlit nights on Diani Beach.',
+    description:
+      'Combine Kenya’s greatest wildlife reserves with the turquoise waters of the Indian Ocean. Track lions and migration herds in Maasai Mara, rhinos in Lake Nakuru, hippos in Naivasha, and Kilimanjaro elephants in Amboseli—before unwinding on the white sands of Diani Beach with reef snorkeling and sunset dhow cruises.',
+    highlights: [
+      'Complete Kenya classic circuit: Mara, Nakuru, Naivasha & Amboseli',
+      '5 full nights relaxing on award-winning Diani Beach coastline',
+      'Wasini Island & Kisite Marine Park snorkeling excursion option',
+      'Includes private 4x4 safari vehicle & coastal transfer logistics',
+    ],
+    includes: [
+      'All national park & reserve entry fees',
+      'Private 4x4 safari Land Cruiser during safari circuit',
+      '12 nights accommodation (Full board on safari, Half board at Diani)',
+      'Coastal transfer to Diani Beach & return flight/SGR coordination',
+      'Professional English-speaking safari guide & bottled water',
+    ],
+    excludes: [
+      'International flights & Kenya eTA',
+      'Optional water sports, Wasini snorkeling & personal expenses',
+    ],
+    image: IMAGES.kenyaLodgePool,
+    isFeatured: false,
+    itinerary: [
+      { day: 1, title: 'Arrival in Nairobi & City Welcome', description: 'Meet and greet at JKIA and transfer to your Nairobi boutique hotel for rest and safari briefing.', meals: 'Bed & Breakfast', accommodation: 'Nairobi Boutique Hotel' },
+      { day: 2, title: 'Nairobi to Maasai Mara National Reserve', description: 'Drive across the Great Rift Valley into Maasai Mara for lunch and an introductory afternoon game drive.', meals: 'Breakfast, Lunch & Dinner', accommodation: 'Maasai Mara Tented Camp' },
+      { day: 3, title: 'Full Day Maasai Mara Plains & Mara River', description: 'Explore the Mara River and prime big-cat territories on a full-day game drive with savannah picnic lunch.', meals: 'Breakfast, Picnic Lunch & Dinner', accommodation: 'Maasai Mara Tented Camp' },
+      { day: 4, title: 'Maasai Mara to Lake Nakuru National Park', description: 'Optional Maasai village visit before heading north to Lake Nakuru for an afternoon rhino and flamingo drive.', meals: 'Breakfast, Lunch & Dinner', accommodation: 'Lake Nakuru Lodge' },
+      { day: 5, title: 'Lake Nakuru to Lake Naivasha', description: 'Morning wildlife drive followed by a short transfer to Lake Naivasha for an afternoon hippo boat safari.', meals: 'Breakfast, Lunch & Dinner', accommodation: 'Lake Naivasha Resort' },
+      { day: 6, title: 'Hell’s Gate & Transfer to Amboseli', description: 'Optional cycling or gorge walk at Hell’s Gate before traveling south to Amboseli National Park.', meals: 'Breakfast, Lunch & Dinner', accommodation: 'Amboseli Safari Camp' },
+      { day: 7, title: 'Full Day Amboseli Tusker Wetlands', description: 'Full-day game viewing beneath Mount Kilimanjaro with visits to Observation Hill and marshlands.', meals: 'Breakfast, Lunch & Dinner', accommodation: 'Amboseli Safari Camp' },
+      { day: 8, title: 'Amboseli to Diani Beach Coastline', description: 'Morning transfer to the coast via SGR or domestic flight, arriving at your Diani Beach resort by afternoon.', meals: 'Breakfast & Dinner', accommodation: 'Diani Beach Oceanfront Resort' },
+      { day: 9, title: 'Diani Beach Leisure & Indian Ocean', description: 'Unwind on Diani’s powder-white sands, swim in warm reef-protected waters, or relax poolside.', meals: 'Breakfast & Dinner', accommodation: 'Diani Beach Oceanfront Resort' },
+      { day: 10, title: 'Wasini Island & Kisite Marine Snorkeling', description: 'Optional traditional dhow trip to Kisite-Mpunguti Marine Park for dolphin spotting and coral reef snorkeling.', meals: 'Breakfast & Dinner', accommodation: 'Diani Beach Oceanfront Resort' },
+      { day: 11, title: 'Kongo River Sunset Canoe & Coastal Dining', description: 'Leisurely beach morning followed by an optional sunset canoe glide along the serene Kongo River estuary.', meals: 'Breakfast & Dinner', accommodation: 'Diani Beach Oceanfront Resort' },
+      { day: 12, title: 'Final Coastal Sunrise & Spa Afternoon', description: 'Enjoy a final full day by the Indian Ocean with optional spa treatments or Colobus Conservation visit.', meals: 'Breakfast & Dinner', accommodation: 'Diani Beach Oceanfront Resort' },
+      { day: 13, title: 'Coastal Flight to Nairobi for Departure', description: 'Transfer to Ukunda Airstrip for your short flight back to Nairobi to connect with your onward flight.', meals: 'Breakfast', accommodation: 'Departure Transfer' },
     ],
   },
 ];
 
 export const JOURNAL_ARTICLES: JournalArticle[] = [
   {
-    id: 'journal-1',
-    slug: 'when-to-witness-the-great-migration-month-by-month',
-    title: 'When to Witness the Great Migration: Month-by-Month Field Guide (Kenya & Tanzania)',
+    id: 'journal-mara-2027',
+    slug: 'best-time-to-visit-maasai-mara-2027',
+    title: 'Best Time to Visit Maasai Mara in 2027',
     category: 'Seasonal Planning',
-    readTime: '8 min read',
-    date: 'October 2026',
+    readTime: '6 min read',
+    date: 'December 2026',
     excerpt:
-      'From January calving across Ndutu’s short-grass plains to dramatic Mara River crossings in August, plan your Maasai Mara and Serengeti safari around nature’s greatest spectacle.',
+      'The best time to visit Maasai Mara in 2027 depends on your goal: July to October delivers dramatic Great Migration Mara River crossings, January to March brings warm dry skies and big-cat newborn season, and April to May offers lush green landscapes and up to 35% lower lodge rates.',
     metaDescription:
-      'Complete month-by-month Great Migration safari guide for the Serengeti and Maasai Mara. Learn the best months for Mara River crossings, Ndutu calving season, and private 4x4 camp locations.',
+      'Plan your 2027 Maasai Mara safari with our month-by-month guide to Great Migration river crossings, dry-season wildlife viewing, crowd levels, and 2027 park fee seasons.',
     seoKeywords: [
-      'Great Migration safari',
-      'best time to visit Maasai Mara',
-      'Serengeti migration month by month',
-      'Mara River crossings Kenya',
-      'Ndutu calving season Tanzania',
-      'Kenya and Tanzania safari',
+      'best time to visit Maasai Mara 2027',
+      'Maasai Mara Great Migration 2027',
+      'Mara River crossings months',
+      'Kenya safari seasons',
+      'Maasai Mara park fees 2027',
     ],
-    image: IMAGES.serengetiMigration,
+    image: IMAGES.maraCrossing,
     paragraphs: [
-      'The Great Wildebeest Migration is not a single isolated event—it is a continuous, year-round 800-kilometer circular journey of more than 1.5 million wildebeest, 400,000 plains zebras, and 200,000 Thomson’s gazelles following fresh rain and mineral-rich pasture across the Serengeti–Maasai Mara ecosystem.',
+      'Because Kenya’s Maasai Mara National Reserve sits at around 1,500 meters above sea level with resident populations of lions, leopards, cheetahs, elephants, and rhinos, wildlife viewing is rewarding every single month of the year. However, rainfall patterns, grass height, camp rates, and the arrival of over 1.5 million migrating wildebeest change the experience dramatically from season to season.',
+      'If you are planning a Kenya safari in 2027, choosing the right window—and booking preferred riverfront camps early—will shape both your sightings and your budget.',
     ],
     sections: [
       {
-        heading: 'January to March: Calving Season on the Southern Serengeti & Ndutu Plains',
+        heading: 'July to October 2027: Peak Great Migration & Mara River Crossings',
         paragraphs: [
-          'Between January and March, the mega-herds settle across the short-grass plains of the southern Serengeti and the Ndutu region of the Ngorongoro Conservation Area. Fueled by nutrient-dense volcanic soils, roughly 8,000 wildebeest calves are born every single day during peak February weeks.',
-          'Because newborn calves attract high concentrations of predators, this is arguably the most action-packed season for big-cat photography in Tanzania. Lions, cheetahs, spotted hyenas, and black-backed jackals are active from first light, while clear post-rain mornings offer dramatic skies and fewer vehicles than the July–September peak.',
+          'July through October is the most famous window in the Maasai Mara. Massive herds of wildebeest and zebra cross north from Tanzania into Kenya’s Talek, Musiara, and Mara Triangle sectors, triggering dramatic river crossings past waiting Nile crocodiles and heightened predator activity.',
+          'Because this is peak high season (when Maasai Mara reserve entry fees are at their higher seasonal rate and top camps sell out 6 to 9 months ahead), we recommend reserving 2027 Migration dates early—especially if you want a private 4x4 Land Cruiser with flexible dawn departures.',
         ],
       },
       {
-        heading: 'April to June: The Long Rains & Western Corridor Grumeti Crossings',
+        heading: 'January to March 2027: Warm Dry Skies, Short Grass & Big Cats',
         paragraphs: [
-          'As southern pastures dry out in April and May, long columns of wildebeest and zebra stretch for kilometers as they move northwest through Moru Kopjes and the central Seronera Valley. This green season rewards travelers with emerald landscapes, migratory birdlife, and quieter luxury camps at better seasonal rates.',
-          'By June, the herds gather along the Grumeti River in Tanzania’s Western Corridor. While smaller than the Mara River, Grumeti’s muddy channels hold massive Nile crocodiles and offer thrilling early-season river crossings without peak-season crowds.',
+          'Often called the insiders’ favorite season, January through March offers crisp sunny mornings, short grass for effortless cheetah and leopard spotting, and far fewer safari vehicles at sightings. Resident antelopes give birth across the plains, keeping lion prides and cheetahs highly active.',
+          'Lodge rates are significantly more affordable than July–October, making early 2027 ideal for wildlife photographers, families, and honeymooners.',
         ],
       },
       {
-        heading: 'July to October: Dramatic Mara River Crossings in Kenya’s Maasai Mara',
+        heading: 'April to June & November to December 2027: Green Season Value',
         paragraphs: [
-          'From late July through October, the herds reach the northern Serengeti (Kogatende) and surge across the Mara River into Kenya’s Maasai Mara National Reserve. Watching thousands of wildebeest gather on steep riverbanks before plunging into swirling currents is one of wildlife travel’s most unforgettable moments.',
-          'Timing and positioning matter enormously during peak crossing months. Staying inside or directly adjacent to the Mara Triangle or northern reserve with an experienced Awili Untamed Safaris naturalist guide allows you to leave camp at dawn, read herd pressure along quieter crossing points, and avoid congested vehicle clusters.',
-        ],
-      },
-      {
-        heading: 'November to December: The Short Rains & Return South',
-        paragraphs: [
-          'As the short rains return to northern Tanzania in November, the herds leave Kenya’s Maasai Mara and sweep southward through the eastern Serengeti and Lobo hills back toward Ndutu. Resident wildlife—including elephants, leopards, black rhinos, and lion prides—remains abundant year-round in both parks.',
-        ],
-      },
-      {
-        heading: 'How Far Ahead Should You Book a Great Migration Safari?',
-        paragraphs: [
-          'Prime tented camps near the Mara River and northern Serengeti often sell out 8 to 12 months in advance for July through September. For January–March calving or shoulder-season crossings in June and October, booking 4 to 6 months ahead secures ideal lodge locations and private 4x4 Land Cruiser availability.',
+          'April and May bring the long rains—usually afternoon showers rather than all-day washouts—transforming the Mara into emerald-green hills full of migratory birds and dramatic storm-cloud light. June is a golden shoulder month right before peak pricing kicks in, while November and early December offer short refreshing rains and excellent resident wildlife before the festive rush.',
         ],
       },
     ],
     faqs: [
       {
-        question: 'What are the best months to see the Mara River crossings in Kenya?',
+        question: 'Which exact month in 2027 is best for Mara River crossings?',
         answer:
-          'Peak Mara River crossings occur from mid-July through October in Kenya’s Maasai Mara and the northern Serengeti, with August and September offering the highest concentration of herds along the riverbanks.',
+          'Late July, August, and September historically offer the highest probability of witnessing dramatic Mara River crossings, though herds remain in the Maasai Mara into October depending on rainfall.',
       },
       {
-        question: 'When is Great Migration calving season in Tanzania?',
+        question: 'How far in advance should I book a 2027 Maasai Mara safari?',
         answer:
-          'Calving season takes place from January to March on the nutrient-rich southern Serengeti and Ndutu plains, where over 400,000 wildebeest calves are born alongside intense cheetah, lion, and hyena activity.',
+          'For July–October 2027 Migration safaris, booking 5 to 9 months ahead secures the best camp locations and pricing. For January–June or November, 2 to 4 months in advance is usually comfortable.',
       },
     ],
   },
   {
-    id: 'journal-2',
-    slug: 'mountain-gorilla-trekking-bwindi-volcanoes-guide',
-    title: 'Preparing for Mountain Gorilla Trekking in Bwindi & Volcanoes National Park',
-    category: 'Primate Expeditions',
+    id: 'journal-safari-cost',
+    slug: 'how-much-does-a-private-kenya-safari-cost',
+    title: 'How Much Does a Private Kenya Safari Cost?',
+    category: 'Budget & Pricing',
     readTime: '7 min read',
-    date: 'September 2026',
+    date: 'December 2026',
     excerpt:
-      'Essential packing advice, 2026–2027 gorilla permit costs, fitness expectations, Uganda vs. Rwanda comparisons, and respectful forest etiquette for your hour with wild silverbacks.',
+      'A private Kenya safari typically costs $220 for a Nairobi National Park day trip, $275–$420 per person per day for comfortable mid-range 4x4 safaris, and $550–$1,100+ per person per day for luxury tented camps—with per-person rates dropping by 10%–20% when 4 to 6 travelers share one Land Cruiser.',
     metaDescription:
-      'Plan your mountain gorilla trekking safari in Uganda Bwindi Impenetrable Forest or Rwanda Volcanoes National Park. Permits, packing list, fitness tips, and best months to trek.',
+      'Complete 2027 breakdown of private Kenya safari costs per person: park conservation fees, 4x4 Land Cruiser costs, lodge tiers, and smart ways to save without sacrificing wildlife quality.',
     seoKeywords: [
-      'Uganda gorilla trekking safari',
-      'Bwindi Impenetrable Forest permits',
-      'Rwanda Volcanoes National Park gorillas',
-      'mountain gorilla trekking packing list',
-      'Uganda vs Rwanda gorilla trekking',
-      'East Africa primate safari',
+      'how much does a private Kenya safari cost',
+      'Kenya safari cost per day',
+      'private safari Kenya budget',
+      'Maasai Mara safari price',
+      'Kenya park fees breakdown',
     ],
-    image: IMAGES.gorillaBwindi,
+    image: IMAGES.landCruiserLion,
     paragraphs: [
-      'Tracking endangered mountain gorillas on foot inside Uganda’s mist-draped Bwindi Impenetrable National Park or Rwanda’s bamboo-clad Volcanoes National Park is consistently described by seasoned travelers as the single most moving wildlife encounter on Earth.',
+      'One of the first questions travelers ask when planning a trip to Kenya is why two itineraries visiting the exact same parks can differ by thousands of dollars. Understanding the four building blocks of a private Kenya safari—park conservation fees, private vehicle costs, accommodation tier, and season—lets you budget accurately with zero surprises.',
+      'Unlike group bus tours where you share a schedule with strangers, a private Kenya safari gives your party exclusive use of a custom 4x4 vehicle and dedicated KPSGA-certified guide.',
     ],
     sections: [
       {
-        heading: 'Uganda (Bwindi) vs. Rwanda (Volcanoes NP): Which Should You Choose?',
+        heading: 'Typical Private Kenya Safari Cost Tiers (Per Person, Per Day)',
         paragraphs: [
-          'Both countries protect thriving populations of habituated mountain gorillas and enforce strict conservation standards. Uganda’s Bwindi Impenetrable Forest is home to roughly half the world’s remaining mountain gorillas, with permits priced at $800 per person—making it ideal for travelers combining gorilla trekking with Queen Elizabeth National Park, Kibale chimpanzees, or Murchison Falls.',
-          'Rwanda’s Volcanoes National Park offers the shortest drive from an international airport (just 2.5 hours from Kigali) and ultra-luxury forest lodges, with permits priced at $1,500 per person. Many Awili guests even fly into Kigali and cross seamlessly into southern Bwindi to enjoy both convenience and Uganda’s permit value.',
+          'Budget Camping / Economy Lodges ($220 – $290 per person/day): Clean en-suite budget camps or lodges just outside park gates, private safari vehicle, full-board meals, and all park entry fees.',
+          'Mid-Range Tented Camps & Lodges ($300 – $480 per person/day): Our most popular tier—spacious en-suite canvas tents or classic safari lodges inside or bordering Maasai Mara, Amboseli, and Lake Nakuru, private 4x4 Land Cruiser, and curated dining.',
+          'Luxury & Boutique Conservancies ($550 – $1,200+ per person/day): Intimate eco-luxury suites, private conservancy night drives and bush walks, premium wines, and optional domestic bush flights from Wilson Airport.',
         ],
       },
       {
-        heading: 'Permit Booking Timelines & Best Months to Trek',
+        heading: 'What Actually Drives the Price? (Park Fees & Group Size)',
         paragraphs: [
-          'Only eight visitors are permitted to visit each habituated gorilla family per day, and each encounter is strictly capped at one hour to protect the apes from stress and human illness. Because permits are tightly limited, reserving 4 to 6 months ahead is strongly recommended—especially during the drier trekking windows of June–September and December–February.',
-          'Trekking is possible year-round, and rainy months (March–May and October–November) bring lush emerald forests, fewer hikers, and gorillas often foraging lower down the slopes.',
+          'Park conservation fees are fixed government and county charges (for example, Maasai Mara reserve fees vary between low season and peak July–December season, while KWS parks like Amboseli, Lake Nakuru, and Nairobi National Park carry standard daily conservation rates).',
+          'Because the cost of your private 4x4 Land Cruiser, fuel, and guide is fixed per vehicle rather than per person, traveling as a group of 4 or 6 lowers each person’s daily rate substantially compared to a solo traveler or couple.',
         ],
       },
       {
-        heading: 'Fitness Expectations & Why Hiring a Local Porter Matters',
+        heading: 'Hidden Costs to Watch Out For',
         paragraphs: [
-          'Gorilla treks take place at elevations between 1,400 and 2,600 meters and can last anywhere from 45 minutes to 5 hours depending on where your assigned family nested the night before. You do not need to be an athlete—your guide sets a steady, unhurried pace with frequent water breaks—and Uganda Wildlife Authority rangers match groups to trail difficulty whenever possible.',
-          'We strongly encourage every traveler to hire a local community porter at the trailhead (roughly $20 plus tip). Porters carry your daypack, lend a steady hand on muddy slopes, and represent one of the most direct ways gorilla tourism funds local village livelihoods and conservation.',
-        ],
-      },
-      {
-        heading: 'Essential Gorilla Trekking Packing Checklist',
-        paragraphs: [
-          'Pack broken-in waterproof hiking boots with strong ankle support, lightweight long-sleeve moisture-wicking shirts, neutral-toned trekking trousers tucked into thick socks (to guard against safari ants), a breathable rain jacket, and lightweight gardening gloves for gripping stinging nettles or damp bamboo.',
-          'Carry at least 2 liters of drinking water, high-energy trail snacks, insect repellent, and a camera with flash disabled—flash photography is strictly prohibited around gorillas. Maintain a respectful 7-meter distance and speak in hushed tones while observing the silverback and juveniles.',
+          'Always verify whether a quote includes all park entry fees, driver-guide allowances, JKIA airport transfers, and bottled water. Optional extras you should budget separately include the Maasai Mara sunrise hot air balloon ($485 pp), Kenya eTA online authorization, Maasai village visits ($20–$30), and guide gratuities.',
         ],
       },
     ],
     faqs: [
       {
-        question: 'How much does a mountain gorilla trekking permit cost in Uganda vs. Rwanda?',
+        question: 'Is a private Kenya safari worth it compared to a shared group tour?',
         answer:
-          'A Uganda Wildlife Authority gorilla trekking permit in Bwindi Impenetrable National Park costs $800 USD per person, while a Rwanda Development Board permit in Volcanoes National Park costs $1,500 USD per person.',
+          'Yes. With a private 4x4, you control your wake-up times, stay as long as you want at a leopard or lion sighting, and enjoy guaranteed window seats and roof-hatch space—often for only a modest difference when traveling with 2 or more guests.',
       },
       {
-        question: 'How hard is gorilla trekking in Bwindi Impenetrable Forest?',
+        question: 'Are Kenya safari prices cheaper in low season?',
         answer:
-          'Treks range from 2 to 6 hours across steep, humid rainforest terrain depending on the assigned gorilla family. Hiring a local porter ($20 USD) and wearing waterproof hiking boots makes the trek manageable for travelers of moderate fitness.',
+          'Yes. Traveling between April and June or November and early December can reduce lodge and camp costs by 20% to 35% while still delivering great resident Big Five wildlife viewing.',
       },
     ],
   },
   {
-    id: 'journal-3',
-    slug: 'amboseli-vs-maasai-mara-first-kenya-safari',
-    title: 'Amboseli vs. Maasai Mara: How to Choose (or Combine) Your First Kenya Safari',
+    id: 'journal-cruiser-vs-van',
+    slug: 'kenya-safari-land-cruiser-vs-safari-van',
+    title: 'Kenya Safari: Land Cruiser Versus Safari Van',
+    category: 'Safari Vehicles',
+    readTime: '5 min read',
+    date: 'December 2026',
+    excerpt:
+      'A custom 4x4 Toyota Land Cruiser offers higher ground clearance, smoother suspension, superior mud and off-track capability, and better elevated photography angles than a safari minivan—making it the clear choice for Maasai Mara, Samburu, and rainy-season drives, while a safari van can trim $70–$110 per day on smooth dry-season routes.',
+    metaDescription:
+      'Comparing a 4x4 Safari Land Cruiser vs. a Safari Tour Van in Kenya: comfort, road handling, photography height, fuel costs, and which vehicle suits your itinerary best.',
+    seoKeywords: [
+      'Kenya safari Land Cruiser vs safari van',
+      '4x4 Land Cruiser safari Kenya',
+      'safari van vs jeep Kenya',
+      'best safari vehicle Maasai Mara',
+    ],
+    image: IMAGES.landCruiserElephant,
+    paragraphs: [
+      'When booking a road safari in Kenya, you will spend 4 to 8 hours a day inside your safari vehicle—both transferring between parks and tracking wildlife along rutted bush tracks. Choosing between a custom 4x4 Toyota Land Cruiser (often called a Safari Jeep) and a 4WD Safari Tour Van (Toyota HiAce) is one of the smartest decisions you can make.',
+      'Both vehicles feature pop-up roofs for 360-degree wildlife viewing and guaranteed window seats, but their comfort and off-road performance are worlds apart.',
+    ],
+    sections: [
+      {
+        heading: '4x4 Safari Land Cruiser: Built for Kenya’s Wildest Tracks',
+        paragraphs: [
+          'Extended safari Land Cruisers are purpose-built for African bush terrain. Heavy-duty suspension absorbs corrugated gravel roads around Maasai Mara, Amboseli, and Samburu, dramatically reducing fatigue on longer drives.',
+          'Their high ground clearance and true low-range 4x4 drivetrain allow your guide to cross muddy black-cotton soil after rain, ford shallow streams, and reach quiet predator sightings that vans simply cannot safely access.',
+        ],
+      },
+      {
+        heading: 'Safari Tour Van: When Does It Make Sense?',
+        paragraphs: [
+          'A converted safari tour van is lower to the ground with lighter suspension, which makes it roughly $70 to $110 per vehicle per day less expensive than a Land Cruiser. On paved highway corridors and well-graded dry-season tracks—such as a short budget trip to Lake Naivasha or Lake Nakuru—a safari van gets the job done reliably.',
+          'However, on bumpy Maasai Mara or Amboseli tracks or during rainy months (March–May and November), vans bounce noticeably more and are much more prone to getting stuck in deep mud.',
+        ],
+      },
+      {
+        heading: 'Our Recommendation for Awili Untamed Safaris Guests',
+        paragraphs: [
+          'At Awili Untamed Safaris, we default to custom 4x4 pop-top Land Cruisers equipped with individual charging ports, cool boxes, binoculars, and wide viewing hatches. When split among 2 to 6 travelers, the extra comfort, reliability, and elevated photographic perspective easily outweigh the small per-person savings of a van.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How many passengers fit comfortably in a Kenya 4x4 Safari Land Cruiser?',
+        answer:
+          'Standard extended Safari Land Cruisers have 6 to 7 passenger window seats behind the driver, ensuring every guest gets an unobstructed window seat and easy access to the pop-up roof.',
+      },
+      {
+        question: 'Do safari Land Cruisers have phone charging ports and coolers?',
+        answer:
+          'Yes. All Awili Untamed Safaris 4x4 Land Cruisers come fitted with inverter/USB charging ports for cameras and phones plus a cooler box stocked with chilled bottled drinking water.',
+      },
+    ],
+  },
+  {
+    id: 'journal-six-day-safari',
+    slug: 'what-to-expect-on-a-six-day-kenya-safari',
+    title: 'What to Expect on a Six-Day Kenya Safari',
+    category: 'Itinerary Guide',
+    readTime: '6 min read',
+    date: 'December 2026',
+    excerpt:
+      'A classic six-day Kenya safari links Maasai Mara, Lake Naivasha, and Amboseli National Park—delivering early-morning predator drives, relaxed midday camp meals, Rift Valley hippo boat cruises, and Kilimanjaro elephant photography at a comfortable, unhurried pace.',
+    metaDescription:
+      'Day-by-day expectations for a 6-day Kenya safari: typical daily game-drive schedule, driving distances, meals, lodges, packing tips, and wildlife highlights.',
+    seoKeywords: [
+      'what to expect on a six day Kenya safari',
+      '6 day Kenya safari itinerary',
+      'Maasai Mara Naivasha Amboseli',
+      'daily safari schedule Kenya',
+    ],
+    image: IMAGES.maraSunset,
+    paragraphs: [
+      'Six days is the sweet spot for a first-time Kenya safari. It gives you enough time to experience three radically different landscapes—the endless predator plains of Maasai Mara, the freshwater bird and hippo sanctuary of Lake Naivasha, and the dramatic Kilimanjaro wetlands of Amboseli—without feeling rushed.',
+      'Here is what your daily rhythm, road transfers, meals, and wildlife encounters actually look like on the ground.',
+    ],
+    sections: [
+      {
+        heading: 'The Daily Safari Rhythm: Dawn Drives & Golden Evenings',
+        paragraphs: [
+          'Wild cats hunt in the cool hours, so full safari days usually begin with a 6:00 AM wake-up call, fresh Kenyan coffee or tea, and a sunrise departure by 6:30 AM. You spend the crisp morning tracking lions, cheetahs, elephants, and giraffes before returning for a hearty breakfast or enjoying a bush picnic lunch out on the plains.',
+          'Midday is for relaxing by the pool, charging cameras, or reading on your tent veranda while animals rest in the shade. Around 3:30 PM, you head back out for golden-hour photography before returning for hot showers, campfire stories, and a three-course dinner.',
+        ],
+      },
+      {
+        heading: 'Days 1–2: Maasai Mara | Day 3: Lake Naivasha | Days 4–6: Amboseli',
+        paragraphs: [
+          'Your first two nights in Maasai Mara immerse you immediately in Big Five country, including a full-day excursion toward the Mara River. On Day 3, you break up the journey in the Great Rift Valley at Lake Naivasha with a peaceful boat cruise alongside hippos and optional guided walk among giraffes on Crescent Island.',
+          'Days 4 to 6 take you south to Amboseli National Park, where you wake up to crisp dawn views of Mount Kilimanjaro and watch multi-generational elephant herds cross the spring-fed marshes before returning to Nairobi on Day 6.',
+        ],
+      },
+      {
+        heading: 'What to Pack for Six Days in the Kenyan Bush',
+        paragraphs: [
+          'Pack light in a soft-sided duffel bag: neutral earth-toned layers (khaki, olive, beige) for cool 6:00 AM mornings and warm 26°C afternoons, a lightweight fleece or windbreaker, sunglasses, high-SPF sunscreen, binoculars, a camera with a 200mm–400mm zoom lens, and a universal UK-style Type G adapter.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Are the drives between parks on a 6-day Kenya safari very long?',
+        answer:
+          'Driving from Nairobi to Maasai Mara takes about 5 to 5.5 hours with a Rift Valley viewpoint stop, Mara to Naivasha takes about 4.5 hours, and Naivasha to Amboseli takes about 5.5 hours. Scenic stops and comfortable 4x4 Land Cruisers keep the journeys enjoyable, and domestic bush flights are available if you prefer to fly.',
+      },
+      {
+        question: 'Is Wi-Fi and electricity available at safari lodges and tented camps?',
+        answer:
+          'Yes. Almost all mid-range and luxury Kenya lodges and tented camps offer Wi-Fi in main lounge areas and 24-hour power or solar-inverter charging right inside your tent or room.',
+      },
+    ],
+  },
+  {
+    id: 'journal-nairobi-np',
+    slug: 'nairobi-national-park-safari-near-the-city',
+    title: 'Nairobi National Park: A Safari Near the City',
     category: 'Destination Guide',
-    readTime: '7 min read',
-    date: 'August 2026',
+    readTime: '5 min read',
+    date: 'December 2026',
     excerpt:
-      'Comparing Mount Kilimanjaro’s elephant-rich wetlands in Amboseli against the sweeping big-cat savannahs of the Maasai Mara—plus how to pair both with Nairobi National Park.',
+      'Just 20 minutes from downtown Nairobi and JKIA, Nairobi National Park is the world’s only wildlife national park bordering a capital city—offering private 4x4 half-day and full-day safaris from $220 pp where black rhinos, lions, and giraffes roam in front of the Nairobi skyline.',
     metaDescription:
-      'Amboseli vs Maasai Mara safari comparison for first-time Kenya travelers. Wildlife density, landscapes, travel times from Nairobi, best seasons, and 6-day combined itinerary tips.',
+      'Everything you need to know about visiting Nairobi National Park: wildlife to see, best morning game-drive hours, JKIA layover logistics, and Sheldrick Elephant Orphanage add-ons.',
     seoKeywords: [
-      'Amboseli vs Maasai Mara',
-      'first Kenya safari guide',
-      'Maasai Mara Big Five safari',
-      'Amboseli elephants Kilimanjaro',
       'Nairobi National Park safari',
-      'best Kenya safari itinerary',
+      'safari near Nairobi city',
+      'Nairobi National Park day trip',
+      'JKIA layover safari Kenya',
+      'Nairobi black rhino safari',
     ],
-    image: IMAGES.elephantAmboseli,
+    image: IMAGES.nairobiNationalPark,
     paragraphs: [
-      'First-time visitors planning a Kenya safari frequently ask whether they should prioritize Amboseli National Park or the Maasai Mara National Reserve. In truth, the two parks complement one another like two halves of a classic East African painting—each delivering a completely distinct landscape, wildlife rhythm, and photographic mood.',
+      'Nowhere else on earth can you watch an endangered black rhino graze or a Rothschild giraffe stride across golden savannah while glass skyscrapers shimmer on the horizon. Established in 1946, Nairobi National Park sits just 7 kilometers from Nairobi’s central business district and roughly 20 minutes from Jomo Kenyatta International Airport (JKIA).',
+      'Whether you have a 7-hour international layover, a free morning during a business conference, or want an unforgettable Day 1 warm-up before heading to Maasai Mara, Nairobi National Park delivers genuine Big Four wildlife right on the city’s doorstep.',
     ],
     sections: [
       {
-        heading: 'Maasai Mara National Reserve: Unrivalled Big-Cat & Savannah Drama',
+        heading: 'Wildlife You Can Spot in Half a Day',
         paragraphs: [
-          'The Maasai Mara is Kenya’s crown jewel for predator density and sweeping golden horizons. Across its rolling grasslands, acacia thickets, and riverine corridors, visitors routinely encounter large lion prides, cheetahs scanning from termite mounds, elusive leopards draped across fig branches, and massive pods of hippos along the Mara River.',
-          'From July through October, the Mara hosts the Great Wildebeest Migration, turning every morning game drive into high-stakes drama. Even outside migration months, resident Big Five wildlife makes the Maasai Mara exceptional 12 months a year—and an unforgettable setting for a sunrise skyflight excursion.',
+          'Nairobi National Park is one of Kenya’s most successful rhino sanctuaries, protecting healthy populations of both critically endangered eastern black rhinos and southern white rhinos. Visitors regularly encounter prides of lions, Cape buffalo, Maasai giraffes, elands, Coke’s hartebeest, hippos in the river pools, ostriches, and over 400 bird species.',
+          'The park’s open southern boundary allows seasonal wildlife movement onto the Kitengela plains, keeping the ecosystem genuinely wild and unfenced to the south.',
         ],
       },
       {
-        heading: 'Amboseli National Park: Iconic Tuskers Beneath Mount Kilimanjaro',
+        heading: 'Best Time of Day & Perfect Full-Day City-Wildlife Combo',
         paragraphs: [
-          'Located roughly four hours south of Nairobi, Amboseli is famous for two sights found nowhere else on Earth: Africa’s largest free-ranging elephant matriarchs and bull tuskers marching across open dust pans, framed directly beneath the snow-crowned summit of Mount Kilimanjaro.',
-          'Because Amboseli’s vegetation is open and spring-fed marshes concentrate wildlife in clear sightlines, photography is effortless—especially at sunrise and late afternoon when Kilimanjaro’s peak clears of clouds. It is also an easy 2- to 3-day safari from Nairobi or a natural stepping stone toward Tsavo and Diani Beach.',
-        ],
-      },
-      {
-        heading: 'Don’t Overlook Nairobi National Park on Arrival or Departure Day',
-        paragraphs: [
-          'Before heading into the Mara or Amboseli, many travelers add a half-day or full-day private game drive in Nairobi National Park—just 20 minutes from Jomo Kenyatta International Airport (JKIA). As the world’s only national park bordering a capital city skyline, it is one of Kenya’s strongest sanctuaries for endangered black rhinos, lions, and giraffes.',
-        ],
-      },
-      {
-        heading: 'The Ideal First-Timer Route: Combining Maasai Mara, Lake Naivasha & Amboseli',
-        paragraphs: [
-          'If you have 6 days in Kenya, you never have to choose between the two. Our signature 6-Day Maasai Mara, Lake Naivasha & Amboseli circuit starts with two full days of big-cat tracking in the Mara, breaks up the drive with a peaceful hippo boat safari and Crescent Island walk at Lake Naivasha, and finishes with sunrise Kilimanjaro views in Amboseli.',
-          'Traveling in a private pop-top 4x4 Land Cruiser with your own Awili Untamed Safaris guide lets you set your own morning departure times, linger at sightings as long as you wish, and tailor lodge comfort to your exact budget.',
+          'We strongly recommend a 6:00 AM hotel or JKIA pickup so you enter the Main Gate right as the sun rises—when lions are still active on the roads and the soft light frames the Nairobi skyline beautifully. A focused game drive takes 4 to 5 hours.',
+          'Many Awili Untamed Safaris guests pair their morning park drive with the 11:00 AM feeding session at the David Sheldrick Wildlife Trust Elephant Orphanage (pre-booking required), a visit to the Giraffe Centre in Karen, and lunch overlooking the Ngong Hills.',
         ],
       },
     ],
     faqs: [
       {
-        question: 'Should I choose Amboseli or Maasai Mara for my first Kenya safari?',
+        question: 'Can I do a Nairobi National Park safari during a JKIA airport layover?',
         answer:
-          'Choose Maasai Mara for high-density big cats, the Big Five, and July–October Great Migration river crossings. Choose Amboseli for iconic Mount Kilimanjaro views and huge free-roaming elephant herds. On a 6-day itinerary, you can comfortably combine both with Lake Naivasha.',
+          'Yes! If your layover at JKIA is at least 6 to 7 hours, our driver-guide meets you right at arrivals with your luggage securely stored in our 4x4 Land Cruiser, takes you straight into the park, and returns you in plenty of time for check-in.',
       },
       {
-        question: 'Can I visit Nairobi National Park before heading to Amboseli or Maasai Mara?',
+        question: 'Are there elephants in Nairobi National Park?',
         answer:
-          'Yes. Nairobi National Park is just 20 minutes from downtown Nairobi and JKIA, making a $220 half-day or full-day black rhino and lion safari an ideal Day 1 warm-up before your main Kenya circuit.',
+          'Wild elephants do not live inside Nairobi National Park due to its proximity to the city, which is why combining your morning drive with the neighboring Sheldrick Elephant Orphanage is so popular.',
+      },
+    ],
+  },
+  {
+    id: 'journal-honeymoon',
+    slug: 'kenya-safari-for-honeymoon-couples',
+    title: 'Kenya Safari for Honeymoon Couples',
+    category: 'Honeymoon & Romance',
+    readTime: '6 min read',
+    date: 'December 2026',
+    excerpt:
+      'Kenya is one of the world’s most romantic honeymoon destinations—combining intimate luxury tented suites, private 4x4 game drives, sunrise Maasai Mara hot air balloons, and candlelit bush dinners with an effortless 1-hour flight to Diani Beach’s white coral sands.',
+    metaDescription:
+      'Plan the ultimate Kenya honeymoon safari: best romantic parks, Maasai Mara and Amboseli luxury camps, bush-to-beach Diani itineraries, and honeymoon perks.',
+    seoKeywords: [
+      'Kenya safari for honeymoon couples',
+      'Kenya honeymoon safari and beach',
+      'Maasai Mara luxury honeymoon',
+      'Diani Beach safari honeymoon',
+    ],
+    image: IMAGES.amboseliCamp,
+    paragraphs: [
+      'Few honeymoons rival the magic of waking up in a canvas luxury suite to the distant roar of lions, sipping Kenyan coffee on a private deck facing Mount Kilimanjaro, and ending your week barefoot on the turquoise Indian Ocean coast. Kenya’s world-class bush-and-beach infrastructure makes it effortless to pair thrilling wildlife with pure romance.',
+      'The key to an extraordinary Kenya honeymoon safari is pacing: fewer hotel changes, more privacy, and handpicked intimate camps.',
+    ],
+    sections: [
+      {
+        heading: 'Best Kenya Parks & Camps for Honeymooners',
+        paragraphs: [
+          'Maasai Mara National Reserve & Private Conservancies: Unmatched big-cat sightings, vast sunset horizons, sunrise hot air balloon flights with champagne bush breakfasts, and boutique camps with private plunge pools and lantern-lit dinners.',
+          'Amboseli National Park: Iconic views of snow-capped Mount Kilimanjaro rising above elephant herds—ideal for dramatic couple photography and serene luxury tented retreats.',
+          'Samburu National Reserve: Warm, secluded riverfront luxury north of the Equator with far fewer vehicles and star-studded desert skies.',
+        ],
+      },
+      {
+        heading: 'The Classic Bush-to-Beach Formula (5 Days Safari + 4 Days Diani Beach)',
+        paragraphs: [
+          'Our most requested honeymoon structure spends 4 to 5 nights on a private 4x4 safari (Maasai Mara alone, or Maasai Mara plus Amboseli), followed by a direct scheduled flight to Ukunda Airstrip for 4 to 5 nights at a boutique oceanfront villa on Diani Beach.',
+          'Because we arrange every road transfer, bush flight, and honeymoon room setup directly from Nairobi, you simply relax and soak in every moment.',
+        ],
+      },
+      {
+        heading: 'Signature Honeymoon Touches We Arrange',
+        paragraphs: [
+          'When you book a honeymoon safari with Awili Untamed Safaris, we coordinate complimentary honeymoon upgrades where available—including private sundowner setups in the bush, candlelit dinners for two, rose-petal turndowns, and a 100% private 4x4 Land Cruiser so your game drives move entirely at your pace.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the ideal length for a Kenya safari and beach honeymoon?',
+        answer:
+          'Between 8 and 11 days is ideal—giving you 4 to 5 days of private wildlife viewing in Maasai Mara and Amboseli followed by 4 to 5 relaxing days on Diani Beach.',
+      },
+      {
+        question: 'Should honeymoon couples drive or fly between Maasai Mara and Diani Beach?',
+        answer:
+          'We recommend a scenic private 4x4 road safari or short flight into Maasai Mara, followed by a direct bush flight from the Mara airstrip straight to Ukunda (Diani Beach) so you arrive at the ocean in under two hours.',
       },
     ],
   },
@@ -1441,4 +1135,3 @@ export function getPerPersonRateForGuests(basePrice: number, guests: number): nu
   if (guests >= 4) return tiers[1].pricePerPerson;
   return tiers[0].pricePerPerson;
 }
-

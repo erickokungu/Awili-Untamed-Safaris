@@ -2,16 +2,19 @@ import { useState, useEffect, useRef } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 
+import { KenyaDestinationId } from '../data/safaris';
+
 export type ActivePage =
   | 'home'
   | 'packages'
   | 'package-details'
+  | 'book'
   | 'about'
   | 'journal'
   | 'contact'
   | 'privacy'
   | 'terms';
-export type CountryFilter = 'all' | 'kenya' | 'tanzania' | 'uganda' | 'rwanda';
+export type CountryFilter = 'all' | KenyaDestinationId;
 
 interface NavbarProps {
   activePage: ActivePage;
@@ -19,10 +22,10 @@ interface NavbarProps {
 }
 
 const SAFARI_DESTINATIONS: { country: CountryFilter; label: string; region: string }[] = [
-  { country: 'kenya', label: 'Kenya Safaris', region: 'Maasai Mara · Amboseli' },
-  { country: 'tanzania', label: 'Tanzania Safaris', region: 'Serengeti · Ngorongoro' },
-  { country: 'uganda', label: 'Uganda Safaris', region: 'Bwindi Gorillas · Nile' },
-  { country: 'rwanda', label: 'Rwanda Safaris', region: 'Volcanoes · Akagera' },
+  { country: 'maasai-mara', label: 'Maasai Mara', region: 'Great Migration · Big Cats' },
+  { country: 'amboseli', label: 'Amboseli & Tsavo', region: 'Kilimanjaro · Elephant Herds' },
+  { country: 'nairobi-rift', label: 'Nairobi & Rift Valley', region: 'Nairobi NP · Nakuru · Naivasha' },
+  { country: 'samburu-coast', label: 'Samburu & Coast', region: 'Special Five · Diani Beach' },
 ];
 
 export function Navbar({ activePage, onNavigate }: NavbarProps) {
@@ -262,11 +265,11 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
         {/* Zone 3: Right Actions */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="/contact"
-            onClick={(e) => handleLinkClick('contact', undefined, undefined, e)}
+            href="/book"
+            onClick={(e) => handleLinkClick('book', undefined, undefined, e)}
             className="hidden sm:inline-flex items-center justify-center px-6 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#B85414] to-[#9A430D] hover:from-[#9A430D] hover:to-[#7F3609] shadow-[0_4px_15px_rgba(184,84,20,0.28)] hover:shadow-[0_6px_20px_rgba(184,84,20,0.38)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Get Quote
+            Book Now
           </a>
 
           {/* Mobile Hamburger */}
@@ -359,7 +362,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                 aria-expanded={mobileSafarisOpen}
                 className="w-full flex items-center justify-between px-4 py-3 rounded-xl font-semibold text-[15px] text-[#2C3B1F] hover:bg-[#FAF7F2] transition-colors cursor-pointer"
               >
-                <span>Safaris by Country</span>
+                <span>Kenya Destinations</span>
                 <ChevronDown
                   className={`w-4 h-4 text-[#6B4E2A] transition-transform duration-200 ${
                     mobileSafarisOpen ? 'rotate-180' : ''
@@ -439,10 +442,10 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           <div className="p-4 border-t border-black/8 shrink-0 bg-[#FAF7F2]">
             <button
               type="button"
-              onClick={() => handleLinkClick('contact')}
+              onClick={() => handleLinkClick('book')}
               className="w-full py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#D2691E] to-[#D4AF37] shadow-sm active:scale-[0.99] transition-all cursor-pointer"
             >
-              Get Quote
+              Book Now
             </button>
           </div>
         </aside>

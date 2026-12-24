@@ -35,15 +35,16 @@ export function ContactPage() {
             Contact Us
           </h1>
           <p className="text-base sm:text-xl text-white/90 max-w-2xl mx-auto">
-            Have questions about safari dates, custom routes, gorilla permits, or airport pickups?
-            Reach our team directly—we respond within 24 hours.
+            Have questions about Kenya safari dates, Maasai Mara migration timing, private 4x4
+            Land Cruisers, or JKIA airport pickups? Reach our team directly—we respond within 24
+            hours.
           </p>
         </div>
       </section>
 
       {/* Quick Assurance Strip */}
       <section className="px-4 sm:px-6 py-10 bg-white border-b border-black/8">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div data-aos="fade-up" className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div className="flex items-start gap-3.5">
             <div className="w-11 h-11 rounded-2xl bg-[#2C3B1F]/10 text-[#2C3B1F] flex items-center justify-center shrink-0">
               <Clock className="w-5 h-5" />
@@ -93,7 +94,7 @@ export function ContactPage() {
 
       {/* Office Location Highlight */}
       <section className="px-4 sm:px-6 py-12 bg-[#FAF7F2]">
-        <div className="max-w-6xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-black/8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div data-aos="fade-up" className="max-w-6xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-black/8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-2xl bg-[#D2691E]/12 text-[#D2691E] flex items-center justify-center shrink-0">
               <MapPin className="w-6 h-6" />

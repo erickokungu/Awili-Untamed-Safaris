@@ -24,7 +24,7 @@ export function Footer({ onNavigate }: FooterProps) {
     <footer className="bg-[#182016] text-[#F6F1E6] pt-16 pb-8 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         {/* Top Editorial Lead */}
-        <div className="grid grid-cols-1 md:grid-cols-[1.4fr_0.8fr] gap-10 pb-12 border-b border-white/12 items-end">
+        <div data-aos="fade-up" className="grid grid-cols-1 md:grid-cols-[1.4fr_0.8fr] gap-10 pb-12 border-b border-white/12 items-end">
           <div>
             <div className="text-[11px] uppercase tracking-[0.24em] text-[#D9BA7B] mb-4">
               Your journey starts here
@@ -43,10 +43,10 @@ export function Footer({ onNavigate }: FooterProps) {
           <div className="md:justify-self-end">
             <button
               type="button"
-              onClick={() => onNavigate('home', undefined, '#contact')}
+              onClick={() => onNavigate('book')}
               className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#F7F2E8] hover:text-[#D9BA7B] pb-3 border-b border-[#D9BA7B] transition-all cursor-pointer"
             >
-              <span>Plan your safari</span>
+              <span>Book your Kenya safari</span>
               <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
@@ -67,7 +67,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </span>
             </div>
             <p className="text-sm text-white/85 leading-relaxed max-w-xs mb-5">
-              Tailor-made East African journeys, created with local knowledge and an enduring
+              Tailor-made private Kenya safaris, created with local knowledge and an enduring
               respect for wildlife and communities.
             </p>
             <div className="space-y-2.5">
@@ -146,11 +146,20 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
+                  href="/book"
+                  onClick={handleNav('book')}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  Book a Safari
+                </a>
+              </li>
+              <li>
+                <a
                   href="/contact"
                   onClick={handleNav('contact')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  Custom Consultation
+                  Contact Us
                 </a>
               </li>
             </ul>
@@ -158,17 +167,24 @@ export function Footer({ onNavigate }: FooterProps) {
 
           <div>
             <div className="text-[10px] uppercase tracking-[0.2em] text-[#D9BA7B] mb-4 font-semibold">
-              Destinations
+              Kenya Destinations
             </div>
             <ul className="space-y-2.5 text-sm text-white/85">
-              {(['kenya', 'tanzania', 'uganda', 'rwanda'] as const).map((country) => (
-                <li key={country}>
+              {(
+                [
+                  { id: 'maasai-mara', label: 'Maasai Mara Safaris' },
+                  { id: 'amboseli', label: 'Amboseli & Tsavo' },
+                  { id: 'nairobi-rift', label: 'Nairobi & Rift Valley' },
+                  { id: 'samburu-coast', label: 'Samburu & Diani Beach' },
+                ] as const
+              ).map((dest) => (
+                <li key={dest.id}>
                   <a
-                    href={`/packages/${country}`}
-                    onClick={handleNav('packages', country)}
-                    className="capitalize hover:text-white transition-colors cursor-pointer"
+                    href={`/packages/${dest.id}`}
+                    onClick={handleNav('packages', dest.id)}
+                    className="hover:text-white transition-colors cursor-pointer"
                   >
-                    {country} Safaris
+                    {dest.label}
                   </a>
                 </li>
               ))}
@@ -235,7 +251,7 @@ export function Footer({ onNavigate }: FooterProps) {
             >
               Booking Terms
             </a>
-            <span>Licensed East Africa Safari Operator</span>
+            <span>Licensed Kenya Safari Operator</span>
           </div>
         </div>
       </div>

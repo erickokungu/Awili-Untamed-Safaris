@@ -13,7 +13,7 @@ interface PackagesCatalogProps {
 }
 
 type SortOption = 'featured' | 'price-low' | 'price-high' | 'duration' | 'rating';
-type ExperienceFilter = 'all' | 'balloon' | 'wildlife' | 'migration' | 'gorilla' | 'beach';
+type ExperienceFilter = 'all' | 'balloon' | 'wildlife' | 'honeymoon' | 'beach';
 
 export function PackagesCatalog({
   packages,
@@ -41,18 +41,10 @@ export function PackagesCatalog({
       if (selectedExperience === 'balloon' && !pkg.category.includes('Skyflight')) return false;
       if (
         selectedExperience === 'wildlife' &&
-        !['Wildlife Safari', 'Multi-Park Safari', 'Cross-Border Safari', 'Birding & Wildlife'].includes(
-          pkg.category
-        )
+        !['Wildlife Safari', 'Multi-Park Safari', 'Birding & Wildlife'].includes(pkg.category)
       )
         return false;
-      if (selectedExperience === 'migration' && !pkg.category.includes('Migration')) return false;
-      if (
-        selectedExperience === 'gorilla' &&
-        !pkg.category.includes('Gorilla') &&
-        !pkg.category.includes('Primate')
-      )
-        return false;
+      if (selectedExperience === 'honeymoon' && !pkg.category.includes('Honeymoon')) return false;
       if (selectedExperience === 'beach' && !pkg.category.includes('Beach')) return false;
       if (selectedDuration === 'short' && pkg.durationDays > 3) return false;
       if (selectedDuration === 'medium' && (pkg.durationDays < 4 || pkg.durationDays > 7))
@@ -95,10 +87,10 @@ export function PackagesCatalog({
   const countryCounts = useMemo(
     () => ({
       all: packages.length,
-      kenya: packages.filter((p) => p.filterCountry === 'kenya').length,
-      tanzania: packages.filter((p) => p.filterCountry === 'tanzania').length,
-      uganda: packages.filter((p) => p.filterCountry === 'uganda').length,
-      rwanda: packages.filter((p) => p.filterCountry === 'rwanda').length,
+      'maasai-mara': packages.filter((p) => p.filterCountry === 'maasai-mara').length,
+      amboseli: packages.filter((p) => p.filterCountry === 'amboseli').length,
+      'nairobi-rift': packages.filter((p) => p.filterCountry === 'nairobi-rift').length,
+      'samburu-coast': packages.filter((p) => p.filterCountry === 'samburu-coast').length,
     }),
     [packages]
   );
@@ -135,42 +127,42 @@ export function PackagesCatalog({
 
         <div className="relative z-10 max-w-3xl mx-auto text-center">
           <div className="text-xs font-semibold tracking-[0.24em] uppercase text-[#F2D49B] mb-3">
-            Curated East African Journeys
+            Curated Kenya Safari Journeys
           </div>
           <h1
             className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4"
             style={{ fontFamily: 'var(--font-serif)', textShadow: '0 3px 16px rgba(0,0,0,0.4)' }}
           >
-            Safari Packages
+            Kenya Safari Packages
           </h1>
           <p className="text-base sm:text-xl text-white/85 max-w-2xl mx-auto">
-            From luxury tented camps to private family circuits — choose your East African
-            expedition.
+            From Maasai Mara &amp; Amboseli to Nairobi National Park, Lake Nakuru, Samburu, and
+            Diani Beach — choose your private Kenyan expedition.
           </p>
         </div>
       </section>
 
-      {/* Country Filter Tabs */}
+      {/* Kenya Destination Filter Tabs */}
       <section className="px-4 sm:px-6 py-12 bg-gradient-to-br from-[#F0E6D2]/60 to-[#F2EDE3] border-b border-black/6">
-        <div className="max-w-6xl mx-auto text-center">
+        <div data-aos="fade-up" className="max-w-6xl mx-auto text-center">
           <h2
             className="text-2xl sm:text-3xl font-bold text-[#2C3B1F] mb-2"
             style={{ fontFamily: 'var(--font-heading)' }}
           >
-            Choose Your Destination
+            Choose Your Kenya Destination
           </h2>
           <p className="text-sm sm:text-base text-[#5C4426] mb-7">
-            Filter journeys across Kenya, Tanzania, Uganda, and Rwanda
+            Filter private 4x4 journeys across Kenya&apos;s premier national parks &amp; reserves
           </p>
 
           <div className="flex flex-wrap justify-center gap-3">
             {(
               [
-                { id: 'all', label: 'All Packages' },
-                { id: 'kenya', label: 'Kenya' },
-                { id: 'tanzania', label: 'Tanzania' },
-                { id: 'uganda', label: 'Uganda' },
-                { id: 'rwanda', label: 'Rwanda' },
+                { id: 'all', label: 'All Kenya Safaris' },
+                { id: 'maasai-mara', label: 'Maasai Mara' },
+                { id: 'amboseli', label: 'Amboseli & Tsavo' },
+                { id: 'nairobi-rift', label: 'Nairobi & Rift Valley' },
+                { id: 'samburu-coast', label: 'Samburu & Coast' },
               ] as const
             ).map((tab) => {
               const active = selectedCountry === tab.id;
@@ -299,7 +291,7 @@ export function PackagesCatalog({
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="e.g. Skyflight, Gorilla, Mara..."
+                    placeholder="e.g. Mara, Amboseli, Nairobi, Rhino..."
                     className="w-full pl-9 pr-8 py-2.5 text-sm rounded-xl border border-[#8B6F47]/35 bg-[#FAF7F2] text-[#2C3B1F] placeholder-[#6B4E2A]/65 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
                   />
                   {searchQuery && (
@@ -322,11 +314,10 @@ export function PackagesCatalog({
                   {(
                     [
                       { id: 'all', label: 'All Experiences' },
-                      { id: 'balloon', label: 'Sunrise Skyflight' },
                       { id: 'wildlife', label: 'Big Five & Wildlife' },
-                      { id: 'migration', label: 'Great Migration' },
-                      { id: 'gorilla', label: 'Gorilla & Primate' },
-                      { id: 'beach', label: 'Safari & Beach' },
+                      { id: 'balloon', label: 'Sunrise Skyflight' },
+                      { id: 'honeymoon', label: 'Honeymoon & Luxury' },
+                      { id: 'beach', label: 'Safari & Diani Beach' },
                     ] as const
                   ).map((exp) => (
                     <button
@@ -430,7 +421,7 @@ export function PackagesCatalog({
                   No safaris match your current filters
                 </h3>
                 <p className="text-sm text-[#6B4E2A] mb-6">
-                  Try widening your budget range or selecting all East African destinations.
+                  Try widening your budget range or selecting all Kenya destinations.
                 </p>
                 <button
                   type="button"
@@ -448,13 +439,14 @@ export function PackagesCatalog({
                     : 'space-y-6'
                 }
               >
-                {filtered.map((pkg) => (
-                  <SafariPackageCard
-                    key={pkg.id}
-                    pkg={pkg}
-                    variant={viewMode}
-                    onSelectPackage={onSelectPackage}
-                  />
+                {filtered.map((pkg, idx) => (
+                  <div key={pkg.id} data-aos="fade-up" data-aos-delay={String((idx % 2) * 80)}>
+                    <SafariPackageCard
+                      pkg={pkg}
+                      variant={viewMode}
+                      onSelectPackage={onSelectPackage}
+                    />
+                  </div>
                 ))}
               </div>
             )}

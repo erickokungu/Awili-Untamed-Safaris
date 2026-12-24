@@ -86,7 +86,7 @@ export function JournalPage({
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Main Article Body */}
-            <article className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-10 md:p-12 border border-black/8 shadow-[0_6px_26px_rgba(44,59,31,0.04)]">
+            <article data-aos="fade-up" className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-10 md:p-12 border border-black/8 shadow-[0_6px_26px_rgba(44,59,31,0.04)]">
               {/* AEO Quick Answer Callout */}
               <div className="mb-8 p-5 sm:p-6 rounded-2xl bg-[#FAF7F2] border-l-4 border-[#D4AF37]">
                 <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9A430D] mb-2">
@@ -238,7 +238,7 @@ export function JournalPage({
               {/* Safari Consultation CTA Card */}
               <div className="bg-[#2C3B1F] text-white rounded-3xl p-6 sm:p-7 shadow-lg space-y-4">
                 <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F2D49B]">
-                  Tailored East Africa Safaris
+                  Tailored Kenya Safaris
                 </div>
                 <h3
                   className="text-xl font-bold text-white leading-snug"
@@ -247,8 +247,8 @@ export function JournalPage({
                   Ready to experience this in person?
                 </h3>
                 <p className="text-sm text-white/80 leading-relaxed">
-                  Our local specialists in Nairobi design private itineraries around seasonal
-                  wildlife movements and your exact travel dates.
+                  Our local specialists in Nairobi design private 4x4 Kenya itineraries around
+                  seasonal wildlife movements and your exact travel dates.
                 </p>
                 <div className="space-y-2.5 pt-1">
                   {onContact && (
@@ -257,7 +257,7 @@ export function JournalPage({
                       onClick={onContact}
                       className="w-full py-3 px-5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#D2691E] to-[#D4AF37] hover:shadow-md transition-all cursor-pointer"
                     >
-                      Plan a Custom Safari
+                      Book Your Kenya Safari
                     </button>
                   )}
                   <a
@@ -311,8 +311,8 @@ export function JournalPage({
             Safari Journal
           </h1>
           <p className="text-base sm:text-xl text-white/85 max-w-2xl mx-auto">
-            Seasonal migration dispatches, packing checklists, and insider advice from our guides
-            across East Africa.
+            2027 Maasai Mara migration calendars, private Kenya safari budgets, 4x4 Land Cruiser
+            guides, and honeymoon planning from our Nairobi team.
           </p>
         </div>
       </section>
@@ -320,9 +320,11 @@ export function JournalPage({
       {/* Articles Grid */}
       <section className="px-4 sm:px-6 py-16 md:py-24 max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {JOURNAL_ARTICLES.map((article) => (
+          {JOURNAL_ARTICLES.map((article, idx) => (
             <article
               key={article.id}
+              data-aos="fade-up"
+              data-aos-delay={String((idx % 3) * 80)}
               className="group bg-white rounded-3xl overflow-hidden border border-black/6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
             >
               <button

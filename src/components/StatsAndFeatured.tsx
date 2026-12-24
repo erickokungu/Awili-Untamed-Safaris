@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { SafariPackage } from '../data/safaris';
 import { SafariPackageCard } from './SafariPackageCard';
@@ -8,12 +9,98 @@ interface StatsAndFeaturedProps {
   onViewAllPackages: () => void;
 }
 
+interface StatItem {
+  finalDisplay: string;
+  label: string;
+  target?: number;
+  suffix?: string;
+  decimals?: number;
+}
+
+const STATS: StatItem[] = [
+  { finalDisplay: '500+', label: 'Kenya Safaris Done', target: 500, suffix: '+' },
+  { finalDisplay: '10+', label: 'Kenya Parks & Reserves', target: 10, suffix: '+' },
+  { finalDisplay: '5.0', label: 'Google Rating', target: 5.0, decimals: 1 },
+  { finalDisplay: '24/7', label: 'Nairobi Concierge' },
+];
+
+function formatStatValue(stat: StatItem, current: number): string {
+  if (stat.target === undefined) return stat.finalDisplay;
+  if (stat.decimals) {
+    return `${current.toFixed(stat.decimals)}${stat.suffix ?? ''}`;
+  }
+  return `${Math.round(current)}${stat.suffix ?? ''}`;
+}
+
 export function StatsAndFeatured({
   packages,
   onSelectPackage,
   onViewAllPackages,
 }: StatsAndFeaturedProps) {
   const featured = packages.filter((p) => p.isFeatured).slice(0, 6);
+  const statsSectionRef = useRef<HTMLElement | null>(null);
+  const hasAnimatedRef = useRef(false);
+
+  // Initialize with final values so bots, AI crawlers & non-scrolling snapshots never read 0
+  const [displayValues, setDisplayValues] = useState<string[]>(() =>
+    STATS.map((s) => s.finalDisplay)
+  );
+
+  useEffect(() => {
+    const el = statsSectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    let rafId = 0;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const isVisible = entries.some((entry) => entry.isIntersecting);
+        if (!isVisible || hasAnimatedRef.current) return;
+
+        hasAnimatedRef.current = true;
+        observer.disconnect();
+
+        const durationMs = 1350;
+        const startTime = performance.now();
+
+        const tick = (now: number) => {
+          const elapsed = now - startTime;
+          const progress = Math.min(1, elapsed / durationMs);
+          // Smooth cubic ease-out
+          const eased = 1 - Math.pow(1 - progress, 3);
+
+          setDisplayValues(
+            STATS.map((stat) =>
+              stat.target !== undefined
+                ? formatStatValue(stat, stat.target * eased)
+                : stat.finalDisplay
+            )
+          );
+
+          if (progress < 1) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            setDisplayValues(STATS.map((s) => s.finalDisplay));
+          }
+        };
+
+        rafId = requestAnimationFrame(tick);
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   return (
     <>
@@ -24,21 +111,17 @@ export function StatsAndFeatured({
         </svg>
       </div>
 
-      {/* Stats Social Proof Bar */}
-      <section className="bg-[#2C3B1F] px-4 sm:px-6 py-10 md:py-14">
+      {/* Stats Social Proof Bar (SEO & AI-Safe Count-Up) */}
+      <section ref={statsSectionRef} className="bg-[#2C3B1F] px-4 sm:px-6 py-10 md:py-14">
         <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
-          {[
-            { value: '500+', label: 'Safaris Done' },
-            { value: '4', label: 'Countries' },
-            { value: '5.0', label: 'Google Rating' },
-            { value: '24/7', label: 'Concierge Support' },
-          ].map((stat) => (
+          {STATS.map((stat, idx) => (
             <div key={stat.label} className="text-center">
               <div
                 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#D4AF37] tabular-nums"
                 style={{ fontFamily: 'var(--font-serif)' }}
               >
-                {stat.value}
+                <span className="sr-only">{stat.finalDisplay}</span>
+                <span aria-hidden="true">{displayValues[idx]}</span>
               </div>
               <div className="mt-1.5 text-xs sm:text-sm font-medium tracking-wider uppercase text-[#F0E6D2]/75">
                 {stat.label}
@@ -58,7 +141,7 @@ export function StatsAndFeatured({
       {/* Featured Safaris */}
       <section id="safaris" className="px-4 sm:px-6 py-16 md:py-24 bg-[#FAF7F2]">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-14 max-w-2xl mx-auto">
+          <div data-aos="fade-up" className="text-center mb-14 max-w-2xl mx-auto">
             <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#9A430D] mb-3">
               Curated Experiences
             </div>
@@ -75,13 +158,14 @@ export function StatsAndFeatured({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
-            {featured.map((pkg) => (
-              <SafariPackageCard
-                key={pkg.id}
-                pkg={pkg}
-                variant="grid"
-                onSelectPackage={onSelectPackage}
-              />
+            {featured.map((pkg, idx) => (
+              <div key={pkg.id} data-aos="fade-up" data-aos-delay={String((idx % 3) * 80)}>
+                <SafariPackageCard
+                  pkg={pkg}
+                  variant="grid"
+                  onSelectPackage={onSelectPackage}
+                />
+              </div>
             ))}
           </div>
 
@@ -100,4 +184,3 @@ export function StatsAndFeatured({
     </>
   );
 }
-

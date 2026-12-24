@@ -39,8 +39,8 @@ export function AboutPage({ onExplorePackages, onContact }: AboutPageProps) {
             Awili Untamed Safaris
           </h1>
           <p className="text-base sm:text-xl text-white/85 max-w-2xl mx-auto">
-            Locally rooted in Nairobi, crafting private wildlife journeys across East Africa with
-            warmth, integrity, and deep conservation care.
+            Locally rooted in Nairobi, crafting private wildlife journeys across Kenya with warmth,
+            integrity, and deep conservation care.
           </p>
         </div>
       </section>
@@ -48,15 +48,15 @@ export function AboutPage({ onExplorePackages, onContact }: AboutPageProps) {
       {/* Narrative Split */}
       <section className="px-4 sm:px-6 py-14 md:py-24 max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-stretch">
-          <div className="w-full min-w-0 rounded-3xl overflow-hidden shadow-xl aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[360px]">
+          <div data-aos="fade-right" className="w-full min-w-0 rounded-3xl overflow-hidden shadow-xl aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[360px]">
             <SafeImage
-              src={IMAGES.luxuryCamp}
-              alt="Awili Untamed Safaris private camp deck overlooking the savannah"
+              src={IMAGES.awiliGuideCruiser}
+              alt="Awili Untamed Safaris guide with our custom 4x4 safari Land Cruiser in Kenya"
               className="w-full h-full object-cover"
             />
           </div>
 
-          <div className="min-w-0 space-y-5 flex flex-col justify-center">
+          <div data-aos="fade-left" className="min-w-0 space-y-5 flex flex-col justify-center">
             <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#9A430D]">
               About Us
             </div>
@@ -68,10 +68,10 @@ export function AboutPage({ onExplorePackages, onContact }: AboutPageProps) {
             </h2>
             <p className="text-[#5C4426] leading-relaxed text-base">
               Awili Untamed Safaris is a premier safari company dedicated to creating unforgettable
-              travel experiences across Kenya and East Africa. Driven by a passion for wildlife,
-              nature, and authentic African hospitality, we offer personalized safaris that showcase
-              breathtaking landscapes, diverse wildlife, and rich cultural heritage. Whether
-              you&apos;re seeking a luxury safari, a family holiday, or an adventurous escape, we
+              travel experiences across Kenya. Driven by a passion for wildlife, nature, and
+              authentic Kenyan hospitality, we offer personalized safaris that showcase Maasai
+              Mara, Amboseli, Nairobi National Park, Lake Nakuru, Samburu, and Diani Beach. Whether
+              you&apos;re seeking a luxury honeymoon, a family holiday, or an adventurous escape, we
               are committed to making every journey memorable.
             </p>
             <p className="text-[#5C4426] leading-relaxed text-base">
@@ -106,7 +106,7 @@ export function AboutPage({ onExplorePackages, onContact }: AboutPageProps) {
       {/* Core Values */}
       <section className="px-4 sm:px-6 py-16 bg-[#F2EDE3]">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12 max-w-xl mx-auto">
+          <div data-aos="fade-up" className="text-center mb-12 max-w-xl mx-auto">
             <h2
               className="text-3xl font-bold text-[#2C3B1F] mb-3"
               style={{ fontFamily: 'var(--font-heading)' }}
@@ -114,8 +114,8 @@ export function AboutPage({ onExplorePackages, onContact }: AboutPageProps) {
               The Awili Standard
             </h2>
             <p className="text-[#5C4426]">
-              Four pillars that define every itinerary we design across Kenya, Tanzania, Uganda, and
-              Rwanda.
+              Four pillars that define every itinerary we design across Kenya&apos;s national parks
+              and conservancies.
             </p>
           </div>
 
@@ -141,11 +141,13 @@ export function AboutPage({ onExplorePackages, onContact }: AboutPageProps) {
                 title: '24/7 Care',
                 text: 'Dedicated Nairobi operations support from your airport welcome until departure.',
               },
-            ].map((val) => {
+            ].map((val, idx) => {
               const Icon = val.icon;
               return (
                 <div
                   key={val.title}
+                  data-aos="fade-up"
+                  data-aos-delay={String(idx * 80)}
                   className="bg-white rounded-2xl p-6 border border-black/5 shadow-xs"
                 >
                   <div className="w-12 h-12 rounded-xl bg-[#2C3B1F] text-[#D4AF37] flex items-center justify-center mb-4">

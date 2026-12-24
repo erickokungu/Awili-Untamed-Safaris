@@ -145,6 +145,37 @@
   animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Subtle, SEO-safe Animate On Scroll (AOS) */
+.aos-ready [data-aos] {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aos-ready [data-aos="fade-up"] {
+  transform: translate3d(0, 22px, 0);
+}
+
+.aos-ready [data-aos="fade-in"] {
+  transform: translate3d(0, 0, 0);
+}
+
+.aos-ready [data-aos="fade-right"] {
+  transform: translate3d(-18px, 0, 0);
+}
+
+.aos-ready [data-aos="fade-left"] {
+  transform: translate3d(18px, 0, 0);
+}
+
+.aos-ready [data-aos][data-aos-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-ken-burns,
   .hero-ken-burns-alt,
@@ -155,5 +186,11 @@
     animation: none;
     opacity: 1;
     transform: none;
+  }
+
+  .aos-ready [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

@@ -56,7 +56,7 @@ export function ContactSection() {
   return (
     <section id="contact" className="px-4 sm:px-6 py-16 md:py-24 bg-[#2C3B1F] text-white">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-14 max-w-2xl mx-auto">
+        <div data-aos="fade-up" className="text-center mb-14 max-w-2xl mx-auto">
           <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#D4AF37] mb-3">
             Get In Touch
           </div>
@@ -67,14 +67,14 @@ export function ContactSection() {
             Ready for Your Safari Adventure?
           </h2>
           <p className="text-[#F0E6D2]/85 text-base sm:text-lg">
-            Tell us your dream trip and we&apos;ll craft a personalized East African itinerary
+            Tell us your dream trip and we&apos;ll craft a personalized Kenya safari itinerary
             within 24 hours.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
           {/* Left Column: Contact Info & Office Card */}
-          <div className="space-y-7">
+          <div data-aos="fade-right" className="space-y-7">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/15 flex items-center justify-center shrink-0 text-[#D4AF37]">
                 <Phone className="w-5 h-5" />
@@ -177,6 +177,7 @@ export function ContactSection() {
 
           {/* Right Column: Streamlined WhatsApp Inquiry Form */}
           <form
+            data-aos="fade-left"
             onSubmit={handleSubmit}
             noValidate
             className="bg-white/7 backdrop-blur-sm border border-[#D4AF37]/25 rounded-3xl p-6 sm:p-8 shadow-[0_18px_48px_rgba(0,0,0,0.22)] space-y-5"
@@ -271,13 +272,13 @@ export function ContactSection() {
                 className="w-full px-4 py-3 rounded-xl bg-white/8 border border-white/15 text-white text-sm focus:outline-none focus:border-[#D4AF37]/70 focus:ring-2 focus:ring-[#D4AF37]/40 transition-all"
               >
                 <option value="" className="text-[#2C3B1F]">Select experience type</option>
-                <option value="Big Five Safaris" className="text-[#2C3B1F]">Big Five Wildlife Safaris</option>
-                <option value="Sunrise Skyflight Safaris" className="text-[#2C3B1F]">Sunrise Skyflight Safaris</option>
-                <option value="Great Migration" className="text-[#2C3B1F]">Great Migration Tours</option>
-                <option value="Gorilla Trekking" className="text-[#2C3B1F]">Gorilla Trekking (Uganda / Rwanda)</option>
-                <option value="Luxury Safaris" className="text-[#2C3B1F]">Luxury Tented Camps</option>
-                <option value="Safari & Beach" className="text-[#2C3B1F]">Bush &amp; Diani Beach Combo</option>
-                <option value="Multi-Country" className="text-[#2C3B1F]">Multi-Country East Africa</option>
+                <option value="Maasai Mara Safari" className="text-[#2C3B1F]">Maasai Mara &amp; Great Migration</option>
+                <option value="Nairobi National Park" className="text-[#2C3B1F]">Nairobi National Park Day Safari</option>
+                <option value="Amboseli & Tsavo" className="text-[#2C3B1F]">Amboseli &amp; Tsavo Elephants</option>
+                <option value="Kenya Classic Circuit" className="text-[#2C3B1F]">Maasai Mara, Naivasha &amp; Amboseli Circuit</option>
+                <option value="Kenya Honeymoon Safari" className="text-[#2C3B1F]">Kenya Honeymoon &amp; Luxury Camps</option>
+                <option value="Safari & Diani Beach" className="text-[#2C3B1F]">Kenya Bush &amp; Diani Beach Combo</option>
+                <option value="Samburu & Rift Valley" className="text-[#2C3B1F]">Samburu &amp; Lake Nakuru Wildlife</option>
               </select>
             </div>
 

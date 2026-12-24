@@ -11,51 +11,51 @@ interface FaqItem {
 const SAFARI_FAQS: FaqItem[] = [
   {
     id: 'best-time',
-    question: 'When is the best time to witness the Great Migration in Kenya and Tanzania?',
+    question: 'When is the best time to visit Maasai Mara in 2027?',
     answer:
-      'The Great Migration moves year-round across the Serengeti–Mara ecosystem. From July to October, massive herds cross the Mara River in Kenya’s Maasai Mara and the northern Serengeti. Between January and March, the herds gather on the southern Serengeti plains in Ndutu for calving season, while May–June and November–December offer lush scenery, fewer vehicles, and rewarding predator sightings.',
+      'Maasai Mara offers exceptional year-round Big Five wildlife viewing. July to October 2027 is peak Great Migration season with dramatic Mara River crossings, January to March brings warm dry skies and active big cats with fewer vehicles, and April–May or November offer lush landscapes and lower lodge rates.',
   },
   {
     id: 'included',
-    question: 'What is included in every Awili Untamed Safaris package?',
+    question: 'What is included in every Awili Untamed Safaris Kenya package?',
     answer:
-      'All standard multi-day safaris include private or small-group transport in a custom 4x4 Land Cruiser with a pop-up roof, an experienced English-speaking driver-guide, all national park and conservancy entrance fees, full-board lodge or tented camp accommodation, unlimited bottled mineral water on drives, and JKIA airport pickup and drop-off. Gorilla permits and sunrise skyflights are clearly itemized on each itinerary.',
+      'All standard multi-day Kenya safaris include private transport in a custom 4x4 Land Cruiser with a pop-up roof, an experienced English-speaking driver-guide, all national park and reserve entrance fees, full-board lodge or tented camp accommodation, unlimited bottled mineral water on drives, and JKIA airport pickup and drop-off.',
   },
   {
     id: 'balloon',
-    question: 'How does the Maasai Mara or Serengeti Sunrise Skyflight Safari work?',
+    question: 'How does the Maasai Mara Sunrise Skyflight Safari work?',
     answer:
-      'You are picked up from camp around 5:00 AM for a pre-dawn transfer to the launch site. After a pilot safety briefing, you lift off at sunrise for roughly 60 minutes floating quietly over riverine forests, acacia plains, and wildlife herds. Upon landing, your crew sets up a signature champagne bush breakfast right on the savannah before reconnecting with your guide for a morning game drive.',
+      'You are picked up from your Maasai Mara camp around 5:00 AM for a pre-dawn transfer to the launch site. After a pilot safety briefing, you lift off at sunrise for roughly 60 minutes floating quietly over riverine forests, acacia plains, and wildlife herds. Upon landing, your crew sets up a signature champagne bush breakfast right on the savannah before reconnecting with your guide for a morning game drive.',
   },
   {
-    id: 'gorillas',
-    question: 'How far in advance should I book Gorilla Trekking permits in Uganda or Rwanda?',
+    id: 'cruiser-vs-van',
+    question: 'Should I choose a 4x4 Land Cruiser or a Safari Van in Kenya?',
     answer:
-      'Mountain gorilla permits are strictly limited per day by the Uganda Wildlife Authority (currently $800 per trek in Bwindi) and the Rwanda Development Board ($1,500 per trek in Volcanoes National Park). We strongly recommend reserving 4 to 8 months in advance—especially for peak dry seasons (June–September and December–February)—so we can lock in permits and nearby eco-lodges immediately.',
+      'We recommend a custom 4x4 Toyota Land Cruiser for Maasai Mara, Amboseli, Samburu, and any rainy-season safari—it offers higher ground clearance, smoother suspension on rough tracks, and better elevated photography angles. A safari tour van can save $70–$110 per vehicle per day on short dry-season trips.',
   },
   {
     id: 'visas-health',
-    question: 'What visas, Electronic Travel Authorization (eTA), and health preparations do I need?',
+    question: 'What entry requirements (Kenya eTA) and health preparations do I need?',
     answer:
-      'Travelers entering Kenya apply online for the Kenya eTA prior to departure, while Tanzania, Uganda, and Rwanda offer e-visas or the East Africa Tourist Visa (covering Kenya, Uganda, and Rwanda together). A Yellow Fever vaccination certificate is required if arriving from or transiting through an endemic zone, and malaria prophylaxis is recommended for lower-altitude parks. Our specialists send a complete pre-departure checklist upon confirmation.',
+      'International visitors traveling to Kenya apply online for the Kenya Electronic Travel Authorization (eTA) prior to departure. A Yellow Fever vaccination certificate is required if arriving from or transiting through an endemic country, and malaria prophylaxis is recommended for lower-altitude reserves. Our Nairobi team sends a full pre-departure checklist upon confirmation.',
   },
   {
     id: 'customization',
-    question: 'Can you tailor an itinerary for families, honeymooners, or private photography groups?',
+    question: 'Can you tailor a Kenya safari for families, honeymooners, or photographers?',
     answer:
-      'Yes. Every journey can be customized around your travel dates, preferred pace, dietary requirements, lodge tier, and bush-to-beach combinations such as Maasai Mara plus Diani Beach or Serengeti plus Zanzibar. Families receive child-friendly lodges and flexible drive timings, while photographers can request beanbags, window seats, and extended golden-hour departures.',
+      'Yes. Every Kenya itinerary can be customized around your travel dates, preferred pace, dietary requirements, lodge tier, and bush-to-beach combinations such as Maasai Mara plus Diani Beach. Families receive child-friendly lodges and flexible drive timings, while honeymooners enjoy private candlelit dinners and boutique tented suites.',
   },
   {
     id: 'nairobi-np',
     question: 'How much does a Nairobi National Park safari cost?',
     answer:
-      'Awili Untamed Safaris offers private 4x4 half-day and full-day Nairobi National Park wildlife safaris starting from $220 USD per person, including hotel or JKIA airport pickup, a private pop-up roof Land Cruiser, a professional naturalist guide, and bottled water.',
+      'Awili Untamed Safaris offers private 4x4 half-day and full-day Nairobi National Park wildlife safaris starting from $220 USD per person, including hotel or JKIA airport pickup, a private pop-up roof Land Cruiser, a professional naturalist guide, KWS park fees, and bottled water.',
   },
   {
     id: 'booking-policy',
     question: 'What deposit is required and how do cancellations work?',
     answer:
-      'A 30% deposit secures your 4x4 safari vehicle, lodges, and camps—plus 100% of any government gorilla trekking permits or domestic bush flights at the time of booking. The remaining balance is due 30 days prior to arrival. If your plans change, we work closely with our lodge partners to reschedule dates flexibly whenever possible.',
+      'A 30% deposit secures your private 4x4 safari vehicle, lodges, and camps—plus 100% of any domestic bush flights at the time of booking. The remaining balance is due 30 days prior to arrival. If your plans change, we work closely with our Kenyan lodge partners to reschedule dates flexibly whenever possible.',
   },
 ];
 
@@ -73,7 +73,7 @@ export function FaqSection({ onContact }: FaqSectionProps) {
   return (
     <section id="faq" className="px-4 sm:px-6 py-16 md:py-24 bg-[#FAF7F2]">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12 max-w-2xl mx-auto">
+        <div data-aos="fade-up" className="text-center mb-12 max-w-2xl mx-auto">
           <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#9A430D] mb-3">
             Traveler Planning Guide
           </div>
@@ -84,12 +84,12 @@ export function FaqSection({ onContact }: FaqSectionProps) {
             Frequently Asked Questions
           </h2>
           <p className="text-[#5C4426] text-base sm:text-lg leading-relaxed">
-            Essential answers on Migration timing, 4x4 game drives, gorilla permits, sunrise
-            skyflights, and booking with our Nairobi team.
+            Essential answers on 2027 Maasai Mara timing, 4x4 Land Cruisers vs. safari vans,
+            Nairobi National Park day trips, and booking with our Nairobi team.
           </p>
         </div>
 
-        <div className="space-y-3.5">
+        <div data-aos="fade-up" data-aos-delay="80" className="space-y-3.5">
           {SAFARI_FAQS.map((item) => {
             const isOpen = openId === item.id;
             return (
