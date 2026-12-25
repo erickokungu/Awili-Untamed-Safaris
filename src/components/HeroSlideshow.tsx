@@ -224,7 +224,7 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
             </a>
 
             <a
-              href="/#contact"
+              href="/contact"
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                 e.preventDefault();
@@ -232,7 +232,7 @@ export function HeroSlideshow({ onExplorePackages, onPlanConsultation }: HeroSli
               }}
               className="inline-flex items-center gap-2 text-white/90 hover:text-[#F1D39A] font-medium text-base border-b border-white/40 hover:border-[#F1D39A] pb-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>Plan a Private Consultation</span>
+              <span>Get Consultation</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>

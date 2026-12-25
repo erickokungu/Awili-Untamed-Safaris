@@ -45,27 +45,27 @@ export function AboutPage({ onExplorePackages, onContact }: AboutPageProps) {
         </div>
       </section>
 
-      {/* Narrative Split */}
-      <section className="px-4 sm:px-6 py-14 md:py-24 max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-stretch">
-          <div data-aos="fade-right" className="w-full min-w-0 rounded-3xl overflow-hidden shadow-xl aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[360px]">
+      {/* Narrative Split 1: Founder / 4x4 Fleet + About Us */}
+      <section className="px-4 sm:px-6 pt-14 pb-10 md:pt-24 md:pb-14 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+          <div data-aos="fade-right" className="w-full min-w-0 rounded-3xl overflow-hidden shadow-xl aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] max-h-[540px]">
             <SafeImage
               src={IMAGES.awiliGuideCruiser}
               alt="Awili Untamed Safaris guide with our custom 4x4 safari Land Cruiser in Kenya"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-top"
             />
           </div>
 
           <div data-aos="fade-left" className="min-w-0 space-y-5 flex flex-col justify-center">
-            <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#9A430D]">
-              About Us
-            </div>
             <h2
-              className="text-2xl sm:text-4xl font-bold text-[#2C3B1F] leading-tight"
+              className="text-3xl sm:text-5xl font-extrabold text-[#2C3B1F] leading-tight tracking-tight"
               style={{ fontFamily: 'var(--font-heading)' }}
             >
-              Experiences That Create Memories to Last a Lifetime
+              About Us
             </h2>
+            <p className="text-base sm:text-lg font-semibold text-[#9A430D]">
+              Experiences that Last a Lifetime
+            </p>
             <p className="text-[#5C4426] leading-relaxed text-base">
               Awili Untamed Safaris is a premier safari company dedicated to creating unforgettable
               travel experiences across Kenya. Driven by a passion for wildlife, nature, and
@@ -74,15 +74,8 @@ export function AboutPage({ onExplorePackages, onContact }: AboutPageProps) {
               you&apos;re seeking a luxury honeymoon, a family holiday, or an adventurous escape, we
               are committed to making every journey memorable.
             </p>
-            <p className="text-[#5C4426] leading-relaxed text-base">
-              With expert local knowledge and exceptional service, we tailor each safari to match
-              your interests and travel style. Our mission is to connect travelers with the beauty
-              of Africa while promoting responsible tourism and conservation. At Awili Untamed
-              Safaris, every journey is more than a trip — it&apos;s an experience that creates
-              memories to last a lifetime.
-            </p>
 
-            <div className="pt-3 flex flex-wrap gap-3.5 sm:gap-4">
+            <div className="pt-2 flex flex-wrap gap-3.5 sm:gap-4">
               <button
                 type="button"
                 onClick={onExplorePackages}
@@ -99,6 +92,41 @@ export function AboutPage({ onExplorePackages, onContact }: AboutPageProps) {
                 Speak With a Specialist
               </button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Narrative Split 2: Guests & Guides in the Wild */}
+      <section className="px-4 sm:px-6 pt-6 pb-16 md:pt-10 md:pb-24 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+          <div data-aos="fade-right" className="min-w-0 space-y-5 flex flex-col justify-center order-2 lg:order-1">
+            <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#9A430D]">
+              Personal Kenyan Hospitality
+            </div>
+            <h3
+              className="text-2xl sm:text-4xl font-bold text-[#2C3B1F] leading-tight"
+              style={{ fontFamily: 'var(--font-heading)' }}
+            >
+              Guided by Locals Who Know Every Trail
+            </h3>
+            <p className="text-[#5C4426] leading-relaxed text-base">
+              With expert local knowledge and exceptional service, we tailor each safari to match
+              your interests, pace, and travel style. From tracking big cats at dawn to sharing
+              stories under an acacia tree, our guests arrive as travelers and leave as friends.
+            </p>
+            <p className="text-[#5C4426] leading-relaxed text-base">
+              Our mission is to connect travelers with the untamed beauty of Kenya while promoting
+              responsible tourism and wildlife conservation. At Awili Untamed Safaris, every
+              journey is thoughtfully crafted for experiences that last a lifetime.
+            </p>
+          </div>
+
+          <div data-aos="fade-left" className="w-full min-w-0 rounded-3xl overflow-hidden shadow-xl aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] max-h-[540px] order-1 lg:order-2">
+            <SafeImage
+              src={IMAGES.awiliGuestsSavannah}
+              alt="Awili Untamed Safaris guide with happy safari travelers on the Kenyan plains"
+              className="w-full h-full object-cover object-top"
+            />
           </div>
         </div>
       </section>

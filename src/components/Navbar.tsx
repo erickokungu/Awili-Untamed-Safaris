@@ -33,6 +33,8 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
   const [safarisDropdownOpen, setSafarisDropdownOpen] = useState(false);
   const [mobileSafarisOpen, setMobileSafarisOpen] = useState(true);
   const [scrolled, setScrolled] = useState(false);
+  const [headerVisible, setHeaderVisible] = useState(true);
+  const lastScrollYRef = useRef(0);
   const dropdownRef = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
@@ -47,11 +49,33 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
   }, [mobileOpen]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    setHeaderVisible(true);
+  }, [activePage]);
+
+  useEffect(() => {
+    lastScrollYRef.current = window.scrollY;
+
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastScrollYRef.current;
+
+      setScrolled(currentY > 60);
+
+      if (currentY < 80 || mobileOpen || safarisDropdownOpen) {
+        setHeaderVisible(true);
+      } else if (delta > 8 && currentY > 100) {
+        setHeaderVisible(false);
+      } else if (delta < -6) {
+        setHeaderVisible(true);
+      }
+
+      lastScrollYRef.current = currentY;
+    };
+
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [mobileOpen, safarisDropdownOpen]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -106,7 +130,9 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 will-change-transform ${
+          headerVisible ? 'translate-y-0' : '-translate-y-full'
+        } ${
           isOverHero
             ? 'bg-gradient-to-b from-black/60 via-black/25 to-transparent border-b border-transparent shadow-none'
             : 'bg-white/96 backdrop-blur-md border-b border-black/8 shadow-[0_2px_20px_rgba(0,0,0,0.08)]'

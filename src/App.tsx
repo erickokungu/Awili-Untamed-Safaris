@@ -336,7 +336,7 @@ export default function App() {
           <>
             <HeroSlideshow
               onExplorePackages={() => handleNavigate('packages', 'all')}
-              onPlanConsultation={() => handleNavigate('book')}
+              onPlanConsultation={() => handleNavigate('contact')}
             />
             <StatsAndFeatured
               packages={SAFARI_PACKAGES}

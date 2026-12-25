@@ -90,7 +90,8 @@ export const cld = (publicId: string, width = 1600, quality: 'good' | 'best' = '
 export const IMAGES = {
   maraSunset: cld('awili/kenya/mara-wildebeest-dusk', 1600, 'best'),
   maraCrossing: cld('awili/kenya/mara-river-crossing', 1600, 'best'),
-  amboseliKilimanjaro: cld('awili/kenya/amboseli-kilimanjaro-elephant', 1600, 'best'),
+  maraCheetahHunt: cld('awili/kenya/mara-cheetah-hunt', 1600, 'best'),
+  amboseliKilimanjaro: cld('awili/kenya/amboseli-kilimanjaro-tusker', 1600, 'best'),
   amboseliCamp: cld('awili/kenya/amboseli-camp-kilimanjaro', 1600, 'best'),
   amboseliTsavoElephants: cld('awili/kenya/amboseli-tsavo-elephants', 1600, 'best'),
   nairobiNationalPark: cld('awili/kenya/nairobi-np-giraffe-skyline', 1600, 'best'),
@@ -100,6 +101,7 @@ export const IMAGES = {
   landCruiserElephant: cld('awili/kenya/land-cruiser-elephant', 1600, 'best'),
   landCruiserLion: cld('awili/kenya/land-cruiser-lion', 1600, 'best'),
   awiliGuideCruiser: cld('awili/kenya/awili-guide-cruiser', 1600, 'best'),
+  awiliGuestsSavannah: cld('awili/kenya/awili-guests-savannah', 1600, 'best'),
   luxuryCamp: cld('awili/kenya/amboseli-camp-kilimanjaro', 1600, 'best'),
   kenyaLodgePool: cld('awili/kenya/kenya-lodge-pool', 1600, 'best'),
 };
@@ -295,7 +297,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Optional Maasai Mara Sunrise Hot Air Balloon ($485)',
       'Optional Maasai cultural village visit, tips & personal beverages',
     ],
-    image: IMAGES.maraSunset,
+    image: IMAGES.maraCheetahHunt,
     isFeatured: true,
     itinerary: [
       {
