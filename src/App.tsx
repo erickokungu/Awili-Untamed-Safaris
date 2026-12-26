@@ -349,11 +349,11 @@ export default function App() {
               onPlanConsultation={() => handleNavigate('contact')}
               onSelectPackage={handleSelectPackage}
             />
-            <QuickTripFinder onStartBooking={handleStartBookingWithPrefill} />
             <StatsAndFeatured
               packages={SAFARI_PACKAGES}
               onSelectPackage={handleSelectPackage}
               onViewAllPackages={() => handleNavigate('packages', 'all')}
+              afterStatsSlot={<QuickTripFinder onStartBooking={handleStartBookingWithPrefill} />}
             />
             <Suspense fallback={null}>
               <WhyAwiliAndDestinations

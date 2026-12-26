@@ -38,7 +38,12 @@ export function PackagesCatalog({
       }
       if (pkg.price > maxPrice) return false;
       if (selectedType !== 'all' && pkg.type !== selectedType) return false;
-      if (selectedExperience === 'balloon' && !pkg.category.includes('Skyflight')) return false;
+      if (
+        selectedExperience === 'balloon' &&
+        !pkg.category.includes('Balloon') &&
+        !pkg.category.includes('Skyflight')
+      )
+        return false;
       if (
         selectedExperience === 'wildlife' &&
         !['Wildlife Safari', 'Multi-Park Safari', 'Birding & Wildlife'].includes(pkg.category)

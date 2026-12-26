@@ -120,6 +120,12 @@ export const IMAGES = {
   coastOceanSuite: cld('awili/kenya/coast-ocean-suite', 1600, 'best'),
   coastSunsetResort: cld('awili/kenya/coast-sunset-resort', 1600, 'best'),
   safariLodgeRockPool: cld('awili/kenya/safari-lodge-rock-pool', 1600, 'best'),
+  lakeNakuruRhinoFlamingos: cld('awili/hero/11_lake_nakuru_rhino', 1600, 'best'),
+  maraBalloonGuests: cld('awili/kenya/mara-balloon-guests', 1600, 'best'),
+  samburuCruiser: cld('awili/kenya/samburu-leopard-cruiser', 1600, 'best'),
+  kenyaLionsCruiser: cld('awili/kenya/kenya-lions-cruiser', 1600, 'best'),
+  kenyaGiraffe: cld('awili/kenya/kenya-giraffe-savannah', 1600, 'best'),
+  watamuBeachCabana: cld('awili/kenya/watamu-beach-cabana', 1600, 'best'),
 };
 
 export const HERO_SLIDES: HeroSlide[] = [
@@ -261,7 +267,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Tips & personal travel insurance',
     ],
     image: IMAGES.nairobiNationalPark,
-    images: [IMAGES.nairobiNationalPark, IMAGES.olPejetaRhinos, IMAGES.kenyaLioness],
+    images: [IMAGES.nairobiNationalPark, IMAGES.kenyaLionsCruiser, IMAGES.kenyaGiraffe],
     isFeatured: true,
     itinerary: [
       {
@@ -315,7 +321,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Optional Maasai cultural village visit, tips & personal beverages',
     ],
     image: IMAGES.maraCheetahHunt,
-    images: [IMAGES.maraCheetahHunt, IMAGES.maraCheetahCubs, IMAGES.maasaiDancers, IMAGES.maraCrossing],
+    images: [IMAGES.maraCheetahHunt, IMAGES.maraCheetahCubs, IMAGES.maraCrossing, IMAGES.maraSunset],
     isFeatured: true,
     itinerary: [
       {
@@ -480,7 +486,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Drinks, tips & personal travel insurance',
     ],
     image: IMAGES.lakeNakuru,
-    images: [IMAGES.lakeNakuru, IMAGES.kenyaRhinoTrail, IMAGES.kenyaLioness],
+    images: [IMAGES.lakeNakuru, IMAGES.lakeNakuruRhinoFlamingos],
     isFeatured: true,
     itinerary: [
       {
@@ -504,13 +510,13 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
   {
     id: 'awili-balloon-02',
     slug: 'maasai-mara-sunrise-skyflight-champagne-breakfast',
-    title: 'Maasai Mara Sunrise Skyflight & Champagne Breakfast',
+    title: 'Maasai Mara Hot Air Balloon Safari & Champagne Breakfast',
     country: 'Kenya',
     filterCountry: 'maasai-mara',
     duration: '1 Day',
     durationDays: 1,
     price: 485,
-    category: 'Skyflight Safari',
+    category: 'Hot Air Balloon Safari',
     type: 'Luxury',
     safariType: 'Group',
     accommodation: 'Pickup from Your Maasai Mara Camp or Lodge',
@@ -539,7 +545,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Overnight lodge accommodation & gratuities',
     ],
     image: IMAGES.hotAirBalloon,
-    images: [IMAGES.hotAirBalloon, IMAGES.maraSunset, IMAGES.maraCheetahCubs],
+    images: [IMAGES.hotAirBalloon, IMAGES.maraBalloonGuests],
     isFeatured: true,
     itinerary: [
       {
@@ -591,7 +597,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Cultural village entry fee, drinks & tips',
     ],
     image: IMAGES.leopardAcacia,
-    images: [IMAGES.leopardAcacia, IMAGES.maasaiDancers, IMAGES.landCruiserElephant],
+    images: [IMAGES.leopardAcacia, IMAGES.samburuCruiser, IMAGES.maasaiDancers],
     isFeatured: true,
     itinerary: [
       {
@@ -668,7 +674,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Optional Diani Beach coastal extension & international flights',
     ],
     image: IMAGES.amboseliCamp,
-    images: [IMAGES.amboseliCamp, IMAGES.coastSunsetDining, IMAGES.coastOceanSuite, IMAGES.hotAirBalloon],
+    images: [IMAGES.amboseliCamp, IMAGES.coastSunsetDining, IMAGES.coastOceanSuite],
     isFeatured: false,
     itinerary: [
       {
@@ -752,8 +758,8 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'International flights & Kenya eTA',
       'Optional water sports, marine park snorkeling & personal expenses',
     ],
-    image: IMAGES.watamuBay,
-    images: [IMAGES.watamuBay, IMAGES.coastInfinityPool, IMAGES.dianiWatamuBeach, IMAGES.maraCheetahCubs],
+    image: IMAGES.dianiWatamuBeach,
+    images: [IMAGES.dianiWatamuBeach, IMAGES.kenyaLodgePool, IMAGES.amboseliKilimanjaro, IMAGES.landCruiserLion],
     isFeatured: false,
     itinerary: [
       { day: 1, title: 'Arrival in Nairobi & City Welcome', description: 'Meet and greet at JKIA and transfer to your Nairobi boutique hotel for rest and safari briefing.', meals: 'Bed & Breakfast', accommodation: 'Nairobi Boutique Hotel' },
@@ -811,7 +817,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Drinks, gratuities & personal travel insurance',
     ],
     image: IMAGES.olPejetaRhinos,
-    images: [IMAGES.olPejetaRhinos, IMAGES.safariLodgeRockPool, IMAGES.kenyaRhinoTrail],
+    images: [IMAGES.olPejetaRhinos, IMAGES.kenyaRhinoTrail, IMAGES.safariLodgeRockPool, IMAGES.kenyaLioness],
     isFeatured: false,
     itinerary: [
       {
@@ -869,12 +875,12 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Domestic flights or SGR train tickets (arranged on request)',
       'Optional scuba diving, glass-bottom boat & marine park fees',
     ],
-    image: IMAGES.coastInfinityPool,
+    image: IMAGES.watamuBay,
     images: [
-      IMAGES.coastInfinityPool,
       IMAGES.watamuBay,
+      IMAGES.coastInfinityPool,
       IMAGES.coastSunsetResort,
-      IMAGES.coastOceanSuite,
+      IMAGES.watamuBeachCabana,
     ],
     isFeatured: false,
     itinerary: [

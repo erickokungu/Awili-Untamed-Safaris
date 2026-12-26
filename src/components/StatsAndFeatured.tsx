@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { SafariPackage } from '../data/safaris';
 import { SafariPackageCard } from './SafariPackageCard';
@@ -7,6 +7,7 @@ interface StatsAndFeaturedProps {
   packages: SafariPackage[];
   onSelectPackage: (pkg: SafariPackage) => void;
   onViewAllPackages: () => void;
+  afterStatsSlot?: ReactNode;
 }
 
 type HomeQuickFilter =
@@ -45,6 +46,7 @@ export function StatsAndFeatured({
   packages,
   onSelectPackage,
   onViewAllPackages,
+  afterStatsSlot,
 }: StatsAndFeaturedProps) {
   const [quickFilter, setQuickFilter] = useState<HomeQuickFilter>('featured');
   const displayedPackages =
@@ -121,8 +123,8 @@ export function StatsAndFeatured({
 
   return (
     <>
-      {/* Stats Social Proof Bar (SEO & AI-Safe Count-Up) */}
-      <section ref={statsSectionRef} className="bg-[#2C3B1F] px-4 sm:px-6 pt-6 pb-10 md:pt-8 md:pb-14">
+      {/* Stats Social Proof Bar (Seamlessly attached to dark green Hero) */}
+      <section ref={statsSectionRef} className="bg-[#2C3B1F] px-4 sm:px-6 py-10 md:py-14 border-t border-white/10">
         <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
           {STATS.map((stat, idx) => (
             <div key={stat.label} className="text-center">
@@ -141,12 +143,8 @@ export function StatsAndFeatured({
         </div>
       </section>
 
-      {/* Wave: Stats -> Safaris */}
-      <div className="hidden sm:block bg-[#FAF7F2]">
-        <svg viewBox="0 0 1440 56" fill="none" preserveAspectRatio="none" className="w-full h-12 block">
-          <path d="M0,56 C480,0 960,0 1440,56 L1440,0 L0,0Z" fill="#2C3B1F" />
-        </svg>
-      </div>
+      {/* White Quick Safari Planner Section right below the green Stats bar */}
+      {afterStatsSlot}
 
       {/* Featured Safaris */}
       <section id="safaris" className="px-4 sm:px-6 py-16 md:py-24 bg-[#FAF7F2]">
