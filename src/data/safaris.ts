@@ -81,57 +81,68 @@ export interface JournalArticle {
 }
 
 const CLD_BASE = 'https://res.cloudinary.com/i8j3uh9x/image/upload';
-export const cld = (publicId: string, width = 1600, quality: 'good' | 'best' = 'best') =>
-  `${CLD_BASE}/f_auto,q_auto:${quality},c_limit,w_${width}/${publicId}`;
+/** Native >2.09MP high-res photography — sharpened + responsive up to 4K */
+export const cld = (publicId: string, width = 3840, quality: 'good' | 'best' = 'best') =>
+  `${CLD_BASE}/e_sharpen:30,f_auto,q_auto:${quality},c_limit,w_${width}/${publicId}`;
+
+/** ≤2.09MP originals — AI Super-Resolution upscaled cleanly up to 4K */
+export const cldHd = (publicId: string, width = 3840, quality: 'good' | 'best' = 'best') =>
+  `${CLD_BASE}/e_upscale/e_sharpen:35,f_auto,q_auto:${quality},c_limit,w_${width}/${publicId}`;
+
+export const cldHeroDesktop = (publicId: string, gravity = 'auto:subject') =>
+  `${CLD_BASE}/e_upscale/e_sharpen:40,f_auto,q_auto:best,c_fill,g_${gravity},ar_16:9,w_3840/${publicId}`;
+
+export const cldHeroMobile = (publicId: string, gravity = 'auto:subject') =>
+  `${CLD_BASE}/e_upscale/e_sharpen:30,f_auto,q_auto:best,c_fill,g_${gravity},ar_3:4,w_1080/${publicId}`;
 
 /**
- * Real HD WebP wildlife & safari photography shot in the wild by Awili Untamed Safaris,
- * securely hosted on Cloudinary (i8j3uh9x) with automatic HD WebP/AVIF delivery.
+ * Real HD/4K WebP wildlife & safari photography shot in the wild by Awili Untamed Safaris,
+ * securely hosted on Cloudinary (i8j3uh9x) with AI Super-Resolution + responsive AVIF/WebP delivery.
  */
 export const IMAGES = {
-  maraSunset: cld('awili/kenya/mara-wildebeest-dusk', 1600, 'best'),
-  maraCrossing: cld('awili/kenya/mara-river-crossing', 1600, 'best'),
-  maraCheetahHunt: cld('awili/kenya/mara-cheetah-hunt', 1600, 'best'),
-  amboseliKilimanjaro: cld('awili/kenya/amboseli-kilimanjaro-tusker', 1600, 'best'),
-  amboseliCamp: cld('awili/kenya/amboseli-camp-kilimanjaro', 1600, 'best'),
-  amboseliTsavoElephants: cld('awili/kenya/amboseli-tsavo-elephants', 1600, 'best'),
-  nairobiNationalPark: cld('awili/kenya/nairobi-np-giraffe-skyline', 1600, 'best'),
-  lakeNakuru: cld('awili/kenya/lake-nakuru-flamingos-zebras', 1600, 'best'),
-  hotAirBalloon: cld('awili/kenya/mara-balloons-bright', 1600, 'best'),
-  leopardAcacia: cld('awili/kenya/samburu-leopard-acacia', 1600, 'best'),
-  landCruiserElephant: cld('awili/kenya/land-cruiser-elephant', 1600, 'best'),
-  landCruiserLion: cld('awili/kenya/land-cruiser-lion', 1600, 'best'),
-  awiliGuideCruiser: cld('awili/kenya/awili-guide-cruiser', 1600, 'best'),
-  awiliGuestsSavannah: cld('awili/kenya/awili-guests-savannah', 1600, 'best'),
-  luxuryCamp: cld('awili/kenya/amboseli-camp-kilimanjaro', 1600, 'best'),
-  kenyaLodgePool: cld('awili/kenya/kenya-lodge-pool', 1600, 'best'),
-  tsavoSaltLick: cld('awili/kenya/tsavo-salt-lick-elephants', 1600, 'best'),
-  dianiWatamuBeach: cld('awili/kenya/diani-watamu-beach', 1600, 'best'),
-  maasaiDancers: cld('awili/kenya/maasai-cultural-dancers', 1600, 'best'),
-  tsavoWestSign: cld('awili/kenya/tsavo-west-gate-sign', 1600, 'best'),
-  tsavoKaribuniGate: cld('awili/kenya/tsavo-west-karibuni-gate', 1600, 'best'),
-  maraCheetahCubs: cld('awili/kenya/mara-cheetah-mother-cubs', 1600, 'best'),
-  olPejetaRhinos: cld('awili/kenya/ol-pejeta-rhinos', 1600, 'best'),
-  kenyaRhinoTrail: cld('awili/kenya/kenya-rhino-trail', 1600, 'best'),
-  kenyaLioness: cld('awili/kenya/kenya-lioness-bush', 1600, 'best'),
-  watamuBay: cld('awili/kenya/watamu-turquoise-bay', 1600, 'best'),
-  coastInfinityPool: cld('awili/kenya/coast-infinity-pool', 1600, 'best'),
-  coastSunsetDining: cld('awili/kenya/coast-sunset-dining', 1600, 'best'),
-  coastOceanSuite: cld('awili/kenya/coast-ocean-suite', 1600, 'best'),
-  coastSunsetResort: cld('awili/kenya/coast-sunset-resort', 1600, 'best'),
-  safariLodgeRockPool: cld('awili/kenya/safari-lodge-rock-pool', 1600, 'best'),
-  lakeNakuruRhinoFlamingos: cld('awili/hero/11_lake_nakuru_rhino', 1600, 'best'),
-  maraBalloonGuests: cld('awili/kenya/mara-balloon-guests', 1600, 'best'),
-  samburuCruiser: cld('awili/kenya/samburu-leopard-cruiser', 1600, 'best'),
-  kenyaLionsCruiser: cld('awili/kenya/kenya-lions-cruiser', 1600, 'best'),
-  kenyaGiraffe: cld('awili/kenya/kenya-giraffe-savannah', 1600, 'best'),
-  watamuBeachCabana: cld('awili/kenya/watamu-beach-cabana', 1600, 'best'),
+  maraSunset: cldHd('awili/kenya/mara-wildebeest-dusk'),
+  maraCrossing: cldHd('awili/kenya/mara-river-crossing'),
+  maraCheetahHunt: cldHd('awili/kenya/mara-cheetah-hunt'),
+  amboseliKilimanjaro: cld('awili/kenya/amboseli-kilimanjaro-tusker'),
+  amboseliCamp: cldHd('awili/kenya/amboseli-camp-kilimanjaro'),
+  amboseliTsavoElephants: cldHd('awili/kenya/amboseli-tsavo-elephants'),
+  nairobiNationalPark: cld('awili/kenya/nairobi-np-giraffe-skyline'),
+  lakeNakuru: cldHd('awili/kenya/lake-nakuru-flamingos-zebras'),
+  hotAirBalloon: cld('awili/kenya/mara-balloons-bright'),
+  leopardAcacia: cld('awili/kenya/samburu-leopard-acacia'),
+  landCruiserElephant: cldHd('awili/kenya/land-cruiser-elephant'),
+  landCruiserLion: cld('awili/kenya/land-cruiser-lion'),
+  awiliGuideCruiser: cld('awili/kenya/awili-guide-cruiser'),
+  awiliGuestsSavannah: cld('awili/kenya/awili-guests-savannah'),
+  luxuryCamp: cldHd('awili/kenya/amboseli-camp-kilimanjaro'),
+  kenyaLodgePool: cldHd('awili/kenya/kenya-lodge-pool'),
+  tsavoSaltLick: cld('awili/kenya/tsavo-salt-lick-elephants'),
+  dianiWatamuBeach: cld('awili/kenya/diani-watamu-beach'),
+  maasaiDancers: cldHd('awili/kenya/maasai-cultural-dancers'),
+  tsavoWestSign: cldHd('awili/kenya/tsavo-west-gate-sign'),
+  tsavoKaribuniGate: cldHd('awili/kenya/tsavo-west-karibuni-gate'),
+  maraCheetahCubs: cld('awili/kenya/mara-cheetah-mother-cubs'),
+  olPejetaRhinos: cld('awili/kenya/ol-pejeta-rhinos'),
+  kenyaRhinoTrail: cld('awili/kenya/kenya-rhino-trail'),
+  kenyaLioness: cldHd('awili/kenya/kenya-lioness-bush'),
+  watamuBay: cldHd('awili/kenya/watamu-turquoise-bay'),
+  coastInfinityPool: cldHd('awili/kenya/coast-infinity-pool'),
+  coastSunsetDining: cldHd('awili/kenya/coast-sunset-dining'),
+  coastOceanSuite: cldHd('awili/kenya/coast-ocean-suite'),
+  coastSunsetResort: cldHd('awili/kenya/coast-sunset-resort'),
+  safariLodgeRockPool: cldHd('awili/kenya/safari-lodge-rock-pool'),
+  lakeNakuruRhinoFlamingos: cldHd('awili/hero/11_lake_nakuru_rhino'),
+  maraBalloonGuests: cld('awili/kenya/mara-balloon-guests'),
+  samburuCruiser: cld('awili/kenya/samburu-leopard-cruiser'),
+  kenyaLionsCruiser: cld('awili/kenya/kenya-lions-cruiser'),
+  kenyaGiraffe: cld('awili/kenya/kenya-giraffe-savannah'),
+  watamuBeachCabana: cldHd('awili/kenya/watamu-beach-cabana'),
 };
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-1',
-    image: cld('awili/hero/01_leopard_acacia_dusk', 1920, 'best'),
+    image: cldHeroDesktop('awili/hero/01_leopard_acacia_dusk'),
     mobileAvifImage: '/assets/hero-mobile-lcp.avif',
     mobileImage: '/assets/hero-mobile-lcp.webp',
     alt: 'Leopard resting on an acacia branch at dusk in Kenya',
@@ -140,52 +151,59 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'slide-2',
-    image: cld('awili/hero/02_cruiser_interior', 1920, 'best'),
+    image: cldHeroDesktop('awili/hero/02_cruiser_interior'),
+    mobileImage: cldHeroMobile('awili/hero/02_cruiser_interior'),
     alt: 'Smiling travelers and guide inside a custom pop-top 4x4 safari Land Cruiser in Kenya',
     location: 'Kenya 4x4 Safari Fleet',
+    objectPosition: 'object-center',
   },
   {
     id: 'slide-3',
-    image: cld('awili/hero/03_amboseli_kilimanjaro', 1920, 'best'),
-    alt: 'Bull elephant walking in Amboseli beneath snow-capped Mount Kilimanjaro',
-    location: 'Amboseli, Kenya',
+    image: cldHeroDesktop('awili/kenya/amboseli-tsavo-elephants'),
+    mobileImage: cldHeroMobile('awili/kenya/amboseli-tsavo-elephants'),
+    alt: 'Real Kenyan elephant family with calves crossing a red-earth safari track in Amboseli and Tsavo',
+    location: 'Amboseli & Tsavo, Kenya',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'slide-4',
+    image: cldHeroDesktop('awili/kenya/mara-river-crossing', 'auto'),
+    mobileImage: cldHeroMobile('awili/kenya/mara-river-crossing', 'auto'),
+    alt: 'Wildebeest herds crossing the Mara River during the Great Migration in Maasai Mara',
+    location: 'Maasai Mara, Kenya',
+    objectPosition: 'object-center',
   },
   {
     id: 'slide-5',
-    image: cld('awili/hero/05_maasai_guides_sunset', 1920, 'best'),
-    alt: 'Maasai guides silhouetted against a golden Kenyan sunset',
-    location: 'Maasai Mara, Kenya',
+    image: cldHeroDesktop('awili/kenya/watamu-turquoise-bay'),
+    mobileImage: cldHeroMobile('awili/kenya/watamu-turquoise-bay'),
+    alt: 'Turquoise Indian Ocean lagoon and white coral beach along Kenya’s Watamu and Diani coastline',
+    location: 'Watamu & Diani Coast, Kenya',
+    objectPosition: 'object-center',
   },
   {
     id: 'slide-6',
-    image: cld('awili/hero/06_luxury_safari_suite', 1920, 'best'),
-    alt: 'Open-air canopy luxury safari suite overlooking the Kenyan savannah horizon',
-    location: 'Luxury Safari Lodges, Kenya',
+    image: cldHeroDesktop('awili/kenya/coast-infinity-pool', 'auto'),
+    mobileImage: cldHeroMobile('awili/kenya/coast-infinity-pool', 'auto'),
+    alt: 'Oceanfront infinity swimming pool lined with umbrellas overlooking Kenya’s turquoise Indian Ocean',
+    location: 'Diani & Watamu Resorts, Kenya',
+    objectPosition: 'object-center',
   },
   {
     id: 'slide-7',
-    image: cld('awili/hero/07_4x4_popup_sunset', 1920, 'best'),
-    alt: 'Guests and guide enjoying a golden-hour game drive from the pop-up roof of a 4x4 safari Land Cruiser',
-    location: 'Private 4x4 Game Drives, Kenya',
-    objectPosition: 'object-[center_42%]',
+    image: cldHeroDesktop('awili/kenya/coast-sunset-resort', 'auto'),
+    mobileImage: cldHeroMobile('awili/kenya/coast-sunset-resort', 'auto'),
+    alt: 'Golden sunset over palm-fringed beachfront Swahili suites on the Kenyan coast',
+    location: 'Mombasa & Diani Beach, Kenya',
+    objectPosition: 'object-center',
   },
   {
     id: 'slide-8',
-    image: cld('awili/hero/08_guided_giraffe_walk', 1920, 'best'),
-    alt: 'Guided walking safari approaching a herd of giraffes among acacia trees',
-    location: 'Guided Bush Walks, Kenya',
-  },
-  {
-    id: 'slide-9',
-    image: cld('awili/hero/09_maasai_mara_elephants_sunset', 1920, 'best'),
-    alt: 'Elephants crossing the Maasai Mara savannah at golden sunset',
-    location: 'Maasai Mara, Kenya',
-  },
-  {
-    id: 'slide-11',
-    image: cld('awili/hero/11_lake_nakuru_rhino', 1920, 'best'),
+    image: cldHeroDesktop('awili/hero/11_lake_nakuru_rhino'),
+    mobileImage: cldHeroMobile('awili/hero/11_lake_nakuru_rhino'),
     alt: 'White rhino with pelicans and pink flamingos along the Lake Nakuru shoreline',
     location: 'Lake Nakuru National Park, Kenya',
+    objectPosition: 'object-center',
   },
 ];
 
@@ -267,7 +285,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Tips & personal travel insurance',
     ],
     image: IMAGES.nairobiNationalPark,
-    images: [IMAGES.nairobiNationalPark, IMAGES.kenyaLionsCruiser, IMAGES.kenyaGiraffe],
+    images: [IMAGES.nairobiNationalPark, IMAGES.kenyaLionsCruiser],
     isFeatured: true,
     itinerary: [
       {

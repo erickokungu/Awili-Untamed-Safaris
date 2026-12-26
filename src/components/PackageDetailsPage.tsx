@@ -67,8 +67,10 @@ export function PackageDetailsPage({
         <div className="absolute inset-0">
           <SafeImage
             src={galleryImages[heroImgIdx] ?? pkg.image}
+            sizes="100vw"
             alt={`${pkg.title} — photo ${heroImgIdx + 1}`}
             loading="eager"
+            fetchPriority="high"
             className="w-full h-full object-cover transition-all duration-500"
           />
           <div

@@ -117,8 +117,10 @@ export function PackagesCatalog({
         <div className="absolute inset-0">
           <SafeImage
             src={IMAGES.maraSunset}
+            sizes="100vw"
             alt="Safari landscapes across East Africa"
             loading="eager"
+            fetchPriority="high"
             className="w-full h-full object-cover"
           />
           <div

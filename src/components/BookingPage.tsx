@@ -190,8 +190,10 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
         <div className="absolute inset-0">
           <SafeImage
             src={IMAGES.amboseliCamp}
+            sizes="100vw"
             alt="Luxury tented safari camp beneath Mount Kilimanjaro in Amboseli, Kenya"
             loading="eager"
+            fetchPriority="high"
             className="w-full h-full object-cover"
           />
           <div

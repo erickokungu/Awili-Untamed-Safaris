@@ -20,6 +20,7 @@ export function CinematicAndReviews({
         <div className="absolute inset-0">
           <SafeImage
             src={IMAGES.luxuryCamp}
+            sizes="100vw"
             alt="Luxury tented safari camp beneath Mount Kilimanjaro in Amboseli, Kenya"
             className="w-full h-full object-cover"
           />

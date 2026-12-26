@@ -15,8 +15,10 @@ export function AboutPage({ onExplorePackages, onContact }: AboutPageProps) {
         <div className="absolute inset-0">
           <SafeImage
             src={IMAGES.amboseliKilimanjaro}
+            sizes="100vw"
             alt="Elephant walking across Amboseli beneath Mount Kilimanjaro"
             loading="eager"
+            fetchPriority="high"
             className="w-full h-full object-cover"
           />
           <div
@@ -51,6 +53,7 @@ export function AboutPage({ onExplorePackages, onContact }: AboutPageProps) {
           <div data-aos="fade-right" className="w-full min-w-0 rounded-3xl overflow-hidden shadow-xl aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] max-h-[540px]">
             <SafeImage
               src={IMAGES.awiliGuideCruiser}
+              sizes="(max-width: 1024px) 95vw, 48vw"
               alt="Awili Untamed Safaris guide with our custom 4x4 safari Land Cruiser in Kenya"
               className="w-full h-full object-cover object-top"
             />
@@ -124,6 +127,7 @@ export function AboutPage({ onExplorePackages, onContact }: AboutPageProps) {
           <div data-aos="fade-left" className="w-full min-w-0 rounded-3xl overflow-hidden shadow-xl aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] max-h-[540px] order-1 lg:order-2">
             <SafeImage
               src={IMAGES.awiliGuestsSavannah}
+              sizes="(max-width: 1024px) 95vw, 48vw"
               alt="Awili Untamed Safaris guide with happy safari travelers on the Kenyan plains"
               className="w-full h-full object-cover object-top"
             />

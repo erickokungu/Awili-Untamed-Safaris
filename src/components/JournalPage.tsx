@@ -31,8 +31,10 @@ export function JournalPage({
           <div className="absolute inset-0">
             <SafeImage
               src={selectedArticle.image}
+              sizes="100vw"
               alt={selectedArticle.title}
               loading="eager"
+              fetchPriority="high"
               className="w-full h-full object-cover"
             />
             <div
@@ -287,8 +289,10 @@ export function JournalPage({
         <div className="absolute inset-0">
           <SafeImage
             src={IMAGES.leopardAcacia}
+            sizes="100vw"
             alt="Leopard resting in an acacia tree at dusk"
             loading="eager"
+            fetchPriority="high"
             className="w-full h-full object-cover"
           />
           <div

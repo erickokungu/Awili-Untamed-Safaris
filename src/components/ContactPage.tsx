@@ -11,8 +11,10 @@ export function ContactPage() {
         <div className="absolute inset-0">
           <SafeImage
             src={IMAGES.amboseliKilimanjaro}
+            sizes="100vw"
             alt="Amboseli elephants beneath Mount Kilimanjaro"
             loading="eager"
+            fetchPriority="high"
             className="w-full h-full object-cover"
           />
           <div

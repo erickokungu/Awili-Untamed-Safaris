@@ -16,11 +16,26 @@ interface SafeImageProps {
 
 function buildCloudinarySrcSet(url: string): string | undefined {
   if (!url.includes('res.cloudinary.com') || !url.includes(',w_')) return undefined;
+  if (url.includes('ar_16:9') && url.includes(',w_3840')) {
+    const heroEntries = [
+      { w: 1920, q: 'q_auto:best' },
+      { w: 2560, q: 'q_auto:best' },
+      { w: 3840, q: 'q_auto:best' },
+    ];
+    return heroEntries
+      .map(
+        ({ w, q }) =>
+          `${url.replace(/q_auto:(?:eco|good|best)/, q).replace(/,w_\d+/, `,w_${w}`)} ${w}w`
+      )
+      .join(', ');
+  }
   const entries = [
     { w: 640, q: 'q_auto:good' },
     { w: 960, q: 'q_auto:best' },
     { w: 1280, q: 'q_auto:best' },
     { w: 1920, q: 'q_auto:best' },
+    { w: 2560, q: 'q_auto:best' },
+    { w: 3840, q: 'q_auto:best' },
   ];
   return entries
     .map(
@@ -59,7 +74,12 @@ export function SafeImage({
     );
   }
 
-  const srcSet = mobileSrc || mobileAvifSrc ? undefined : buildCloudinarySrcSet(src);
+  const srcSet =
+    mobileSrc || mobileAvifSrc
+      ? src.includes(',w_3840')
+        ? buildCloudinarySrcSet(src)
+        : undefined
+      : buildCloudinarySrcSet(src);
 
   const imgEl = (
     <img
@@ -83,7 +103,11 @@ export function SafeImage({
           <source media="(max-width: 767px)" srcSet={mobileAvifSrc} type="image/avif" />
         )}
         {mobileSrc && (
-          <source media="(max-width: 767px)" srcSet={mobileSrc} type="image/webp" />
+          <source
+            media="(max-width: 767px)"
+            srcSet={mobileSrc}
+            type={mobileSrc.endsWith('.webp') ? 'image/webp' : undefined}
+          />
         )}
         {imgEl}
       </picture>
