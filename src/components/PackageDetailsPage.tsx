@@ -3,6 +3,8 @@ import {
   ArrowLeft,
   Calendar,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   MapPin,
   ShieldCheck,
@@ -10,6 +12,7 @@ import {
   Users,
   XCircle,
 } from 'lucide-react';
+import { useCurrency } from '../context/CurrencyContext';
 import { getGroupPricingTiers, SafariPackage } from '../data/safaris';
 import { SafariPackageCard } from './SafariPackageCard';
 import { SafeImage } from './SafeImage';
@@ -20,6 +23,7 @@ interface PackageDetailsPageProps {
   allPackages: SafariPackage[];
   onBack: () => void;
   onSelectPackage: (pkg: SafariPackage) => void;
+  onCustomizeAndBook: (pkg: SafariPackage, guests: number) => void;
 }
 
 export function PackageDetailsPage({
@@ -27,11 +31,16 @@ export function PackageDetailsPage({
   allPackages,
   onBack,
   onSelectPackage,
+  onCustomizeAndBook,
 }: PackageDetailsPageProps) {
+  const { formatPrice, currency } = useCurrency();
   const [selectedGuests, setSelectedGuests] = useState(2);
+  const [heroImgIdx, setHeroImgIdx] = useState(0);
+  const galleryImages = pkg.images && pkg.images.length > 0 ? pkg.images : [pkg.image];
 
   useEffect(() => {
     setSelectedGuests(2);
+    setHeroImgIdx(0);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [pkg.id]);
 
@@ -48,19 +57,19 @@ export function PackageDetailsPage({
     .slice(0, 3);
 
   const whatsappUrl = `https://wa.me/254722792069?text=${encodeURIComponent(
-    `Hi Awili Untamed Safaris, I would like to book: ${pkg.title}\nGroup Size: ${activeTier.label}\nRate: $${activeTier.pricePerPerson.toLocaleString()} pp (Est. $${(activeTier.pricePerPerson * selectedGuests).toLocaleString()} total)\nPlease share availability and next steps.`
+    `Hi Awili Untamed Safaris, I would like to book: ${pkg.title}\nGroup Size: ${activeTier.label}\nRate: ${formatPrice(activeTier.pricePerPerson)} ${currency} pp (Est. ${formatPrice(activeTier.pricePerPerson * selectedGuests)} ${currency} total)\nPlease share availability and next steps.`
   )}`;
 
   return (
     <div className="pt-[70px] bg-[#FAF7F2] min-h-screen">
-      {/* Full-Width Hero Banner */}
+      {/* Full-Width Hero Banner with Photo Gallery Controls */}
       <section className="relative min-h-[400px] sm:min-h-[480px] flex items-end overflow-hidden bg-[#1b2516]">
         <div className="absolute inset-0">
           <SafeImage
-            src={pkg.image}
-            alt={pkg.title}
+            src={galleryImages[heroImgIdx] ?? pkg.image}
+            alt={`${pkg.title} — photo ${heroImgIdx + 1}`}
             loading="eager"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover transition-all duration-500"
           />
           <div
             className="absolute inset-0"
@@ -70,6 +79,42 @@ export function PackageDetailsPage({
             }}
           />
         </div>
+
+        {galleryImages.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() =>
+                setHeroImgIdx((prev) => (prev - 1 + galleryImages.length) % galleryImages.length)
+              }
+              aria-label="Previous package photo"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 text-white border border-white/20 flex items-center justify-center backdrop-blur-xs transition-all cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setHeroImgIdx((prev) => (prev + 1) % galleryImages.length)}
+              aria-label="Next package photo"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 text-white border border-white/20 flex items-center justify-center backdrop-blur-xs transition-all cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+            <div className="absolute top-6 right-4 sm:right-8 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/45 backdrop-blur-xs">
+              {galleryImages.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setHeroImgIdx(idx)}
+                  aria-label={`View photo ${idx + 1}`}
+                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                    idx === heroImgIdx ? 'w-5 bg-[#F2D49B]' : 'w-1.5 bg-white/55 hover:bg-white'
+                  }`}
+                />
+              ))}
+            </div>
+          </>
+        )}
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14">
           <button
@@ -250,12 +295,12 @@ export function PackageDetailsPage({
                 </span>
                 <div className="mt-1 flex items-baseline gap-2">
                   <span className="text-3xl sm:text-4xl font-bold text-[#2C3B1F] tabular-nums">
-                    ${activeTier.pricePerPerson.toLocaleString()}
+                    {formatPrice(activeTier.pricePerPerson)}
                   </span>
                   <span className="text-sm font-medium text-[#6B4E2A]">/ person</span>
                 </div>
                 <p className="text-xs text-[#6B4E2A] mt-1 tabular-nums">
-                  Est. ${(activeTier.pricePerPerson * selectedGuests).toLocaleString()} total for{' '}
+                  Est. {formatPrice(activeTier.pricePerPerson * selectedGuests)} {currency} total for{' '}
                   {selectedGuests} {selectedGuests === 1 ? 'guest' : 'guests'}
                 </p>
               </div>
@@ -294,7 +339,7 @@ export function PackageDetailsPage({
                             isSelected ? 'text-[#D4AF37]' : 'text-[#2C3B1F]'
                           }`}
                         >
-                          ${tier.pricePerPerson.toLocaleString()}
+                          {formatPrice(tier.pricePerPerson)}
                         </div>
                         <div
                           className={`text-[11px] mt-0.5 ${
@@ -325,12 +370,10 @@ export function PackageDetailsPage({
 
                 <button
                   type="button"
-                  onClick={() => {
-                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }}
-                  className="w-full py-3 px-6 rounded-xl font-bold text-sm text-[#2C3B1F] border-2 border-[#2C3B1F]/20 hover:bg-[#2C3B1F] hover:text-white transition-all cursor-pointer"
+                  onClick={() => onCustomizeAndBook(pkg, selectedGuests)}
+                  className="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#B85414] to-[#9A430D] hover:from-[#9A430D] hover:to-[#7F3609] shadow-[0_4px_16px_rgba(184,84,20,0.26)] transition-all cursor-pointer"
                 >
-                  Customize via Inquiry Form
+                  Customize &amp; Book
                 </button>
               </div>
 

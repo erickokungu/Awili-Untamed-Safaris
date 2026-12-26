@@ -119,9 +119,21 @@
   </url>
   <url>
     <loc>https://www.awiliuntamedsafaris.com/packages/13-day-kenya-wildlife-diani-beach-escape</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.awiliuntamedsafaris.com/packages/ol-pejeta-conservancy-big-five-rhino-safari</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.awiliuntamedsafaris.com/packages/watamu-diani-mombasa-coast-beach-holiday</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
 
   <!-- Kenya Safari Journal / Field Guide Articles -->

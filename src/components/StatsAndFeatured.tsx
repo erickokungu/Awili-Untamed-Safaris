@@ -9,6 +9,15 @@ interface StatsAndFeaturedProps {
   onViewAllPackages: () => void;
 }
 
+type HomeQuickFilter =
+  | 'featured'
+  | 'all'
+  | 'maasai-mara'
+  | 'amboseli'
+  | 'nairobi-rift'
+  | 'samburu-coast'
+  | 'honeymoon';
+
 interface StatItem {
   finalDisplay: string;
   label: string;
@@ -37,7 +46,15 @@ export function StatsAndFeatured({
   onSelectPackage,
   onViewAllPackages,
 }: StatsAndFeaturedProps) {
-  const featured = packages.filter((p) => p.isFeatured).slice(0, 6);
+  const [quickFilter, setQuickFilter] = useState<HomeQuickFilter>('featured');
+  const displayedPackages =
+    quickFilter === 'featured'
+      ? packages.filter((p) => p.isFeatured).slice(0, 6)
+      : quickFilter === 'all'
+        ? packages
+        : quickFilter === 'honeymoon'
+          ? packages.filter((p) => p.category.includes('Honeymoon') || p.category.includes('Beach'))
+          : packages.filter((p) => p.filterCountry === quickFilter);
   const statsSectionRef = useRef<HTMLElement | null>(null);
   const hasAnimatedRef = useRef(false);
 
@@ -104,15 +121,8 @@ export function StatsAndFeatured({
 
   return (
     <>
-      {/* Wave: Hero -> Stats */}
-      <div className="hidden sm:block bg-[#2C3B1F] -mt-12 relative z-10 pointer-events-none">
-        <svg viewBox="0 0 1440 70" fill="none" preserveAspectRatio="none" className="w-full h-14 block">
-          <path d="M0,0 C360,70 1080,70 1440,0 L1440,70 L0,70Z" fill="#2C3B1F" />
-        </svg>
-      </div>
-
       {/* Stats Social Proof Bar (SEO & AI-Safe Count-Up) */}
-      <section ref={statsSectionRef} className="bg-[#2C3B1F] px-4 sm:px-6 py-10 md:py-14">
+      <section ref={statsSectionRef} className="bg-[#2C3B1F] px-4 sm:px-6 pt-6 pb-10 md:pt-8 md:pb-14">
         <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
           {STATS.map((stat, idx) => (
             <div key={stat.label} className="text-center">
@@ -141,24 +151,54 @@ export function StatsAndFeatured({
       {/* Featured Safaris */}
       <section id="safaris" className="px-4 sm:px-6 py-16 md:py-24 bg-[#FAF7F2]">
         <div className="max-w-7xl mx-auto">
-          <div data-aos="fade-up" className="text-center mb-14 max-w-2xl mx-auto">
+          <div data-aos="fade-up" className="text-center mb-8 max-w-2xl mx-auto">
             <div className="text-xs font-semibold tracking-[0.22em] uppercase text-[#9A430D] mb-3">
-              Curated Experiences
+              Curated Experiences · Starting Points, Not Fixed Routes
             </div>
             <h2
               className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#2C3B1F] mb-4"
               style={{ fontFamily: 'var(--font-heading)', textWrap: 'balance' }}
             >
-              Featured Safari Adventures
+              Featured Kenya Safari Adventures
             </h2>
             <p className="text-[#5C4426] text-base sm:text-lg leading-relaxed">
-              Handpicked journeys designed to immerse you in Africa&apos;s most breathtaking
-              landscapes and wildlife encounters.
+              Every private itinerary is 100% customizable around your dates, lodge tier, and pace.
             </p>
           </div>
 
+          {/* Instant Homepage Quick-Filter Pills */}
+          <div className="flex flex-wrap justify-center gap-2.5 mb-10">
+            {(
+              [
+                { id: 'featured', label: 'Featured' },
+                { id: 'all', label: `All Kenya (${packages.length})` },
+                { id: 'maasai-mara', label: 'Maasai Mara' },
+                { id: 'amboseli', label: 'Amboseli & Tsavo' },
+                { id: 'nairobi-rift', label: 'Nairobi, Nakuru & Ol Pejeta' },
+                { id: 'samburu-coast', label: 'Samburu, Watamu & Diani' },
+                { id: 'honeymoon', label: 'Honeymoon & Beach' },
+              ] as const
+            ).map((tab) => {
+              const active = quickFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setQuickFilter(tab.id)}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                    active
+                      ? 'bg-[#2C3B1F] text-white shadow-sm'
+                      : 'bg-white text-[#5C4426] border border-black/10 hover:border-[#D4AF37] hover:text-[#2C3B1F]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
-            {featured.map((pkg, idx) => (
+            {displayedPackages.map((pkg, idx) => (
               <div key={pkg.id} data-aos="fade-up" data-aos-delay={String((idx % 3) * 80)}>
                 <SafariPackageCard
                   pkg={pkg}

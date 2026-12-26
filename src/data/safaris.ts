@@ -32,6 +32,7 @@ export interface SafariPackage {
   includes: string[];
   excludes: string[];
   image: string;
+  images: string[];
   isFeatured: boolean;
   itinerary: ItineraryDay[];
 }
@@ -96,7 +97,7 @@ export const IMAGES = {
   amboseliTsavoElephants: cld('awili/kenya/amboseli-tsavo-elephants', 1600, 'best'),
   nairobiNationalPark: cld('awili/kenya/nairobi-np-giraffe-skyline', 1600, 'best'),
   lakeNakuru: cld('awili/kenya/lake-nakuru-flamingos-zebras', 1600, 'best'),
-  hotAirBalloon: cld('awili/kenya/mara-balloon-dawn', 1600, 'best'),
+  hotAirBalloon: cld('awili/kenya/mara-balloons-bright', 1600, 'best'),
   leopardAcacia: cld('awili/kenya/samburu-leopard-acacia', 1600, 'best'),
   landCruiserElephant: cld('awili/kenya/land-cruiser-elephant', 1600, 'best'),
   landCruiserLion: cld('awili/kenya/land-cruiser-lion', 1600, 'best'),
@@ -104,6 +105,21 @@ export const IMAGES = {
   awiliGuestsSavannah: cld('awili/kenya/awili-guests-savannah', 1600, 'best'),
   luxuryCamp: cld('awili/kenya/amboseli-camp-kilimanjaro', 1600, 'best'),
   kenyaLodgePool: cld('awili/kenya/kenya-lodge-pool', 1600, 'best'),
+  tsavoSaltLick: cld('awili/kenya/tsavo-salt-lick-elephants', 1600, 'best'),
+  dianiWatamuBeach: cld('awili/kenya/diani-watamu-beach', 1600, 'best'),
+  maasaiDancers: cld('awili/kenya/maasai-cultural-dancers', 1600, 'best'),
+  tsavoWestSign: cld('awili/kenya/tsavo-west-gate-sign', 1600, 'best'),
+  tsavoKaribuniGate: cld('awili/kenya/tsavo-west-karibuni-gate', 1600, 'best'),
+  maraCheetahCubs: cld('awili/kenya/mara-cheetah-mother-cubs', 1600, 'best'),
+  olPejetaRhinos: cld('awili/kenya/ol-pejeta-rhinos', 1600, 'best'),
+  kenyaRhinoTrail: cld('awili/kenya/kenya-rhino-trail', 1600, 'best'),
+  kenyaLioness: cld('awili/kenya/kenya-lioness-bush', 1600, 'best'),
+  watamuBay: cld('awili/kenya/watamu-turquoise-bay', 1600, 'best'),
+  coastInfinityPool: cld('awili/kenya/coast-infinity-pool', 1600, 'best'),
+  coastSunsetDining: cld('awili/kenya/coast-sunset-dining', 1600, 'best'),
+  coastOceanSuite: cld('awili/kenya/coast-ocean-suite', 1600, 'best'),
+  coastSunsetResort: cld('awili/kenya/coast-sunset-resort', 1600, 'best'),
+  safariLodgeRockPool: cld('awili/kenya/safari-lodge-rock-pool', 1600, 'best'),
 };
 
 export const HERO_SLIDES: HeroSlide[] = [
@@ -189,8 +205,8 @@ export const DESTINATIONS: DestinationItem[] = [
   {
     country: 'samburu-coast',
     name: 'Samburu & Coast',
-    highlights: 'Special Five · Leopards · Diani Beach',
-    image: IMAGES.leopardAcacia,
+    highlights: 'Special Five · Watamu & Diani Beach',
+    image: IMAGES.dianiWatamuBeach,
   },
 ];
 
@@ -245,6 +261,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Tips & personal travel insurance',
     ],
     image: IMAGES.nairobiNationalPark,
+    images: [IMAGES.nairobiNationalPark, IMAGES.olPejetaRhinos, IMAGES.kenyaLioness],
     isFeatured: true,
     itinerary: [
       {
@@ -298,6 +315,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Optional Maasai cultural village visit, tips & personal beverages',
     ],
     image: IMAGES.maraCheetahHunt,
+    images: [IMAGES.maraCheetahHunt, IMAGES.maraCheetahCubs, IMAGES.maasaiDancers, IMAGES.maraCrossing],
     isFeatured: true,
     itinerary: [
       {
@@ -389,7 +407,13 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Optional sunrise balloon flight upgrade',
       'Tips, drinks & personal travel insurance',
     ],
-    image: IMAGES.amboseliTsavoElephants,
+    image: IMAGES.tsavoSaltLick,
+    images: [
+      IMAGES.tsavoSaltLick,
+      IMAGES.amboseliTsavoElephants,
+      IMAGES.tsavoWestSign,
+      IMAGES.tsavoKaribuniGate,
+    ],
     isFeatured: true,
     itinerary: [
       {
@@ -456,6 +480,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Drinks, tips & personal travel insurance',
     ],
     image: IMAGES.lakeNakuru,
+    images: [IMAGES.lakeNakuru, IMAGES.kenyaRhinoTrail, IMAGES.kenyaLioness],
     isFeatured: true,
     itinerary: [
       {
@@ -514,6 +539,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Overnight lodge accommodation & gratuities',
     ],
     image: IMAGES.hotAirBalloon,
+    images: [IMAGES.hotAirBalloon, IMAGES.maraSunset, IMAGES.maraCheetahCubs],
     isFeatured: true,
     itinerary: [
       {
@@ -565,6 +591,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Cultural village entry fee, drinks & tips',
     ],
     image: IMAGES.leopardAcacia,
+    images: [IMAGES.leopardAcacia, IMAGES.maasaiDancers, IMAGES.landCruiserElephant],
     isFeatured: true,
     itinerary: [
       {
@@ -641,6 +668,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Optional Diani Beach coastal extension & international flights',
     ],
     image: IMAGES.amboseliCamp,
+    images: [IMAGES.amboseliCamp, IMAGES.coastSunsetDining, IMAGES.coastOceanSuite, IMAGES.hotAirBalloon],
     isFeatured: false,
     itinerary: [
       {
@@ -688,7 +716,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
   {
     id: 'awili-007',
     slug: '13-day-kenya-wildlife-diani-beach-escape',
-    title: 'Kenya Wildlife & Diani Beach Escape',
+    title: 'Kenya Wildlife, Diani & Watamu Beach Escape',
     country: 'Kenya',
     filterCountry: 'samburu-coast',
     duration: '13 Days',
@@ -697,34 +725,35 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     category: 'Safari & Beach',
     type: 'Mid-range',
     safariType: 'Private',
-    accommodation: 'Safari Lodges & Diani Beach Resort',
-    parks: ['Maasai Mara', 'Lake Nakuru', 'Lake Naivasha', 'Amboseli', 'Diani Beach'],
+    accommodation: 'Safari Lodges & Diani / Watamu Beach Resort',
+    parks: ['Maasai Mara', 'Lake Nakuru', 'Lake Naivasha', 'Amboseli', 'Diani & Watamu Beach'],
     groupSize: '2–8 guests',
     bestTime: 'Jul–Oct & Dec–Mar',
     rating: 4.9,
     reviewCount: 109,
     shortDescription:
-      'The ultimate Kenya bush-to-beach journey: Big Five safaris across four premier parks followed by five sunlit nights on Diani Beach.',
+      'The ultimate Kenya bush-to-beach journey: Big Five safaris across four premier parks followed by five sunlit nights along Diani and Watamu beaches.',
     description:
-      'Combine Kenya’s greatest wildlife reserves with the turquoise waters of the Indian Ocean. Track lions and migration herds in Maasai Mara, rhinos in Lake Nakuru, hippos in Naivasha, and Kilimanjaro elephants in Amboseli—before unwinding on the white sands of Diani Beach with reef snorkeling and sunset dhow cruises.',
+      'Combine Kenya’s greatest wildlife reserves with the turquoise waters of the Mombasa coastline. Track lions and migration herds in Maasai Mara, rhinos in Lake Nakuru, hippos in Naivasha, and Kilimanjaro elephants in Amboseli—before unwinding on the white sands of Diani Beach or Watamu Marine National Park with reef snorkeling and sunset dhow cruises.',
     highlights: [
       'Complete Kenya classic circuit: Mara, Nakuru, Naivasha & Amboseli',
-      '5 full nights relaxing on award-winning Diani Beach coastline',
-      'Wasini Island & Kisite Marine Park snorkeling excursion option',
+      '5 full nights relaxing on award-winning Diani Beach or Watamu coastline',
+      'Wasini Island / Watamu Marine Park snorkeling excursion option',
       'Includes private 4x4 safari vehicle & coastal transfer logistics',
     ],
     includes: [
       'All national park & reserve entry fees',
       'Private 4x4 safari Land Cruiser during safari circuit',
-      '12 nights accommodation (Full board on safari, Half board at Diani)',
-      'Coastal transfer to Diani Beach & return flight/SGR coordination',
+      '12 nights accommodation (Full board on safari, Half board at the coast)',
+      'Coastal transfer to Diani / Watamu & return flight/SGR coordination',
       'Professional English-speaking safari guide & bottled water',
     ],
     excludes: [
       'International flights & Kenya eTA',
-      'Optional water sports, Wasini snorkeling & personal expenses',
+      'Optional water sports, marine park snorkeling & personal expenses',
     ],
-    image: IMAGES.kenyaLodgePool,
+    image: IMAGES.watamuBay,
+    images: [IMAGES.watamuBay, IMAGES.coastInfinityPool, IMAGES.dianiWatamuBeach, IMAGES.maraCheetahCubs],
     isFeatured: false,
     itinerary: [
       { day: 1, title: 'Arrival in Nairobi & City Welcome', description: 'Meet and greet at JKIA and transfer to your Nairobi boutique hotel for rest and safari briefing.', meals: 'Bed & Breakfast', accommodation: 'Nairobi Boutique Hotel' },
@@ -740,6 +769,147 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       { day: 11, title: 'Kongo River Sunset Canoe & Coastal Dining', description: 'Leisurely beach morning followed by an optional sunset canoe glide along the serene Kongo River estuary.', meals: 'Breakfast & Dinner', accommodation: 'Diani Beach Oceanfront Resort' },
       { day: 12, title: 'Final Coastal Sunrise & Spa Afternoon', description: 'Enjoy a final full day by the Indian Ocean with optional spa treatments or Colobus Conservation visit.', meals: 'Breakfast & Dinner', accommodation: 'Diani Beach Oceanfront Resort' },
       { day: 13, title: 'Coastal Flight to Nairobi for Departure', description: 'Transfer to Ukunda Airstrip for your short flight back to Nairobi to connect with your onward flight.', meals: 'Breakfast', accommodation: 'Departure Transfer' },
+    ],
+  },
+  {
+    id: 'awili-ol-pejeta',
+    slug: 'ol-pejeta-conservancy-big-five-rhino-safari',
+    title: 'Ol Pejeta Conservancy Big Five & Rhino Sanctuary',
+    country: 'Kenya',
+    filterCountry: 'nairobi-rift',
+    duration: '2 Days',
+    durationDays: 2,
+    price: 680,
+    category: 'Wildlife Safari',
+    type: 'Mid-range',
+    safariType: 'Private',
+    accommodation: 'Sweetwaters Tented Camp / Laikipia Lodge',
+    parks: ['Ol Pejeta Conservancy', 'Sweetwaters Chimpanzee Sanctuary'],
+    groupSize: '1–8 guests',
+    bestTime: 'Year-round',
+    rating: 5.0,
+    reviewCount: 64,
+    shortDescription:
+      'Visit East Africa’s largest black rhino sanctuary, meet the world’s last two northern white rhinos, and explore Sweetwaters Chimpanzee Sanctuary beneath Mount Kenya.',
+    description:
+      'Set on the Laikipia plateau straddling the Equator with sweeping views of Mount Kenya, Ol Pejeta Conservancy is one of Kenya’s most inspiring conservation success stories. Track all of the Big Five in a private 4x4 Land Cruiser, visit the endangered species enclosure protecting Najin and Fatu (the last two northern white rhinos on earth), and stop at the Sweetwaters Chimpanzee Sanctuary.',
+    highlights: [
+      'Home to East Africa’s largest black rhino population & all Big Five',
+      'Optional visit to the last two Northern White Rhinos on earth',
+      'Includes entry to the Sweetwaters Chimpanzee Sanctuary',
+      'Cross the Equator at Nanyuki with scenic Mount Kenya vistas',
+    ],
+    includes: [
+      'Ol Pejeta Conservancy & Chimpanzee Sanctuary entry fees',
+      'Private 4x4 safari Land Cruiser with pop-up roof',
+      '1 night full-board lodge or tented camp accommodation',
+      'Professional English-speaking safari guide & Nairobi transfers',
+      'Bottled drinking water during all game drives',
+    ],
+    excludes: [
+      'Optional Northern White Rhino enclosure & night game drive add-ons',
+      'Drinks, gratuities & personal travel insurance',
+    ],
+    image: IMAGES.olPejetaRhinos,
+    images: [IMAGES.olPejetaRhinos, IMAGES.safariLodgeRockPool, IMAGES.kenyaRhinoTrail],
+    isFeatured: false,
+    itinerary: [
+      {
+        day: 1,
+        title: 'Nairobi Across the Equator to Ol Pejeta Conservancy',
+        description:
+          'Morning pickup from Nairobi and scenic drive through the central highlands to Nanyuki. Cross the Equator into Ol Pejeta Conservancy for lunch, followed by an afternoon game drive tracking black rhinos, lions, elephants, and visiting the Sweetwaters Chimpanzee Sanctuary.',
+        meals: 'Lunch & Dinner',
+        accommodation: 'Ol Pejeta Tented Camp / Lodge',
+      },
+      {
+        day: 2,
+        title: 'Sunrise Big Five Drive & Return to Nairobi',
+        description:
+          'Early morning game drive with crisp Mount Kenya views and optional endangered species enclosure visit before departing for Nairobi with afternoon drop-off.',
+        meals: 'Breakfast',
+        accommodation: 'Drop-off at Nairobi Hotel or JKIA',
+      },
+    ],
+  },
+  {
+    id: 'awili-watamu-diani',
+    slug: 'watamu-diani-mombasa-coast-beach-holiday',
+    title: 'Watamu & Diani Mombasa Coast Beach Holiday',
+    country: 'Kenya',
+    filterCountry: 'samburu-coast',
+    duration: '4 Days',
+    durationDays: 4,
+    price: 790,
+    category: 'Safari & Beach',
+    type: 'Mid-range',
+    safariType: 'Private',
+    accommodation: 'Oceanfront Resort in Diani or Watamu',
+    parks: ['Diani Beach', 'Watamu Marine National Park', 'Mombasa Coast'],
+    groupSize: '2–8 guests',
+    bestTime: 'Jul–Oct & Dec–Mar',
+    rating: 5.0,
+    reviewCount: 52,
+    shortDescription:
+      'Unwind on Kenya’s pristine Mombasa coastline—powder-white Diani sands, Watamu coral reefs, sunset dhow cruises, and Swahili coastal dining.',
+    description:
+      'Whether paired with a Maasai Mara or Tsavo safari or enjoyed as a standalone tropical getaway, Kenya’s Mombasa coastline offers turquoise coral lagoons, swaying coconut palms, and warm Indian Ocean breezes. Choose between award-winning Diani Beach on the south coast or the marine paradise of Watamu on the north coast, complete with transfers and curated ocean excursions.',
+    highlights: [
+      '3 nights at a vetted oceanfront resort in Diani Beach or Watamu',
+      'Coral reef snorkeling in Watamu Marine Park or Kisite-Mpunguti',
+      'Optional sunset dhow cruise on Mida Creek or Kongo River',
+      'Seamless SGR Madaraka Express or domestic flight transfers from Nairobi',
+    ],
+    includes: [
+      '3 nights half-board oceanfront resort accommodation',
+      'Private return transfers from Ukunda, Malindi, or Mombasa SGR/airport',
+      'Dedicated Awili Untamed Safaris coastal concierge support',
+    ],
+    excludes: [
+      'Domestic flights or SGR train tickets (arranged on request)',
+      'Optional scuba diving, glass-bottom boat & marine park fees',
+    ],
+    image: IMAGES.coastInfinityPool,
+    images: [
+      IMAGES.coastInfinityPool,
+      IMAGES.watamuBay,
+      IMAGES.coastSunsetResort,
+      IMAGES.coastOceanSuite,
+    ],
+    isFeatured: false,
+    itinerary: [
+      {
+        day: 1,
+        title: 'Arrival on the Mombasa Coast (Diani or Watamu)',
+        description:
+          'Meet your coastal transfer at Ukunda Airstrip, Malindi, or Mombasa SGR terminus and check into your palm-fringed beachfront resort for an afternoon swim and Swahili dinner.',
+        meals: 'Dinner',
+        accommodation: 'Diani / Watamu Oceanfront Resort',
+      },
+      {
+        day: 2,
+        title: 'Coral Reef Snorkeling & Marine Park Adventure',
+        description:
+          'Spend the morning exploring vibrant coral gardens and spotting dolphins in Watamu Marine National Park or Kisite-Mpunguti Marine Park, followed by a relaxed coastal afternoon.',
+        meals: 'Breakfast & Dinner',
+        accommodation: 'Diani / Watamu Oceanfront Resort',
+      },
+      {
+        day: 3,
+        title: 'Leisure Day & Sunset Creek / River Cruise',
+        description:
+          'Enjoy beachfront relaxation, spa treatments, or kite-surfing, ending with a golden sunset dhow cruise along Mida Creek (Watamu) or Kongo River (Diani).',
+        meals: 'Breakfast & Dinner',
+        accommodation: 'Diani / Watamu Oceanfront Resort',
+      },
+      {
+        day: 4,
+        title: 'Morning Beach Stroll & Departure Transfer',
+        description:
+          'Leisurely coastal breakfast before your private transfer to the airstrip or SGR station for your return to Nairobi.',
+        meals: 'Breakfast',
+        accommodation: 'Departure Transfer',
+      },
     ],
   },
 ];

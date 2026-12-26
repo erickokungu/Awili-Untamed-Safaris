@@ -1,8 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
-import { BrandMark } from './BrandMark';
-
+import { ChevronDown, Clock, Globe, Mail, Menu, Phone, X } from 'lucide-react';
+import { CURRENCIES, CurrencyCode, useCurrency } from '../context/CurrencyContext';
+import { GOOGLE_BUSINESS_PROFILE } from '../data/googleReviews';
 import { KenyaDestinationId } from '../data/safaris';
+import { BrandMark } from './BrandMark';
+import { SOCIAL_HANDLES, SocialPlatformIcon, WhatsAppIcon } from './SocialIcons';
 
 export type ActivePage =
   | 'home'
@@ -29,6 +31,7 @@ const SAFARI_DESTINATIONS: { country: CountryFilter; label: string; region: stri
 ];
 
 export function Navbar({ activePage, onNavigate }: NavbarProps) {
+  const { currency, setCurrency } = useCurrency();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [safarisDropdownOpen, setSafarisDropdownOpen] = useState(false);
   const [mobileSafarisOpen, setMobileSafarisOpen] = useState(true);
@@ -134,13 +137,116 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           headerVisible ? 'translate-y-0' : '-translate-y-full'
         } ${
           isOverHero
-            ? 'bg-gradient-to-b from-black/60 via-black/25 to-transparent border-b border-transparent shadow-none'
+            ? 'bg-gradient-to-b from-black/65 via-black/30 to-transparent border-b border-transparent shadow-none'
             : 'bg-white/96 backdrop-blur-md border-b border-black/8 shadow-[0_2px_20px_rgba(0,0,0,0.08)]'
         }`}
       >
+      {/* Top Utility Strip: WhatsApp, Call, Email, Socials, Google 5.0, TripAdvisor & Live Currency */}
+      <div className="bg-[#182016] text-white/90 border-b border-white/10 text-xs">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 h-10 flex items-center justify-between gap-3">
+          {/* Left: Direct Contact */}
+          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
+            <a
+              href="https://wa.me/254722792069?text=Hi%20Awili%20Untamed%20Safaris%2C%20I%27m%20interested%20in%20a%20Kenya%20safari"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#25D366]/20 border border-white/10 text-white font-semibold transition-colors whitespace-nowrap shrink-0"
+            >
+              <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
+              <span className="hidden sm:inline">WhatsApp</span>
+              <span className="tabular-nums">+254 722 792 069</span>
+            </a>
+
+            <a
+              href="tel:+254722792069"
+              className="inline-flex items-center gap-1 text-white/85 hover:text-[#F2D49B] transition-colors whitespace-nowrap shrink-0"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <span>Call</span>
+            </a>
+
+            <a
+              href="mailto:info@awiliuntamedsafaris.com"
+              className="hidden md:inline-flex items-center gap-1.5 text-white/85 hover:text-[#F2D49B] transition-colors truncate"
+            >
+              <Mail className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+              <span>info@awiliuntamedsafaris.com</span>
+            </a>
+
+            <span className="hidden xl:inline-flex items-center gap-1.5 text-white/70 whitespace-nowrap">
+              <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <span>Specialist replies within 24 hrs</span>
+            </span>
+          </div>
+
+          {/* Right: Socials, Google 5.0, TripAdvisor & Live Currency Switcher */}
+          <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
+            <div className="hidden lg:flex items-center gap-2 pr-3 border-r border-white/15">
+              {SOCIAL_HANDLES.filter((s) => s.id !== 'tripadvisor').map((item) => (
+                <a
+                  key={item.id}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.name}
+                  className="text-white/75 hover:text-[#F2D49B] transition-colors"
+                >
+                  <SocialPlatformIcon id={item.id} className="w-3.5 h-3.5" />
+                </a>
+              ))}
+            </div>
+
+            <a
+              href={GOOGLE_BUSINESS_PROFILE.reviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1.5 text-white/90 hover:text-[#F2D49B] font-semibold transition-colors whitespace-nowrap"
+            >
+              <span className="w-4 h-4 rounded-full bg-white text-[#4285F4] text-[10px] font-extrabold flex items-center justify-center">
+                G
+              </span>
+              <span>Google 5.0★</span>
+            </a>
+
+            {SOCIAL_HANDLES.filter((s) => s.id === 'tripadvisor').map((ta) => (
+              <a
+                key={ta.id}
+                href={ta.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden md:inline-flex items-center gap-1.5 text-white/90 hover:text-[#34E0A1] font-semibold transition-colors whitespace-nowrap"
+              >
+                <SocialPlatformIcon id="tripadvisor" className="w-4 h-4 text-[#34E0A1]" />
+                <span>Tripadvisor</span>
+              </a>
+            ))}
+
+            {/* Currency Switcher */}
+            <div className="inline-flex items-center gap-1 pl-2 sm:pl-3 border-l border-white/15">
+              <Globe className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
+              <label htmlFor="awili-currency-select" className="sr-only">
+                Display Currency
+              </label>
+              <select
+                id="awili-currency-select"
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+                className="bg-transparent text-white font-bold text-xs focus:outline-none cursor-pointer pr-0.5"
+              >
+                {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => (
+                  <option key={code} value={code} className="text-[#182016] bg-white">
+                    {CURRENCIES[code].label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div
         className={`max-w-7xl mx-auto px-3.5 sm:px-6 flex items-center justify-between gap-2 sm:gap-6 transition-all duration-300 ${
-          isOverHero ? 'h-[76px] sm:h-[82px]' : 'h-[70px]'
+          isOverHero ? 'h-[68px] sm:h-[74px]' : 'h-[64px]'
         }`}
       >
         {/* Zone 1: Brand Mark */}

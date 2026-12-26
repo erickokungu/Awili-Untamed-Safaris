@@ -3,8 +3,11 @@ import { BackToTopButton } from './components/BackToTopButton';
 import { Footer } from './components/Footer';
 import { HeroSlideshow } from './components/HeroSlideshow';
 import { ActivePage, CountryFilter, Navbar } from './components/Navbar';
+import { QuickTripFinder, TripFinderSelection } from './components/QuickTripFinder';
+import { SafariAssistantWidget } from './components/SafariAssistantWidget';
 import { WhatsAppIcon } from './components/SocialIcons';
 import { StatsAndFeatured } from './components/StatsAndFeatured';
+import { CurrencyProvider } from './context/CurrencyContext';
 import { JOURNAL_ARTICLES, JournalArticle, SAFARI_PACKAGES, SafariPackage } from './data/safaris';
 import { useScrollReveal } from './hooks/useScrollReveal';
 
@@ -157,6 +160,7 @@ export default function App() {
   const [selectedArticle, setSelectedArticle] = useState<JournalArticle | null>(
     initialRoute.article
   );
+  const [bookingPrefill, setBookingPrefill] = useState<TripFinderSelection | null>(null);
 
   useScrollReveal(
     `${activePage}:${selectedCountry}:${selectedPackage?.id ?? ''}:${selectedArticle?.id ?? ''}`
@@ -327,7 +331,13 @@ export default function App() {
     }
   };
 
+  const handleStartBookingWithPrefill = (prefill: TripFinderSelection) => {
+    setBookingPrefill(prefill);
+    handleNavigate('book');
+  };
+
   return (
+    <CurrencyProvider>
     <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#3D2F1F]">
       <Navbar activePage={activePage} onNavigate={handleNavigate} />
 
@@ -337,7 +347,9 @@ export default function App() {
             <HeroSlideshow
               onExplorePackages={() => handleNavigate('packages', 'all')}
               onPlanConsultation={() => handleNavigate('contact')}
+              onSelectPackage={handleSelectPackage}
             />
+            <QuickTripFinder onStartBooking={handleStartBookingWithPrefill} />
             <StatsAndFeatured
               packages={SAFARI_PACKAGES}
               onSelectPackage={handleSelectPackage}
@@ -359,7 +371,10 @@ export default function App() {
 
         {activePage === 'book' && (
           <Suspense fallback={<PageFallback />}>
-            <BookingPage />
+            <BookingPage
+              key={`${bookingPrefill?.packageId ?? 'default'}-${bookingPrefill?.adults ?? 2}-${bookingPrefill?.lodgeTier ?? 'Mid-range'}-${bookingPrefill?.arrivalDate ?? ''}`}
+              initialPrefill={bookingPrefill}
+            />
           </Suspense>
         )}
 
@@ -384,6 +399,13 @@ export default function App() {
                 handleNavigate(previousPage === 'package-details' ? 'packages' : previousPage)
               }
               onSelectPackage={handleSelectPackage}
+              onCustomizeAndBook={(pkg, guests) =>
+                handleStartBookingWithPrefill({
+                  packageId: pkg.id,
+                  adults: guests,
+                  lodgeTier: pkg.type,
+                })
+              }
             />
             <ContactSection />
           </Suspense>
@@ -434,6 +456,12 @@ export default function App() {
       {/* Auto-hiding Back to Top Button (2s inactivity) */}
       <BackToTopButton />
 
+      {/* 24/7 AI Kenya Safari Assistant */}
+      <SafariAssistantWidget
+        onSelectPackage={handleSelectPackage}
+        onOpenBooking={() => handleNavigate('book')}
+      />
+
       {/* Floating Real WhatsApp Chat Button */}
       <a
         href="https://wa.me/254722792069?text=Hi%20Awili%20Untamed%20Safaris%2C%20I%27m%20interested%20in%20booking%20a%20Kenya%20safari"
@@ -445,5 +473,6 @@ export default function App() {
         <WhatsAppIcon className="w-7 h-7" />
       </a>
     </div>
+    </CurrencyProvider>
   );
 }

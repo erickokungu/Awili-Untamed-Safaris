@@ -15,17 +15,20 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react';
+import { useCurrency } from '../context/CurrencyContext';
 import {
   getPerPersonRateForGuests,
   IMAGES,
   SAFARI_PACKAGES,
   SafariPackage,
 } from '../data/safaris';
+import { TripFinderSelection } from './QuickTripFinder';
 import { SafeImage } from './SafeImage';
 import { WhatsAppIcon } from './SocialIcons';
 
 interface BookingPageProps {
   initialPackageId?: string;
+  initialPrefill?: TripFinderSelection | null;
 }
 
 const BOOKING_STEPS = [
@@ -34,12 +37,13 @@ const BOOKING_STEPS = [
   { id: 3, title: 'Your Details', shortTitle: 'Confirm' },
 ] as const;
 
-export function BookingPage({ initialPackageId }: BookingPageProps) {
+export function BookingPage({ initialPackageId, initialPrefill }: BookingPageProps) {
+  const { formatPrice, currency } = useCurrency();
   const [step, setStep] = useState<number>(1);
   const [highestStep, setHighestStep] = useState<number>(1);
 
   const [selectedPackageId, setSelectedPackageId] = useState<string>(
-    initialPackageId || SAFARI_PACKAGES[1]?.id || 'custom'
+    initialPrefill?.packageId || initialPackageId || SAFARI_PACKAGES[1]?.id || 'custom'
   );
   const todayStr = useMemo(() => {
     const now = new Date();
@@ -48,15 +52,17 @@ export function BookingPage({ initialPackageId }: BookingPageProps) {
     const day = String(now.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
   }, []);
-  const [arrivalDate, setArrivalDate] = useState('');
+  const [arrivalDate, setArrivalDate] = useState(initialPrefill?.arrivalDate ?? '');
   const [flexibleDates, setFlexibleDates] = useState(false);
 
-  const [adults, setAdults] = useState(2);
+  const [adults, setAdults] = useState(initialPrefill?.adults ?? 2);
   const [children, setChildren] = useState(0);
   const [vehicle, setVehicle] = useState<'4x4 Land Cruiser (Recommended)' | 'Safari Tour Van'>(
     '4x4 Land Cruiser (Recommended)'
   );
-  const [lodgeTier, setLodgeTier] = useState<'Budget' | 'Mid-range' | 'Luxury'>('Mid-range');
+  const [lodgeTier, setLodgeTier] = useState<'Budget' | 'Mid-range' | 'Luxury'>(
+    initialPrefill?.lodgeTier ?? 'Mid-range'
+  );
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -306,7 +312,7 @@ export function BookingPage({ initialPackageId }: BookingPageProps) {
                     >
                       {SAFARI_PACKAGES.map((pkg) => (
                         <option key={pkg.id} value={pkg.id}>
-                          {pkg.title} ({pkg.duration} · From ${pkg.price.toLocaleString()} pp)
+                          {pkg.title} ({pkg.duration} · From {formatPrice(pkg.price)} pp)
                         </option>
                       ))}
                       <option value="custom">Custom Kenya Safari Itinerary (Tailor-Made)</option>
@@ -809,11 +815,11 @@ export function BookingPage({ initialPackageId }: BookingPageProps) {
                         className="text-3xl font-bold text-[#F2D49B] tabular-nums"
                         style={{ fontFamily: 'var(--font-serif)' }}
                       >
-                        ${estimatedTotal.total.toLocaleString()}
+                        {formatPrice(estimatedTotal.total)}
                       </span>
                     </div>
                     <p className="text-xs text-white/70 mt-1 tabular-nums">
-                      Approx. ${estimatedTotal.perAdult.toLocaleString()} USD per adult · Group
+                      Approx. {formatPrice(estimatedTotal.perAdult)} {currency} per adult · Group
                       savings applied automatically
                     </p>
                   </div>
