@@ -154,6 +154,14 @@ export const HERO_SLIDES: HeroSlide[] = [
     objectPosition: 'object-center',
   },
   {
+    id: 'slide-2b',
+    image: `${CLD_BASE}/w_960,h_540,x_0,y_370,c_crop/e_upscale/e_sharpen:40,f_auto,q_auto:best,c_limit,w_3840/awili/kenya/awili-popup-cruiser-guests`,
+    mobileImage: `${CLD_BASE}/e_upscale/e_sharpen:35,f_auto,q_auto:best,c_limit,w_1080/awili/kenya/awili-popup-cruiser-guests`,
+    alt: 'Awili Untamed Safaris guests and guide enjoying a golden-hour game drive from the pop-top 4x4 Land Cruiser in Kenya',
+    location: 'Private 4x4 Game Drives, Kenya',
+    objectPosition: 'object-center',
+  },
+  {
     id: 'slide-3',
     image: cldHeroDesktop('awili/kenya/amboseli-tsavo-elephants'),
     alt: 'Real Kenyan elephant family with calves crossing a red-earth safari track in Amboseli and Tsavo',
