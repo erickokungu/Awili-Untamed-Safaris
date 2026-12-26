@@ -176,13 +176,6 @@ export const HERO_SLIDES: HeroSlide[] = [
     objectPosition: 'object-center',
   },
   {
-    id: 'slide-5',
-    image: cldHeroDesktop('awili/kenya/watamu-turquoise-bay'),
-    alt: 'Turquoise Indian Ocean lagoon and white coral beach along Kenya’s Watamu and Diani coastline',
-    location: 'Watamu & Diani Coast, Kenya',
-    objectPosition: 'object-center',
-  },
-  {
     id: 'slide-6',
     image: cldHeroDesktop('awili/kenya/coast-infinity-pool'),
     alt: 'Oceanfront infinity swimming pool lined with umbrellas overlooking Kenya’s turquoise Indian Ocean',
