@@ -89,11 +89,8 @@ export const cld = (publicId: string, width = 3840, quality: 'good' | 'best' = '
 export const cldHd = (publicId: string, width = 3840, quality: 'good' | 'best' = 'best') =>
   `${CLD_BASE}/e_upscale/e_sharpen:35,f_auto,q_auto:${quality},c_limit,w_${width}/${publicId}`;
 
-export const cldHeroDesktop = (publicId: string, gravity = 'auto:subject') =>
-  `${CLD_BASE}/e_upscale/e_sharpen:40,f_auto,q_auto:best,c_fill,g_${gravity},ar_16:9,w_3840/${publicId}`;
-
-export const cldHeroMobile = (publicId: string, gravity = 'auto:subject') =>
-  `${CLD_BASE}/e_upscale/e_sharpen:30,f_auto,q_auto:best,c_fill,g_${gravity},ar_3:4,w_1080/${publicId}`;
+export const cldHeroDesktop = (publicId: string) =>
+  `${CLD_BASE}/e_upscale/e_sharpen:40,f_auto,q_auto:best,c_limit,w_3840/${publicId}`;
 
 /**
  * Real HD/4K WebP wildlife & safari photography shot in the wild by Awili Untamed Safaris,
@@ -152,7 +149,6 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-2',
     image: cldHeroDesktop('awili/hero/02_cruiser_interior'),
-    mobileImage: cldHeroMobile('awili/hero/02_cruiser_interior'),
     alt: 'Smiling travelers and guide inside a custom pop-top 4x4 safari Land Cruiser in Kenya',
     location: 'Kenya 4x4 Safari Fleet',
     objectPosition: 'object-center',
@@ -160,15 +156,13 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-3',
     image: cldHeroDesktop('awili/kenya/amboseli-tsavo-elephants'),
-    mobileImage: cldHeroMobile('awili/kenya/amboseli-tsavo-elephants'),
     alt: 'Real Kenyan elephant family with calves crossing a red-earth safari track in Amboseli and Tsavo',
     location: 'Amboseli & Tsavo, Kenya',
     objectPosition: 'object-center',
   },
   {
     id: 'slide-4',
-    image: cldHeroDesktop('awili/kenya/mara-river-crossing', 'auto'),
-    mobileImage: cldHeroMobile('awili/kenya/mara-river-crossing', 'auto'),
+    image: cldHeroDesktop('awili/kenya/mara-river-crossing'),
     alt: 'Wildebeest herds crossing the Mara River during the Great Migration in Maasai Mara',
     location: 'Maasai Mara, Kenya',
     objectPosition: 'object-center',
@@ -176,23 +170,20 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-5',
     image: cldHeroDesktop('awili/kenya/watamu-turquoise-bay'),
-    mobileImage: cldHeroMobile('awili/kenya/watamu-turquoise-bay'),
     alt: 'Turquoise Indian Ocean lagoon and white coral beach along Kenya’s Watamu and Diani coastline',
     location: 'Watamu & Diani Coast, Kenya',
     objectPosition: 'object-center',
   },
   {
     id: 'slide-6',
-    image: cldHeroDesktop('awili/kenya/coast-infinity-pool', 'auto'),
-    mobileImage: cldHeroMobile('awili/kenya/coast-infinity-pool', 'auto'),
+    image: cldHeroDesktop('awili/kenya/coast-infinity-pool'),
     alt: 'Oceanfront infinity swimming pool lined with umbrellas overlooking Kenya’s turquoise Indian Ocean',
     location: 'Diani & Watamu Resorts, Kenya',
     objectPosition: 'object-center',
   },
   {
     id: 'slide-7',
-    image: cldHeroDesktop('awili/kenya/coast-sunset-resort', 'auto'),
-    mobileImage: cldHeroMobile('awili/kenya/coast-sunset-resort', 'auto'),
+    image: cldHeroDesktop('awili/kenya/coast-sunset-resort'),
     alt: 'Golden sunset over palm-fringed beachfront Swahili suites on the Kenyan coast',
     location: 'Mombasa & Diani Beach, Kenya',
     objectPosition: 'object-center',
@@ -200,7 +191,6 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-8',
     image: cldHeroDesktop('awili/hero/11_lake_nakuru_rhino'),
-    mobileImage: cldHeroMobile('awili/hero/11_lake_nakuru_rhino'),
     alt: 'White rhino with pelicans and pink flamingos along the Lake Nakuru shoreline',
     location: 'Lake Nakuru National Park, Kenya',
     objectPosition: 'object-center',
