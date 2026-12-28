@@ -31,7 +31,26 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     if (req.method === 'GET') {
       const store = await readRemoteStore();
       const resendConfigured = Boolean((process.env.RESEND_API_KEY || '').trim());
-      return sendJson(res, 200, { mode, resendConfigured, store: stripPrivateAuth(store) });
+      const providedToken = String(req.headers['x-admin-token'] || '');
+      const isAuthedAdmin = isValidAdminToken(store, providedToken);
+      const safeStore = stripPrivateAuth(store);
+
+      // Protect customer PII & analytics: public visitors only receive public catalog data;
+      // private leads & analyticsEvents are returned ONLY to authenticated /awili-admin sessions.
+      const responseStore = isAuthedAdmin
+        ? safeStore
+        : {
+            ...safeStore,
+            leads: [],
+            analyticsEvents: [],
+          };
+
+      return sendJson(res, 200, {
+        mode,
+        resendConfigured,
+        authenticated: isAuthedAdmin,
+        store: responseStore,
+      });
     }
 
     if (req.method === 'PUT') {

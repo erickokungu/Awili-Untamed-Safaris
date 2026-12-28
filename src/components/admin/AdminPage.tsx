@@ -46,8 +46,16 @@ type AdminSection =
   | 'settings';
 
 export function AdminPage({ onExitToSite }: AdminPageProps) {
-  const { packages, heroSlides, articles, reviews, leads, analyticsEvents, storageMode } =
-    useSiteData();
+  const {
+    packages,
+    heroSlides,
+    articles,
+    reviews,
+    leads,
+    analyticsEvents,
+    storageMode,
+    refreshFromServer,
+  } = useSiteData();
 
   const [unlocked, setUnlocked] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
@@ -102,6 +110,7 @@ export function AdminPage({ onExitToSite }: AdminPageProps) {
       }
       setUnlocked(true);
       setPasswordInput('');
+      void refreshFromServer();
     } catch {
       setAuthError('Network error while signing in.');
     } finally {

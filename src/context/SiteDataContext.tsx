@@ -213,7 +213,16 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
   // Fetch authoritative live data from /api/store (local gitignored JSON in dev, external DB in prod)
   const refreshFromServer = useCallback(async () => {
     try {
-      const res = await fetch('/api/store', { cache: 'no-store' });
+      let token = '';
+      try {
+        token = window.sessionStorage.getItem(ADMIN_TOKEN_SESSION_KEY) || '';
+      } catch {
+        token = '';
+      }
+      const res = await fetch('/api/store', {
+        cache: 'no-store',
+        headers: token ? { 'x-admin-token': token } : undefined,
+      });
       if (!res.ok) return;
       const json = (await res.json()) as {
         mode?: StorageMode;
