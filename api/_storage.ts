@@ -179,6 +179,20 @@ export function getStorageMode(): 'cloud-redis' | 'unconfigured' {
   return getRedisCredentials() ? 'cloud-redis' : 'unconfigured';
 }
 
+export async function pingRemoteStore(): Promise<boolean> {
+  const creds = getRedisCredentials();
+  if (!creds) return false;
+  const res = await fetch(creds.url, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${creds.token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(['PING']),
+  });
+  return res.ok;
+}
+
 export async function readRemoteStore(): Promise<RemoteStorePayload> {
   const creds = getRedisCredentials();
   if (!creds) {

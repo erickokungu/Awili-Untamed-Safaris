@@ -5,6 +5,12 @@
   "rewrites": [
     { "source": "/awili-admin/(.*)", "destination": "/awili-admin" }
   ],
+  "crons": [
+    {
+      "path": "/api/health",
+      "schedule": "0 6 * * *"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
