@@ -71,13 +71,13 @@ export function PackageDetailsPage({
             alt={`${pkg.title} — photo ${heroImgIdx + 1}`}
             loading="eager"
             fetchPriority="high"
-            className="w-full h-full object-cover transition-all duration-500"
+            className="w-full h-full object-cover brightness-[1.08] contrast-[1.05] saturate-[1.12] transition-all duration-500"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(16,22,12,0.45) 0%, rgba(16,22,12,0.35) 40%, rgba(20,28,15,0.92) 100%)',
+                'linear-gradient(180deg, rgba(16,22,12,0.22) 0%, rgba(16,22,12,0.08) 42%, rgba(20,28,15,0.82) 100%)',
             }}
           />
         </div>

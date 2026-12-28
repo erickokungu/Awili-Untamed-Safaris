@@ -94,27 +94,47 @@ export function SafariPackageCard({
           isList ? 'md:w-80 lg:w-[340px] aspect-[16/10] md:aspect-auto' : 'aspect-[16/10]'
         }`}
       >
-        {slides.map((imgSrc, idx) => (
-          <div
-            key={`${pkg.id}-slide-${idx}`}
-            className={`absolute inset-0 transition-opacity duration-500 ease-out ${
-              idx === currentIdx ? 'opacity-100 z-[1]' : 'opacity-0 z-0 pointer-events-none'
-            }`}
-          >
-            <SafeImage
-              src={imgSrc}
-              alt={`${pkg.title} — photo ${idx + 1}`}
-              loading={idx === 0 ? 'lazy' : 'lazy'}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-          </div>
-        ))}
+        {slides.map((imgSrc, idx) => {
+          const showFullPhoto = imgSrc.includes('mara-balloon-guests');
+          return (
+            <div
+              key={`${pkg.id}-slide-${idx}`}
+              className={`absolute inset-0 transition-opacity duration-500 ease-out ${
+                idx === currentIdx ? 'opacity-100 z-[1]' : 'opacity-0 z-0 pointer-events-none'
+              }`}
+            >
+              {showFullPhoto ? (
+                <>
+                  <SafeImage
+                    src={imgSrc}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl brightness-95 saturate-110"
+                  />
+                  <SafeImage
+                    src={imgSrc}
+                    alt={`${pkg.title} — photo ${idx + 1}`}
+                    loading="lazy"
+                    className="relative z-[1] w-full h-full object-contain brightness-[1.08] contrast-[1.05] saturate-[1.12] transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </>
+              ) : (
+                <SafeImage
+                  src={imgSrc}
+                  alt={`${pkg.title} — photo ${idx + 1}`}
+                  loading="lazy"
+                  className="w-full h-full object-cover brightness-[1.08] contrast-[1.05] saturate-[1.12] transition-transform duration-700 group-hover:scale-105"
+                />
+              )}
+            </div>
+          );
+        })}
 
         <div
           className="absolute inset-0 z-[2] pointer-events-none"
           style={{
             background:
-              'linear-gradient(180deg, rgba(16,22,12,0.45) 0%, rgba(16,22,12,0.06) 45%, rgba(16,22,12,0.75) 100%)',
+              'linear-gradient(180deg, rgba(16,22,12,0.32) 0%, rgba(16,22,12,0) 36%, rgba(16,22,12,0) 64%, rgba(16,22,12,0.62) 100%)',
           }}
         />
 

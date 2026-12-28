@@ -118,7 +118,7 @@ export function HeroSlideshow({
                 loading={index === 0 ? 'eager' : 'lazy'}
                 fetchPriority={index === 0 ? 'high' : 'low'}
                 decoding={index === 0 ? 'sync' : 'async'}
-                className={`w-full h-full object-cover ${slide.objectPosition ?? 'object-center'} ${
+                className={`w-full h-full object-cover brightness-[1.10] contrast-[1.06] saturate-[1.14] ${slide.objectPosition ?? 'object-center'} ${
                   isActive
                     ? index % 2 === 0
                       ? 'hero-ken-burns'
@@ -131,15 +131,19 @@ export function HeroSlideshow({
         })}
       </div>
 
-      {/* Layered Cinematic Overlays + Dark Contrast Scrim */}
+      {/* Bright Photo Preservation + Directional Left Text Contrast Scrim */}
       <div
-        className="absolute inset-0 z-[2] pointer-events-none bg-black/50"
+        className="absolute inset-0 z-[2] pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(95deg, rgba(12,18,10,0.62) 0%, rgba(12,18,10,0.34) 44%, rgba(12,18,10,0.08) 76%, rgba(12,18,10,0.16) 100%)',
+        }}
       />
       <div
         className="absolute inset-0 z-[3] pointer-events-none"
         style={{
           background:
-            'linear-gradient(180deg, rgba(0,0,0,0.32) 0%, transparent 32%, rgba(0,0,0,0.38) 68%, rgba(44,59,31,0.92) 100%)',
+            'linear-gradient(180deg, rgba(0,0,0,0.28) 0%, transparent 24%, transparent 72%, rgba(44,59,31,0.88) 100%)',
         }}
       />
 
@@ -167,7 +171,7 @@ export function HeroSlideshow({
           <div className="max-w-3xl w-full">
             <div
               className="hero-eyebrow relative inline-block pl-12 mb-4 sm:mb-6 text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-white"
-              style={{ textShadow: '0 2px 10px rgba(0,0,0,0.6)' }}
+              style={{ textShadow: '0 2px 12px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9)' }}
             >
               <span
                 className="absolute left-0 top-1/2 w-9 h-px bg-white/90"
@@ -181,7 +185,7 @@ export function HeroSlideshow({
               style={{
                 fontFamily: 'var(--font-serif)',
                 fontSize: 'clamp(2.85rem, 9.2vw, 6.75rem)',
-                textShadow: '0 3px 16px rgba(0,0,0,0.52)',
+                textShadow: '0 4px 22px rgba(0,0,0,0.72), 0 1px 4px rgba(0,0,0,0.85)',
               }}
             >
               <span className="sr-only">Africa, Beyond the Ordinary</span>
@@ -215,7 +219,7 @@ export function HeroSlideshow({
               className="hero-fade-up text-white/95 text-sm sm:text-lg leading-relaxed max-w-xl mb-6 sm:mb-9"
               style={{
                 marginLeft: 'clamp(0rem, 6vw, 6.5rem)',
-                textShadow: '0 2px 10px rgba(0,0,0,0.6)',
+                textShadow: '0 2px 14px rgba(0,0,0,0.85), 0 1px 4px rgba(0,0,0,0.95)',
                 animationDelay: '0.35s',
               }}
             >
