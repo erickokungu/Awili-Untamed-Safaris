@@ -1,7 +1,9 @@
 import { FormEvent, useMemo, useState } from 'react';
 import {
   Calendar,
+  FileText,
   Mail,
+  Map,
   MessageSquare,
   Plus,
   Search,
@@ -11,6 +13,7 @@ import {
 } from 'lucide-react';
 import { LeadStatus, LeadType, SafariLead, useSiteData } from '../../context/SiteDataContext';
 import { WhatsAppIcon } from '../SocialIcons';
+import { AdminDocumentModal, DocumentModalMode } from './AdminDocumentModal';
 
 interface AdminLeadsTabProps {
   onNotify: (msg: string) => void;
@@ -36,6 +39,7 @@ export function AdminLeadsTab({ onNotify }: AdminLeadsTabProps) {
   const [statusFilter, setStatusFilter] = useState<'all' | LeadStatus>('all');
   const [typeFilter, setTypeFilter] = useState<'all' | LeadType>('all');
   const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
+  const [docModalMode, setDocModalMode] = useState<DocumentModalMode | null>(null);
   const [showNewModal, setShowNewModal] = useState(false);
 
   // Offline lead form state
@@ -326,6 +330,46 @@ export function AdminLeadsTab({ onNotify }: AdminLeadsTabProps) {
                 </div>
               )}
 
+              {/* Generate & Send Official Documents */}
+              <div className="space-y-2">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#9A430D]">
+                  Send Official Documents
+                </div>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setDocModalMode('invoice')}
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#B85414] to-[#9A430D] hover:from-[#9A430D] hover:to-[#7F3609] text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>Generate Invoice</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDocModalMode('itinerary')}
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#2C3B1F] hover:bg-[#1E2A15] text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
+                  >
+                    <Map className="w-4 h-4" />
+                    <span>Send Itinerary</span>
+                  </button>
+                </div>
+                {(selectedLead.lastInvoiceSentAt || selectedLead.lastItinerarySentAt) && (
+                  <div className="text-[11px] text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 space-y-0.5">
+                    {selectedLead.lastInvoiceSentAt && (
+                      <div>
+                        Invoice <strong>{selectedLead.lastInvoiceNumber}</strong> sent{' '}
+                        {new Date(selectedLead.lastInvoiceSentAt).toLocaleString()}
+                      </div>
+                    )}
+                    {selectedLead.lastItinerarySentAt && (
+                      <div>
+                        Itinerary sent {new Date(selectedLead.lastItinerarySentAt).toLocaleString()}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
               {/* Direct Reply Actions */}
               <div className="flex flex-wrap gap-2.5">
                 {cleanPhoneForWa(selectedLead.phone) && (
@@ -379,6 +423,16 @@ export function AdminLeadsTab({ onNotify }: AdminLeadsTabProps) {
           )}
         </div>
       </div>
+
+      {/* Invoice & Itinerary Generator Modal */}
+      {selectedLead && docModalMode && (
+        <AdminDocumentModal
+          lead={selectedLead}
+          mode={docModalMode}
+          onClose={() => setDocModalMode(null)}
+          onNotify={onNotify}
+        />
+      )}
 
       {/* Log Offline Lead Modal */}
       {showNewModal && (

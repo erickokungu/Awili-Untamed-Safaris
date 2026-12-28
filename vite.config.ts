@@ -7,7 +7,11 @@ import {defineConfig, loadEnv} from 'vite';
 import {
   buildAdminLeadNotificationEmail,
   buildGuestConfirmationEmail,
+  buildInvoiceEmail,
+  buildItineraryEmail,
   DEFAULT_ADMIN_EMAIL,
+  InvoiceEmailPayload,
+  ItineraryEmailPayload,
   LeadEmailPayload,
   sendResendEmail,
 } from './api/_resend';
@@ -703,6 +707,58 @@ export default defineConfig(({ mode }) => {
                   token: freshSession.token,
                   username: newUsername,
                 });
+              }
+
+              if (urlPath === '/api/admin/send-document' && req.method === 'POST') {
+                const current = readLocalStore();
+                const providedToken = String(req.headers['x-admin-token'] || '');
+                const valid = (current._auth?.sessions || []).some(
+                  (s: { token: string; expiresAt: number }) =>
+                    s.token === providedToken && s.expiresAt > Date.now()
+                );
+                if (!valid) {
+                  return sendJson(res, 401, { error: 'Unauthorized: please sign in again.' });
+                }
+                const body = await readBody(req);
+                const kind = String(body.kind || '');
+                const adminEmail = getLocalAdminEmail(current);
+                if (kind === 'invoice') {
+                  const payload = body.payload as InvoiceEmailPayload;
+                  const msg = buildInvoiceEmail(payload);
+                  const resEmail = await sendResendEmail(
+                    {
+                      to: payload.guestEmail.trim(),
+                      subject: msg.subject,
+                      html: msg.html,
+                      text: msg.text,
+                      replyTo: adminEmail,
+                    },
+                    mergedEnv
+                  );
+                  if (!resEmail.sent) {
+                    return sendJson(res, 502, { error: resEmail.reason || 'Failed to send invoice' });
+                  }
+                  return sendJson(res, 200, { ok: true, id: resEmail.id });
+                }
+                if (kind === 'itinerary') {
+                  const payload = body.payload as ItineraryEmailPayload;
+                  const msg = buildItineraryEmail(payload);
+                  const resEmail = await sendResendEmail(
+                    {
+                      to: payload.guestEmail.trim(),
+                      subject: msg.subject,
+                      html: msg.html,
+                      text: msg.text,
+                      replyTo: adminEmail,
+                    },
+                    mergedEnv
+                  );
+                  if (!resEmail.sent) {
+                    return sendJson(res, 502, { error: resEmail.reason || 'Failed to send itinerary' });
+                  }
+                  return sendJson(res, 200, { ok: true, id: resEmail.id });
+                }
+                return sendJson(res, 400, { error: 'Invalid kind' });
               }
 
               if (urlPath === '/api/store' && req.method === 'PUT') {

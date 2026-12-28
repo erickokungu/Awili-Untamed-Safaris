@@ -38,6 +38,9 @@ export interface SafariLead {
   estimatedTotalUsd?: number;
   notes?: string;
   adminNotes?: string;
+  lastInvoiceNumber?: string;
+  lastInvoiceSentAt?: string;
+  lastItinerarySentAt?: string;
 }
 
 export interface SiteSettings {
@@ -50,6 +53,7 @@ export interface SiteSettings {
   kesRateFromUsd: number;
   eurRateFromUsd: number;
   adminEmail: string;
+  paymentInstructions?: string;
 }
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
@@ -62,6 +66,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   kesRateFromUsd: 129,
   eurRateFromUsd: 0.92,
   adminEmail: 'awiliuntamedsafaris@gmail.com',
+  paymentInstructions:
+    'M-Pesa / Bank Transfer details will be confirmed upon reply.\nContact Nairobi Desk: +254 722 792 069 · awiliuntamedsafaris@gmail.com\n(Update your default Bank / M-Pesa Paybill details in Admin → Settings)',
 };
 
 interface PersistedSiteData {
@@ -184,6 +190,7 @@ interface SiteDataContextValue {
   ) => Promise<LeadSubmitResult>;
   updateLeadStatus: (id: string, status: LeadStatus) => void;
   updateLeadAdminNotes: (id: string, adminNotes: string) => void;
+  updateLead: (id: string, patch: Partial<SafariLead>) => void;
   deleteLead: (id: string) => void;
 
   // Consent-gated Analytics actions
@@ -511,6 +518,13 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
     }));
   };
 
+  const updateLead = (id: string, patch: Partial<SafariLead>) => {
+    persistAdminMutation((prev) => ({
+      ...prev,
+      leads: prev.leads.map((l) => (l.id === id ? { ...l, ...patch } : l)),
+    }));
+  };
+
   const deleteLead = (id: string) => {
     persistAdminMutation((prev) => ({
       ...prev,
@@ -614,6 +628,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
         submitLead,
         updateLeadStatus,
         updateLeadAdminNotes,
+        updateLead,
         deleteLead,
         trackEvent,
         clearAnalytics,

@@ -858,6 +858,18 @@ export function AdminSettingsTab({ onNotify }: NotifyProps) {
           </div>
           <div className="sm:col-span-2">
             <label className="block text-xs font-bold text-[#6B4E2A] mb-1">
+              Default Invoice Payment Instructions (M-Pesa Paybill / Bank Account)
+            </label>
+            <textarea
+              rows={3}
+              value={form.paymentInstructions ?? ''}
+              onChange={(e) => setForm({ ...form, paymentInstructions: e.target.value })}
+              placeholder="e.g. M-Pesa Paybill: 123456 · Account: AWILI | Equity Bank USD Account: ..."
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F2] border border-black/12 text-xs text-[#2C3B1F]"
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <label className="block text-xs font-bold text-[#6B4E2A] mb-1">
               Admin Booking &amp; Inquiry Alert Email
             </label>
             <input
