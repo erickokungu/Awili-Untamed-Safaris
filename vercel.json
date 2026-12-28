@@ -3,8 +3,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/awili-admin", "destination": "/index.html" },
-    { "source": "/awili-admin/(.*)", "destination": "/index.html" }
+    { "source": "/awili-admin/(.*)", "destination": "/awili-admin" }
   ],
   "headers": [
     {

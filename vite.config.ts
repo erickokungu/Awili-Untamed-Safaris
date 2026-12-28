@@ -925,6 +925,23 @@ export default defineConfig(({ mode }) => {
             fs.writeFileSync(outPath, html, 'utf-8');
           }
 
+          // Generate private noindex static shell for /awili-admin (served cleanly via Vercel cleanUrls: true)
+          // Deliberately NOT added to llms.txt, /md/*.md, or sitemap.xml.
+          const adminHtml = baseHtml
+            .replace(
+              /<title>[\s\S]*?<\/title>/,
+              '<title>Admin Dashboard | Awili Untamed Safaris</title>'
+            )
+            .replace(
+              /<meta\s+name="robots"\s+content="[\s\S]*?"\s*\/>/,
+              '<meta name="robots" content="noindex, nofollow, noarchive" />'
+            )
+            .replace(
+              /<div id="root">[\s\S]*?(?=\s*<\/body>)/,
+              '<div id="root"><div style="min-height:100vh;background:#182016;"></div></div>'
+            );
+          fs.writeFileSync(path.join(distDir, 'awili-admin.html'), adminHtml, 'utf-8');
+
           // Auto-generate dynamic /llms.txt, /llms-full.txt, and per-route /md/*.md files
           // directly from live package & journal data (served by Edge middleware on Accept: text/markdown)
           const llmsTxt = buildLlmsTxt();
