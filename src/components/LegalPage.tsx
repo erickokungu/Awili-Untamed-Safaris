@@ -127,10 +127,10 @@ export function LegalPage({ docType, onSwitchDoc, onBack, onContact }: LegalPage
                     You may request access to, correction of, or deletion of your inquiry and
                     traveler records at any time by emailing{' '}
                     <a
-                      href="mailto:info@awiliuntamedsafaris.com"
+                      href="mailto:awiliuntamedsafaris@gmail.com"
                       className="text-[#D2691E] font-semibold hover:underline"
                     >
-                      info@awiliuntamedsafaris.com
+                      awiliuntamedsafaris@gmail.com
                     </a>{' '}
                     or calling our Nairobi office on{' '}
                     <a
@@ -183,10 +183,10 @@ export function LegalPage({ docType, onSwitchDoc, onBack, onContact }: LegalPage
                   <p className="text-[#5C4426]">
                     Notice of cancellation must be provided in writing via email to{' '}
                     <a
-                      href="mailto:info@awiliuntamedsafaris.com"
+                      href="mailto:awiliuntamedsafaris@gmail.com"
                       className="text-[#D2691E] font-semibold hover:underline"
                     >
-                      info@awiliuntamedsafaris.com
+                      awiliuntamedsafaris@gmail.com
                     </a>
                     . Cancellations received more than 60 days before arrival incur only
                     non-refundable government permit and flight fees; cancellations 30–59 days
@@ -277,11 +277,11 @@ export function LegalPage({ docType, onSwitchDoc, onBack, onContact }: LegalPage
               </p>
               <div className="space-y-2 text-sm text-white/90">
                 <a
-                  href="mailto:info@awiliuntamedsafaris.com"
+                  href="mailto:awiliuntamedsafaris@gmail.com"
                   className="flex items-center gap-2 hover:text-[#F2D49B] transition-colors break-all"
                 >
                   <Mail className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                  <span>info@awiliuntamedsafaris.com</span>
+                  <span>awiliuntamedsafaris@gmail.com</span>
                 </a>
                 <a
                   href="tel:+254722792069"

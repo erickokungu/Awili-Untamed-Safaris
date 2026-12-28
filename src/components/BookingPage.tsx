@@ -177,7 +177,7 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
       activePackage ? activePackage.title : 'Custom Kenya Itinerary'
     }`;
     const body = buildBookingSummaryText();
-    window.location.href = `mailto:info@awiliuntamedsafaris.com?subject=${encodeURIComponent(
+    window.location.href = `mailto:awiliuntamedsafaris@gmail.com?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`;
     setSubmitted(true);

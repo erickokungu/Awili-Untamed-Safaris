@@ -166,11 +166,11 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
             </a>
 
             <a
-              href="mailto:info@awiliuntamedsafaris.com"
+              href="mailto:awiliuntamedsafaris@gmail.com"
               className="hidden md:inline-flex items-center gap-1.5 text-white/85 hover:text-[#F2D49B] transition-colors truncate"
             >
               <Mail className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
-              <span>info@awiliuntamedsafaris.com</span>
+              <span>awiliuntamedsafaris@gmail.com</span>
             </a>
 
             <span className="hidden xl:inline-flex items-center gap-1.5 text-white/70 whitespace-nowrap">

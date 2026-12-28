@@ -101,10 +101,10 @@ export function ContactSection() {
                   Email
                 </h3>
                 <a
-                  href="mailto:info@awiliuntamedsafaris.com"
+                  href="mailto:awiliuntamedsafaris@gmail.com"
                   className="text-white/80 hover:text-[#D4AF37] transition-colors text-base break-all"
                 >
-                  info@awiliuntamedsafaris.com
+                  awiliuntamedsafaris@gmail.com
                 </a>
               </div>
             </div>

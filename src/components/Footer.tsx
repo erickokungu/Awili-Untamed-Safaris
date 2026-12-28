@@ -206,10 +206,10 @@ export function Footer({ onNavigate }: FooterProps) {
               </div>
               <div>
                 <a
-                  href="mailto:info@awiliuntamedsafaris.com"
+                  href="mailto:awiliuntamedsafaris@gmail.com"
                   className="hover:text-white transition-colors break-all"
                 >
-                  info@awiliuntamedsafaris.com
+                  awiliuntamedsafaris@gmail.com
                 </a>
               </div>
               <div>
