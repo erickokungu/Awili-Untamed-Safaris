@@ -199,22 +199,27 @@ export async function readRemoteStore(): Promise<RemoteStorePayload> {
   }
 
   try {
-    const parsed = JSON.parse(json.result) as Partial<RemoteStorePayload>;
+    let parsed: unknown = JSON.parse(json.result);
+    // Recover any record previously double-stringified by /set/<key>
+    if (typeof parsed === 'string') {
+      parsed = JSON.parse(parsed);
+    }
+    const obj = (parsed && typeof parsed === 'object' ? parsed : {}) as Partial<RemoteStorePayload>;
     return {
       version: 1,
-      updatedAt: parsed.updatedAt || new Date().toISOString(),
-      packages: parsed.packages,
-      heroSlides: parsed.heroSlides,
-      articles: parsed.articles,
-      reviews: parsed.reviews,
-      leads: Array.isArray(parsed.leads) ? parsed.leads : [],
-      analyticsEvents: Array.isArray(parsed.analyticsEvents) ? parsed.analyticsEvents : [],
-      settings: parsed.settings,
+      updatedAt: obj.updatedAt || new Date().toISOString(),
+      packages: obj.packages,
+      heroSlides: obj.heroSlides,
+      articles: obj.articles,
+      reviews: obj.reviews,
+      leads: Array.isArray(obj.leads) ? obj.leads : [],
+      analyticsEvents: Array.isArray(obj.analyticsEvents) ? obj.analyticsEvents : [],
+      settings: obj.settings,
       _auth: {
-        sessions: Array.isArray(parsed._auth?.sessions)
-          ? parsed._auth.sessions.filter((s) => s.expiresAt > Date.now())
+        sessions: Array.isArray(obj._auth?.sessions)
+          ? obj._auth.sessions.filter((s) => s.expiresAt > Date.now())
           : [],
-        credentials: parsed._auth?.credentials ?? null,
+        credentials: obj._auth?.credentials ?? null,
       },
     };
   } catch {
@@ -242,13 +247,14 @@ export async function writeRemoteStore(payload: RemoteStorePayload): Promise<voi
     },
   };
 
-  const res = await fetch(`${creds.url}/set/${encodeURIComponent(STORE_KEY)}`, {
+  // Use official Upstash REST command array format: POST / with ["SET", key, value]
+  const res = await fetch(creds.url, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${creds.token}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(JSON.stringify(bounded)),
+    body: JSON.stringify(['SET', STORE_KEY, JSON.stringify(bounded)]),
   });
 
   if (!res.ok) {

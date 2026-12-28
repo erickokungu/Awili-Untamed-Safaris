@@ -62,6 +62,7 @@ export function AdminPage({ onExitToSite }: AdminPageProps) {
     leads,
     analyticsEvents,
     storageMode,
+    serverAuthenticated,
     refreshFromServer,
   } = useSiteData();
 
@@ -88,6 +89,20 @@ export function AdminPage({ onExitToSite }: AdminPageProps) {
     );
   });
   const [showInstallModal, setShowInstallModal] = useState(false);
+
+  // If cloud DB reports our saved session token is expired/invalid, force re-login
+  // so we never silently show an empty dashboard with 0 leads.
+  useEffect(() => {
+    if (unlocked && storageMode === 'cloud-redis' && serverAuthenticated === false) {
+      try {
+        window.sessionStorage.removeItem(ADMIN_TOKEN_SESSION_KEY);
+      } catch {
+        // ignore
+      }
+      setUnlocked(false);
+      setAuthError('Your admin session expired. Please sign in again to load live bookings.');
+    }
+  }, [unlocked, storageMode, serverAuthenticated]);
 
   // Register Admin PWA manifest & service worker and listen for native install prompt
   useEffect(() => {
@@ -358,7 +373,7 @@ export function AdminPage({ onExitToSite }: AdminPageProps) {
               >
                 Awili <em className="italic text-[#F2D49B]">Admin</em>
               </div>
-              <div className="text-[11px] text-white/60 mt-1">Localhost Console</div>
+              <div className="text-[11px] text-white/60 mt-1">Operations Console</div>
             </div>
           </div>
           <button

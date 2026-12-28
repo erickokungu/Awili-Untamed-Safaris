@@ -152,6 +152,7 @@ interface SiteDataContextValue {
   settings: SiteSettings;
   storageMode: StorageMode;
   resendConfigured: boolean;
+  serverAuthenticated: boolean | null;
   isSyncing: boolean;
   lastSyncedAt: string | null;
 
@@ -205,6 +206,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<PersistedSiteData>(() => loadCachedData());
   const [storageMode, setStorageMode] = useState<StorageMode>('browser-only');
   const [resendConfigured, setResendConfigured] = useState<boolean>(false);
+  const [serverAuthenticated, setServerAuthenticated] = useState<boolean | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
   const dataRef = useRef(data);
@@ -227,11 +229,15 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
       const json = (await res.json()) as {
         mode?: StorageMode;
         resendConfigured?: boolean;
+        authenticated?: boolean;
         store?: Partial<PersistedSiteData>;
       };
       if (json.mode) setStorageMode(json.mode);
       if (typeof json.resendConfigured === 'boolean') {
         setResendConfigured(json.resendConfigured);
+      }
+      if (typeof json.authenticated === 'boolean') {
+        setServerAuthenticated(json.authenticated);
       }
       if (json.store && (json.mode === 'local-file' || json.mode === 'cloud-redis')) {
         const merged = mergeWithDefaults(json.store);
@@ -590,6 +596,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
         settings: data.settings,
         storageMode,
         resendConfigured,
+        serverAuthenticated,
         isSyncing,
         lastSyncedAt,
         savePackage,
