@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { getStorageMode, readRemoteStore, writeRemoteStore } from './_storage';
+import { getStorageMode, readRemoteStore, writeRemoteStore } from './_storage.js';
 
 async function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
   const chunks: Buffer[] = [];

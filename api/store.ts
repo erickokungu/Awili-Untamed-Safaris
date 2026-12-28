@@ -6,7 +6,7 @@ import {
   RemoteStorePayload,
   stripPrivateAuth,
   writeRemoteStore,
-} from './_storage';
+} from './_storage.js';
 
 async function readJsonBody(req: IncomingMessage): Promise<unknown> {
   const chunks: Buffer[] = [];
@@ -30,7 +30,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
     if (req.method === 'GET') {
       const store = await readRemoteStore();
-      return sendJson(res, 200, { mode, store: stripPrivateAuth(store) });
+      const resendConfigured = Boolean((process.env.RESEND_API_KEY || '').trim());
+      return sendJson(res, 200, { mode, resendConfigured, store: stripPrivateAuth(store) });
     }
 
     if (req.method === 'PUT') {

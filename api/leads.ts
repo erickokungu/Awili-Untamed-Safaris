@@ -5,8 +5,8 @@ import {
   LeadEmailPayload,
   ResendSendResult,
   sendResendEmail,
-} from './_resend';
-import { getAdminEmail, getStorageMode, readRemoteStore, writeRemoteStore } from './_storage';
+} from './_resend.js';
+import { getAdminEmail, getStorageMode, readRemoteStore, writeRemoteStore } from './_storage.js';
 
 async function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
   const chunks: Buffer[] = [];

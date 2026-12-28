@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { DEFAULT_ADMIN_EMAIL } from './_resend';
+import { DEFAULT_ADMIN_EMAIL } from './_resend.js';
 
 /**
  * Persistent external storage & secure admin session adapter for Vercel Serverless Functions.

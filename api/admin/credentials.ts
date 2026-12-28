@@ -7,7 +7,7 @@ import {
   readRemoteStore,
   verifyAdminCredentials,
   writeRemoteStore,
-} from '../_storage';
+} from '../_storage.js';
 
 async function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
   const chunks: Buffer[] = [];
