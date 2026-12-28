@@ -39,7 +39,7 @@ const BOOKING_STEPS = [
 
 export function BookingPage({ initialPackageId, initialPrefill }: BookingPageProps) {
   const { formatPrice, currency } = useCurrency();
-  const { packages, settings, addLead, trackEvent } = useSiteData();
+  const { packages, settings, submitLead, trackEvent } = useSiteData();
   const [step, setStep] = useState<number>(1);
   const [highestStep, setHighestStep] = useState<number>(1);
 
@@ -72,7 +72,9 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
   const [specialNotes, setSpecialNotes] = useState('');
 
   const [errorMsg, setErrorMsg] = useState('');
+  const [submitting, setSubmitting] = useState<'idle' | 'email' | 'whatsapp'>('idle');
   const [submitted, setSubmitted] = useState(false);
+  const [submittedEmailMsg, setSubmittedEmailMsg] = useState('');
 
   const activePackage: SafariPackage | null = useMemo(
     () => packages.find((p) => p.id === selectedPackageId) ?? null,
@@ -147,10 +149,11 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
       .join('\n');
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
     setSubmitted(false);
+    setSubmittedEmailMsg('');
 
     const missing: string[] = [];
     if (!fullName.trim()) missing.push('Full Name');
@@ -162,7 +165,8 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
       return;
     }
 
-    addLead({
+    setSubmitting('whatsapp');
+    const result = await submitLead({
       type: 'booking',
       fullName: fullName.trim(),
       email: email.trim(),
@@ -179,6 +183,7 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
       estimatedTotalUsd: estimatedTotal?.total,
       notes: specialNotes.trim() || undefined,
     });
+    setSubmitting('idle');
 
     trackEvent({
       type: 'booking_submit',
@@ -193,20 +198,36 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
     const summaryText = buildBookingSummaryText();
     const waUrl = `https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(summaryText)}`;
     window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+    setSubmittedEmailMsg(
+      result.emailStatus?.guestSent
+        ? `Asante! Your booking has been recorded and a confirmation email has been sent to ${email.trim()}. WhatsApp also opened for instant chat.`
+        : `Asante! Your booking has been recorded with our Nairobi team and WhatsApp has been opened for instant confirmation.`
+    );
     setSubmitted(true);
   };
 
-  const handleEmailBooking = () => {
+  const handleEmailBooking = async () => {
     setErrorMsg('');
-    if (!fullName.trim() || !email.trim()) {
-      setErrorMsg('Please enter your Full Name and Email Address before sending via email.');
+    setSubmitted(false);
+    setSubmittedEmailMsg('');
+
+    const missing: string[] = [];
+    if (!fullName.trim()) missing.push('Full Name');
+    if (!email.trim()) missing.push('Email Address');
+    if (!phone.trim()) missing.push('Phone / WhatsApp');
+
+    if (missing.length > 0) {
+      setErrorMsg(`Please complete the required fields: ${missing.join(', ')}.`);
       return;
     }
-    addLead({
+
+    setSubmitting('email');
+    const result = await submitLead({
       type: 'booking',
       fullName: fullName.trim(),
       email: email.trim(),
-      phone: phone.trim() || 'Email only',
+      phone: phone.trim(),
       countryOfResidence: countryOfResidence.trim() || undefined,
       packageId: activePackage?.id,
       packageTitle: activePackage ? activePackage.title : 'Custom Kenya Safari Itinerary',
@@ -219,6 +240,15 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
       estimatedTotalUsd: estimatedTotal?.total,
       notes: specialNotes.trim() || undefined,
     });
+    setSubmitting('idle');
+
+    if (!result.ok) {
+      setErrorMsg(
+        result.error ||
+          'We could not send your booking email right now. Please try again or use WhatsApp.'
+      );
+      return;
+    }
 
     trackEvent({
       type: 'booking_submit',
@@ -229,13 +259,12 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
       region: activePackage?.filterCountry,
       estimatedTotalUsd: estimatedTotal?.total,
     });
-    const subject = `Kenya Safari Booking Request — ${
-      activePackage ? activePackage.title : 'Custom Kenya Itinerary'
-    }`;
-    const body = buildBookingSummaryText();
-    window.location.href = `mailto:${settings.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
+
+    setSubmittedEmailMsg(
+      result.emailStatus?.guestSent
+        ? `Asante! Your safari booking is confirmed in our system and an automated confirmation email has been sent to ${email.trim()}. Our Nairobi specialists will reply within 24 hours.`
+        : `Asante! Your safari booking has been saved directly to our Nairobi reservations desk. Our specialists will reply within 24 hours.`
+    );
     setSubmitted(true);
   };
 
@@ -740,10 +769,10 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
                 <div className="mt-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
-                    <div className="font-bold">Booking Request Prepared!</div>
+                    <div className="font-bold">Booking Request Received!</div>
                     <p className="text-emerald-800 mt-0.5">
-                      Asante! Your complete Kenya safari reservation details have been opened for
-                      instant confirmation with our Nairobi team.
+                      {submittedEmailMsg ||
+                        'Asante! Your Kenya safari reservation has been received by our Nairobi team.'}
                     </p>
                   </div>
                 </div>
@@ -777,18 +806,24 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
                   <div className="flex flex-col sm:flex-row gap-3 flex-1 sm:justify-end">
                     <button
                       type="button"
-                      onClick={handleEmailBooking}
-                      className="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl font-bold text-sm text-[#2C3B1F] bg-[#FAF7F2] hover:bg-[#F0E6D2] border border-[#8B6F47]/35 transition-all cursor-pointer"
+                      disabled={submitting !== 'idle'}
+                      onClick={() => void handleEmailBooking()}
+                      className="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl font-bold text-sm text-[#2C3B1F] bg-[#FAF7F2] hover:bg-[#F0E6D2] disabled:opacity-60 border border-[#8B6F47]/35 transition-all cursor-pointer"
                     >
                       <Mail className="w-4 h-4" />
-                      <span>Send via Email</span>
+                      <span>{submitting === 'email' ? 'Sending Email...' : 'Submit Booking via Email'}</span>
                     </button>
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2.5 py-3.5 px-7 rounded-xl font-bold text-sm sm:text-base text-white bg-[#15803D] hover:bg-[#166534] shadow-[0_6px_22px_rgba(21,128,61,0.3)] transition-all cursor-pointer"
+                      disabled={submitting !== 'idle'}
+                      className="inline-flex items-center justify-center gap-2.5 py-3.5 px-7 rounded-xl font-bold text-sm sm:text-base text-white bg-[#15803D] hover:bg-[#166534] disabled:opacity-60 shadow-[0_6px_22px_rgba(21,128,61,0.3)] transition-all cursor-pointer"
                     >
                       <WhatsAppIcon className="w-5 h-5" />
-                      <span>Confirm Booking via WhatsApp</span>
+                      <span>
+                        {submitting === 'whatsapp'
+                          ? 'Saving Booking...'
+                          : 'Confirm Booking via WhatsApp'}
+                      </span>
                     </button>
                   </div>
                 )}

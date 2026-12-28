@@ -481,6 +481,7 @@ export default defineConfig(({ mode }) => {
                           (s: { expiresAt: number }) => s.expiresAt > Date.now()
                         )
                       : [],
+                    credentials: parsed._auth?.credentials ?? null,
                   },
                 };
               }
@@ -492,7 +493,16 @@ export default defineConfig(({ mode }) => {
               updatedAt: new Date().toISOString(),
               leads: [],
               analyticsEvents: [],
-              _auth: { pendingOtp: null, sessions: [] as { token: string; email: string; expiresAt: number }[] },
+              _auth: {
+                pendingOtp: null,
+                sessions: [] as { token: string; email: string; expiresAt: number }[],
+                credentials: null as {
+                  username: string;
+                  passwordSalt: string;
+                  passwordHash: string;
+                  updatedAt: string;
+                } | null,
+              },
             };
           };
 
@@ -570,26 +580,37 @@ export default defineConfig(({ mode }) => {
                 const body = await readBody(req);
                 const username = String(body.username || '').trim();
                 const password = String(body.password || '');
+                const current = readLocalStore();
+                const liveCreds = current._auth?.credentials;
 
-                const expectedUser = (mergedEnv.ADMIN_USERNAME || '').trim();
-                const expectedPass = (mergedEnv.ADMIN_PASSWORD || '').trim();
-
-                if (!expectedUser || !expectedPass) {
-                  return sendJson(res, 503, {
-                    error:
-                      'Admin credentials are not configured. Set ADMIN_USERNAME and ADMIN_PASSWORD in .env.local (and restart dev server).',
-                  });
+                let ok = false;
+                if (liveCreds?.username && liveCreds.passwordSalt && liveCreds.passwordHash) {
+                  const derived = crypto
+                    .scryptSync(password, liveCreds.passwordSalt, 64)
+                    .toString('hex');
+                  ok =
+                    safeEqual(username.toLowerCase(), liveCreds.username.toLowerCase()) &&
+                    safeEqual(derived, liveCreds.passwordHash);
+                } else {
+                  const expectedUser = (mergedEnv.ADMIN_USERNAME || '').trim();
+                  const expectedPass = (mergedEnv.ADMIN_PASSWORD || '').trim();
+                  if (!expectedUser || !expectedPass) {
+                    return sendJson(res, 503, {
+                      error:
+                        'Admin credentials are not configured. Set ADMIN_USERNAME and ADMIN_PASSWORD in .env.local (and restart dev server).',
+                    });
+                  }
+                  ok =
+                    safeEqual(username.toLowerCase(), expectedUser.toLowerCase()) &&
+                    safeEqual(password, expectedPass);
                 }
 
-                const userMatch = safeEqual(username.toLowerCase(), expectedUser.toLowerCase());
-                const passMatch = safeEqual(password, expectedPass);
-                if (!userMatch || !passMatch) {
+                if (!ok) {
                   return sendJson(res, 401, {
                     error: 'Invalid username or password.',
                   });
                 }
 
-                const current = readLocalStore();
                 const session = {
                   token: crypto.randomBytes(32).toString('hex'),
                   email: getLocalAdminEmail(current),
@@ -597,6 +618,7 @@ export default defineConfig(({ mode }) => {
                 };
                 current._auth = {
                   pendingOtp: null,
+                  credentials: current._auth?.credentials ?? null,
                   sessions: [...(current._auth?.sessions || []), session].slice(-10),
                 };
                 writeLocalStore(current);
@@ -606,6 +628,80 @@ export default defineConfig(({ mode }) => {
                   token: session.token,
                   expiresAt: session.expiresAt,
                   username,
+                });
+              }
+
+              if (urlPath === '/api/admin/credentials' && req.method === 'POST') {
+                const current = readLocalStore();
+                const providedToken = String(req.headers['x-admin-token'] || '');
+                const valid = (current._auth?.sessions || []).some(
+                  (s: { token: string; expiresAt: number }) =>
+                    s.token === providedToken && s.expiresAt > Date.now()
+                );
+                if (!valid) {
+                  return sendJson(res, 401, {
+                    error: 'Session expired. Please sign in again.',
+                  });
+                }
+
+                const body = await readBody(req);
+                const currentUsername = String(body.currentUsername || '').trim();
+                const currentPassword = String(body.currentPassword || '');
+                const newUsername = String(body.newUsername || '').trim();
+                const newPassword = String(body.newPassword || '');
+
+                if (!newUsername || newUsername.length < 3) {
+                  return sendJson(res, 400, { error: 'New username must be at least 3 characters.' });
+                }
+                if (!newPassword || newPassword.length < 8) {
+                  return sendJson(res, 400, { error: 'New password must be at least 8 characters.' });
+                }
+
+                const liveCreds = current._auth?.credentials;
+                let currentOk = false;
+                if (liveCreds?.username && liveCreds.passwordSalt && liveCreds.passwordHash) {
+                  const derived = crypto
+                    .scryptSync(currentPassword, liveCreds.passwordSalt, 64)
+                    .toString('hex');
+                  currentOk =
+                    safeEqual(currentUsername.toLowerCase(), liveCreds.username.toLowerCase()) &&
+                    safeEqual(derived, liveCreds.passwordHash);
+                } else {
+                  const expectedUser = (mergedEnv.ADMIN_USERNAME || '').trim();
+                  const expectedPass = (mergedEnv.ADMIN_PASSWORD || '').trim();
+                  currentOk =
+                    Boolean(expectedUser && expectedPass) &&
+                    safeEqual(currentUsername.toLowerCase(), expectedUser.toLowerCase()) &&
+                    safeEqual(currentPassword, expectedPass);
+                }
+
+                if (!currentOk) {
+                  return sendJson(res, 401, { error: 'Current username or password is incorrect.' });
+                }
+
+                const passwordSalt = crypto.randomBytes(16).toString('hex');
+                const passwordHash = crypto.scryptSync(newPassword, passwordSalt, 64).toString('hex');
+                const freshSession = {
+                  token: crypto.randomBytes(32).toString('hex'),
+                  email: getLocalAdminEmail(current),
+                  expiresAt: Date.now() + 24 * 60 * 60 * 1000,
+                };
+                current._auth = {
+                  pendingOtp: null,
+                  credentials: {
+                    username: newUsername,
+                    passwordSalt,
+                    passwordHash,
+                    updatedAt: new Date().toISOString(),
+                  },
+                  sessions: [freshSession],
+                };
+                writeLocalStore(current);
+
+                return sendJson(res, 200, {
+                  ok: true,
+                  token: freshSession.token,
+                  username: newUsername,
                 });
               }
 

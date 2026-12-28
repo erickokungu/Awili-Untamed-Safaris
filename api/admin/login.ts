@@ -33,7 +33,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     const username = String(body.username || '').trim();
     const password = String(body.password || '');
 
-    const check = verifyAdminCredentials(username, password);
+    const store = await readRemoteStore();
+    const check = verifyAdminCredentials(username, password, store);
     if (!check.configured) {
       return sendJson(res, 503, {
         error:
@@ -48,9 +49,9 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     const session = createSessionRecord(username);
 
     if (getStorageMode() === 'cloud-redis') {
-      const store = await readRemoteStore();
       store._auth = {
         sessions: [...(store._auth?.sessions || []), session].slice(-10),
+        credentials: store._auth?.credentials ?? null,
       };
       await writeRemoteStore(store);
     }

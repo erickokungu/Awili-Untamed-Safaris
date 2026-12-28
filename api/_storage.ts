@@ -4,9 +4,10 @@ import { DEFAULT_ADMIN_EMAIL } from './_resend';
 /**
  * Persistent external storage & secure admin session adapter for Vercel Serverless Functions.
  *
- * Production data (leads, bookings, analytics events, admin CMS overrides, sessions)
- * lives OUTSIDE of Git and Vercel build artifacts so pushing code updates to GitHub / Vercel
- * NEVER overwrites live bookings, statistics, or admin changes.
+ * Production data (leads, bookings, analytics events, admin CMS overrides, sessions,
+ * and live-updated admin credentials) lives OUTSIDE of Git and Vercel build artifacts
+ * so pushing code updates to GitHub / Vercel NEVER overwrites live bookings,
+ * statistics, or admin changes.
  */
 
 export interface StoredSession {
@@ -15,8 +16,16 @@ export interface StoredSession {
   expiresAt: number;
 }
 
+export interface StoredCredentials {
+  username: string;
+  passwordSalt: string;
+  passwordHash: string;
+  updatedAt: string;
+}
+
 export interface AuthState {
   sessions: StoredSession[];
+  credentials?: StoredCredentials | null;
 }
 
 export interface RemoteStorePayload {
@@ -41,7 +50,7 @@ export function createEmptyStore(): RemoteStorePayload {
     updatedAt: new Date().toISOString(),
     leads: [],
     analyticsEvents: [],
-    _auth: { sessions: [] },
+    _auth: { sessions: [], credentials: null },
   };
 }
 
@@ -56,15 +65,50 @@ function safeEqual(a: string, b: string): boolean {
   return crypto.timingSafeEqual(ha, hb);
 }
 
+export function createHashedCredentials(username: string, password: string): StoredCredentials {
+  const passwordSalt = crypto.randomBytes(16).toString('hex');
+  const passwordHash = crypto
+    .scryptSync(password, passwordSalt, 64)
+    .toString('hex');
+  return {
+    username: username.trim(),
+    passwordSalt,
+    passwordHash,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+function verifyHashedPassword(password: string, salt: string, expectedHash: string): boolean {
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+  return safeEqual(derived, expectedHash);
+}
+
 /**
- * Verifies admin username & password strictly against server-side environment variables
- * (ADMIN_USERNAME and ADMIN_PASSWORD). Zero credentials exist in client bundles.
+ * Verifies admin username & password:
+ * 1. If the admin has changed credentials live inside /awili-admin, checks store._auth.credentials.
+ * 2. Otherwise checks server-side environment variables (ADMIN_USERNAME and ADMIN_PASSWORD).
+ * Zero credentials ever exist in client bundles.
  */
 export function verifyAdminCredentials(
   username: string,
   password: string,
+  store?: RemoteStorePayload,
   env: Record<string, string | undefined> = process.env
 ): { ok: boolean; configured: boolean } {
+  const liveCreds = store?._auth?.credentials;
+  if (liveCreds && liveCreds.username && liveCreds.passwordHash && liveCreds.passwordSalt) {
+    const userMatch = safeEqual(
+      username.trim().toLowerCase(),
+      liveCreds.username.trim().toLowerCase()
+    );
+    const passMatch = verifyHashedPassword(
+      password,
+      liveCreds.passwordSalt,
+      liveCreds.passwordHash
+    );
+    return { ok: userMatch && passMatch, configured: true };
+  }
+
   const expectedUser = (env.ADMIN_USERNAME || '').trim();
   const expectedPass = (env.ADMIN_PASSWORD || '').trim();
 
@@ -148,6 +192,7 @@ export async function readRemoteStore(): Promise<RemoteStorePayload> {
         sessions: Array.isArray(parsed._auth?.sessions)
           ? parsed._auth.sessions.filter((s) => s.expiresAt > Date.now())
           : [],
+        credentials: parsed._auth?.credentials ?? null,
       },
     };
   } catch {
@@ -171,6 +216,7 @@ export async function writeRemoteStore(payload: RemoteStorePayload): Promise<voi
       sessions: (payload._auth?.sessions || [])
         .filter((s) => s.expiresAt > Date.now())
         .slice(-10),
+      credentials: payload._auth?.credentials ?? null,
     },
   };
 

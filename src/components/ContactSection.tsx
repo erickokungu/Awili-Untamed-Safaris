@@ -4,7 +4,7 @@ import { useSiteData } from '../context/SiteDataContext';
 import { SOCIAL_HANDLES, SocialPlatformIcon, WhatsAppIcon } from './SocialIcons';
 
 export function ContactSection() {
-  const { addLead, settings, trackEvent } = useSiteData();
+  const { submitLead, settings, trackEvent } = useSiteData();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -15,7 +15,7 @@ export function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
     setSubmitted(false);
@@ -47,7 +47,7 @@ export function ContactSection() {
       .join('\n');
 
     const parsedGuests = parseInt(groupSize, 10);
-    addLead({
+    await submitLead({
       type: 'inquiry',
       fullName: name.trim(),
       email: email.trim(),

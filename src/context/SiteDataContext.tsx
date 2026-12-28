@@ -130,6 +130,18 @@ function loadCachedData(): PersistedSiteData {
   }
 }
 
+export interface LeadSubmitResult {
+  ok: boolean;
+  lead: SafariLead;
+  emailStatus?: {
+    adminSent?: boolean;
+    guestSent?: boolean;
+    adminReason?: string;
+    guestReason?: string;
+  };
+  error?: string;
+}
+
 interface SiteDataContextValue {
   packages: SafariPackage[];
   heroSlides: HeroSlide[];
@@ -166,6 +178,9 @@ interface SiteDataContextValue {
   addLead: (
     lead: Omit<SafariLead, 'id' | 'createdAt' | 'status'> & { status?: LeadStatus }
   ) => SafariLead;
+  submitLead: (
+    lead: Omit<SafariLead, 'id' | 'createdAt' | 'status'> & { status?: LeadStatus }
+  ) => Promise<LeadSubmitResult>;
   updateLeadStatus: (id: string, status: LeadStatus) => void;
   updateLeadAdminNotes: (id: string, adminNotes: string) => void;
   deleteLead: (id: string) => void;
@@ -393,6 +408,54 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
     }));
   };
 
+  const submitLead = async (
+    leadInput: Omit<SafariLead, 'id' | 'createdAt' | 'status'> & { status?: LeadStatus }
+  ): Promise<LeadSubmitResult> => {
+    const newLead: SafariLead = {
+      ...leadInput,
+      id: `lead-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+      status: leadInput.status ?? 'new',
+      createdAt: new Date().toISOString(),
+    };
+
+    setData((prev) => ({
+      ...prev,
+      leads: [newLead, ...prev.leads],
+    }));
+
+    try {
+      const res = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newLead),
+      });
+      const json = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        lead?: SafariLead;
+        emailStatus?: LeadSubmitResult['emailStatus'];
+        error?: string;
+      };
+      if (!res.ok || !json.ok) {
+        return {
+          ok: false,
+          lead: newLead,
+          error: json.error || `Server error (${res.status})`,
+        };
+      }
+      return {
+        ok: true,
+        lead: json.lead ?? newLead,
+        emailStatus: json.emailStatus,
+      };
+    } catch (err) {
+      return {
+        ok: false,
+        lead: newLead,
+        error: err instanceof Error ? err.message : 'Network error submitting booking',
+      };
+    }
+  };
+
   const addLead = (
     leadInput: Omit<SafariLead, 'id' | 'createdAt' | 'status'> & { status?: LeadStatus }
   ): SafariLead => {
@@ -532,6 +595,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
         saveReview,
         deleteReview,
         addLead,
+        submitLead,
         updateLeadStatus,
         updateLeadAdminNotes,
         deleteLead,

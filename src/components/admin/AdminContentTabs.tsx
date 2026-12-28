@@ -11,7 +11,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { useSiteData } from '../../context/SiteDataContext';
+import { ADMIN_TOKEN_SESSION_KEY, useSiteData } from '../../context/SiteDataContext';
 import { GoogleReview } from '../../data/googleReviews';
 import { HeroSlide, IMAGES, JournalArticle } from '../../data/safaris';
 import { SafeImage } from '../SafeImage';
@@ -701,6 +701,53 @@ export function AdminSettingsTab({ onNotify }: NotifyProps) {
   } = useSiteData();
 
   const [form, setForm] = useState(settings);
+  const [currentUsername, setCurrentUsername] = useState('');
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newUsername, setNewUsername] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [credBusy, setCredBusy] = useState(false);
+  const [credError, setCredError] = useState('');
+
+  const handleUpdateCredentials = async (e: FormEvent) => {
+    e.preventDefault();
+    setCredError('');
+    setCredBusy(true);
+    try {
+      const token = window.sessionStorage.getItem(ADMIN_TOKEN_SESSION_KEY) || '';
+      const res = await fetch('/api/admin/credentials', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-token': token,
+        },
+        body: JSON.stringify({
+          currentUsername: currentUsername.trim(),
+          currentPassword,
+          newUsername: newUsername.trim(),
+          newPassword,
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        token?: string;
+        error?: string;
+      };
+      if (!res.ok || !json.ok || !json.token) {
+        setCredError(json.error || 'Could not update credentials.');
+        return;
+      }
+      window.sessionStorage.setItem(ADMIN_TOKEN_SESSION_KEY, json.token);
+      setCurrentUsername('');
+      setCurrentPassword('');
+      setNewUsername('');
+      setNewPassword('');
+      onNotify('Admin username & password updated live');
+    } catch {
+      setCredError('Network error while updating credentials.');
+    } finally {
+      setCredBusy(false);
+    }
+  };
 
   const handleSave = (e: FormEvent) => {
     e.preventDefault();
@@ -840,8 +887,67 @@ export function AdminSettingsTab({ onNotify }: NotifyProps) {
         </button>
       </form>
 
-      {/* Backup & Reset Card */}
-      <div className="lg:col-span-5 bg-white rounded-2xl p-6 border border-black/8 shadow-xs space-y-4">
+      {/* Right Column: Live Credentials + Backup & Sync */}
+      <div className="lg:col-span-5 space-y-6">
+        <form
+          onSubmit={handleUpdateCredentials}
+          className="bg-white rounded-2xl p-6 border border-black/8 shadow-xs space-y-3.5"
+        >
+          <div>
+            <h3 className="font-bold text-lg text-[#2C3B1F]">Change Admin Login</h3>
+            <p className="text-xs text-[#6B4E2A] mt-0.5">
+              Update your `/awili-admin` username &amp; password live. Stored securely hashed in
+              your external database.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input
+              type="text"
+              required
+              value={currentUsername}
+              onChange={(e) => setCurrentUsername(e.target.value)}
+              placeholder="Current username"
+              className="px-3.5 py-2 rounded-xl bg-[#FAF7F2] border border-black/12 text-xs text-[#2C3B1F]"
+            />
+            <input
+              type="password"
+              required
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              placeholder="Current password"
+              className="px-3.5 py-2 rounded-xl bg-[#FAF7F2] border border-black/12 text-xs text-[#2C3B1F]"
+            />
+            <input
+              type="text"
+              required
+              minLength={3}
+              value={newUsername}
+              onChange={(e) => setNewUsername(e.target.value)}
+              placeholder="New username"
+              className="px-3.5 py-2 rounded-xl bg-[#FAF7F2] border border-black/12 text-xs text-[#2C3B1F]"
+            />
+            <input
+              type="password"
+              required
+              minLength={8}
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              placeholder="New password (8+ chars)"
+              className="px-3.5 py-2 rounded-xl bg-[#FAF7F2] border border-black/12 text-xs text-[#2C3B1F]"
+            />
+          </div>
+          {credError && <p className="text-xs text-red-600 font-semibold">{credError}</p>}
+          <button
+            type="submit"
+            disabled={credBusy}
+            className="w-full py-2.5 rounded-xl bg-[#2C3B1F] hover:bg-[#1E2A15] disabled:opacity-60 text-white text-xs font-bold cursor-pointer"
+          >
+            {credBusy ? 'Updating...' : 'Update Username & Password'}
+          </button>
+        </form>
+
+        {/* Backup & Reset Card */}
+        <div className="bg-white rounded-2xl p-6 border border-black/8 shadow-xs space-y-4">
         <div>
           <h3 className="font-bold text-lg text-[#2C3B1F]">Backup & Sync</h3>
           <p className="text-xs text-[#6B4E2A] mt-0.5">
@@ -884,6 +990,7 @@ export function AdminSettingsTab({ onNotify }: NotifyProps) {
             <RotateCcw className="w-4 h-4" />
             <span>Reset to Factory Defaults</span>
           </button>
+        </div>
         </div>
       </div>
     </div>
