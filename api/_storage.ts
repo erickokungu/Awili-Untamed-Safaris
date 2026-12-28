@@ -1,0 +1,189 @@
+import crypto from 'crypto';
+import { DEFAULT_ADMIN_EMAIL } from './_resend';
+
+/**
+ * Persistent external storage & secure admin session adapter for Vercel Serverless Functions.
+ *
+ * Production data (leads, bookings, analytics events, admin CMS overrides, sessions)
+ * lives OUTSIDE of Git and Vercel build artifacts so pushing code updates to GitHub / Vercel
+ * NEVER overwrites live bookings, statistics, or admin changes.
+ */
+
+export interface StoredSession {
+  token: string;
+  username: string;
+  expiresAt: number;
+}
+
+export interface AuthState {
+  sessions: StoredSession[];
+}
+
+export interface RemoteStorePayload {
+  version: number;
+  updatedAt: string;
+  packages?: unknown[];
+  heroSlides?: unknown[];
+  articles?: unknown[];
+  reviews?: unknown[];
+  leads: Record<string, unknown>[];
+  analyticsEvents: Record<string, unknown>[];
+  settings?: Record<string, unknown>;
+  _auth?: AuthState;
+}
+
+const STORE_KEY = 'awili:production:store:v1';
+const MAX_ANALYTICS_EVENTS = 5000;
+
+export function createEmptyStore(): RemoteStorePayload {
+  return {
+    version: 1,
+    updatedAt: new Date().toISOString(),
+    leads: [],
+    analyticsEvents: [],
+    _auth: { sessions: [] },
+  };
+}
+
+export function stripPrivateAuth(store: RemoteStorePayload): Omit<RemoteStorePayload, '_auth'> {
+  const { _auth: _ignored, ...publicStore } = store;
+  return publicStore;
+}
+
+function safeEqual(a: string, b: string): boolean {
+  const ha = crypto.createHash('sha256').update(a).digest();
+  const hb = crypto.createHash('sha256').update(b).digest();
+  return crypto.timingSafeEqual(ha, hb);
+}
+
+/**
+ * Verifies admin username & password strictly against server-side environment variables
+ * (ADMIN_USERNAME and ADMIN_PASSWORD). Zero credentials exist in client bundles.
+ */
+export function verifyAdminCredentials(
+  username: string,
+  password: string,
+  env: Record<string, string | undefined> = process.env
+): { ok: boolean; configured: boolean } {
+  const expectedUser = (env.ADMIN_USERNAME || '').trim();
+  const expectedPass = (env.ADMIN_PASSWORD || '').trim();
+
+  if (!expectedUser || !expectedPass) {
+    return { ok: false, configured: false };
+  }
+
+  const userMatch = safeEqual(username.trim().toLowerCase(), expectedUser.toLowerCase());
+  const passMatch = safeEqual(password, expectedPass);
+  return { ok: userMatch && passMatch, configured: true };
+}
+
+export function createSessionRecord(username: string): StoredSession {
+  return {
+    token: crypto.randomBytes(32).toString('hex'),
+    username: username.trim(),
+    expiresAt: Date.now() + 24 * 60 * 60 * 1000, // 24 hours
+  };
+}
+
+export function isValidAdminToken(store: RemoteStorePayload, token: string): boolean {
+  if (!token) return false;
+  const sessions = store._auth?.sessions || [];
+  const now = Date.now();
+  return sessions.some((s) => s.token === token && s.expiresAt > now);
+}
+
+export function getAdminEmail(store: RemoteStorePayload): string {
+  const fromEnv = (process.env.ADMIN_EMAIL || '').trim();
+  if (fromEnv) return fromEnv.toLowerCase();
+  const fromSettings =
+    store.settings && typeof store.settings.adminEmail === 'string'
+      ? store.settings.adminEmail.trim()
+      : '';
+  return (fromSettings || DEFAULT_ADMIN_EMAIL).toLowerCase();
+}
+
+function getRedisCredentials(): { url: string; token: string } | null {
+  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '';
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '';
+  if (!url || !token) return null;
+  return { url: url.replace(/\/+$/, ''), token };
+}
+
+export function getStorageMode(): 'cloud-redis' | 'unconfigured' {
+  return getRedisCredentials() ? 'cloud-redis' : 'unconfigured';
+}
+
+export async function readRemoteStore(): Promise<RemoteStorePayload> {
+  const creds = getRedisCredentials();
+  if (!creds) {
+    return createEmptyStore();
+  }
+
+  const res = await fetch(`${creds.url}/get/${encodeURIComponent(STORE_KEY)}`, {
+    headers: { Authorization: `Bearer ${creds.token}` },
+  });
+
+  if (!res.ok) {
+    throw new Error(`Storage read failed (${res.status})`);
+  }
+
+  const json = (await res.json()) as { result?: string | null };
+  if (!json.result) {
+    return createEmptyStore();
+  }
+
+  try {
+    const parsed = JSON.parse(json.result) as Partial<RemoteStorePayload>;
+    return {
+      version: 1,
+      updatedAt: parsed.updatedAt || new Date().toISOString(),
+      packages: parsed.packages,
+      heroSlides: parsed.heroSlides,
+      articles: parsed.articles,
+      reviews: parsed.reviews,
+      leads: Array.isArray(parsed.leads) ? parsed.leads : [],
+      analyticsEvents: Array.isArray(parsed.analyticsEvents) ? parsed.analyticsEvents : [],
+      settings: parsed.settings,
+      _auth: {
+        sessions: Array.isArray(parsed._auth?.sessions)
+          ? parsed._auth.sessions.filter((s) => s.expiresAt > Date.now())
+          : [],
+      },
+    };
+  } catch {
+    return createEmptyStore();
+  }
+}
+
+export async function writeRemoteStore(payload: RemoteStorePayload): Promise<void> {
+  const creds = getRedisCredentials();
+  if (!creds) {
+    throw new Error(
+      'External cloud database not configured. Connect Upstash Redis / Vercel KV in Vercel project environment variables.'
+    );
+  }
+
+  const bounded: RemoteStorePayload = {
+    ...payload,
+    updatedAt: new Date().toISOString(),
+    analyticsEvents: (payload.analyticsEvents || []).slice(0, MAX_ANALYTICS_EVENTS),
+    _auth: {
+      sessions: (payload._auth?.sessions || [])
+        .filter((s) => s.expiresAt > Date.now())
+        .slice(-10),
+    },
+  };
+
+  const res = await fetch(`${creds.url}/set/${encodeURIComponent(STORE_KEY)}`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${creds.token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(JSON.stringify(bounded)),
+  });
+
+  if (!res.ok) {
+    throw new Error(`Storage write failed (${res.status})`);
+  }
+}

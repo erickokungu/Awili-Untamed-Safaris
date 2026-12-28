@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Calendar, Clock } from 'lucide-react';
-import { IMAGES, JOURNAL_ARTICLES, JournalArticle } from '../data/safaris';
+import { useSiteData } from '../context/SiteDataContext';
+import { IMAGES, JournalArticle } from '../data/safaris';
 import { SafeImage } from './SafeImage';
 import { WhatsAppIcon } from './SocialIcons';
 
@@ -17,12 +18,13 @@ export function JournalPage({
   onExplorePackages,
   onContact,
 }: JournalPageProps) {
+  const { articles } = useSiteData();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [selectedArticle]);
 
   if (selectedArticle) {
-    const otherArticles = JOURNAL_ARTICLES.filter((a) => a.id !== selectedArticle.id);
+    const otherArticles = articles.filter((a) => a.id !== selectedArticle.id);
 
     return (
       <div className="pt-[70px] bg-[#FAF7F2] min-h-screen">
@@ -324,7 +326,7 @@ export function JournalPage({
       {/* Articles Grid */}
       <section className="px-4 sm:px-6 py-16 md:py-24 max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {JOURNAL_ARTICLES.map((article, idx) => (
+          {articles.map((article, idx) => (
             <article
               key={article.id}
               data-aos="fade-up"

@@ -1,8 +1,16 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, loadEnv} from 'vite';
+import {
+  buildAdminLeadNotificationEmail,
+  buildGuestConfirmationEmail,
+  DEFAULT_ADMIN_EMAIL,
+  LeadEmailPayload,
+  sendResendEmail,
+} from './api/_resend';
 import {JOURNAL_ARTICLES, SAFARI_PACKAGES} from './src/data/safaris';
 
 const SITE_ORIGIN = 'https://www.awiliuntamedsafaris.com';
@@ -432,13 +440,287 @@ function getStaticRoutes(): StaticRouteMeta[] {
   return [...coreRoutes, ...packageRoutes, ...journalRoutes];
 }
 
-export default defineConfig(() => {
+export default defineConfig(({ mode }) => {
   const rootDir = import.meta.dirname;
+  const loadedEnv = loadEnv(mode, rootDir, '');
+  const mergedEnv: Record<string, string | undefined> = { ...process.env, ...loadedEnv };
 
   return {
     plugins: [
       react(),
       tailwindcss(),
+      // Localhost file-backed API mirroring Vercel /api/* endpoints.
+      // Writes strictly to gitignored .awili-local-data/store.json so code pushes never carry or overwrite live data.
+      {
+        name: 'awili-local-api-store',
+        apply: 'serve',
+        configureServer(server) {
+          const dataDir = path.resolve(rootDir, '.awili-local-data');
+          const storePath = path.join(dataDir, 'store.json');
+
+          const readLocalStore = () => {
+            try {
+              if (fs.existsSync(storePath)) {
+                const parsed = JSON.parse(fs.readFileSync(storePath, 'utf-8'));
+                return {
+                  version: 1,
+                  updatedAt: parsed.updatedAt || new Date().toISOString(),
+                  packages: parsed.packages,
+                  heroSlides: parsed.heroSlides,
+                  articles: parsed.articles,
+                  reviews: parsed.reviews,
+                  leads: Array.isArray(parsed.leads) ? parsed.leads : [],
+                  analyticsEvents: Array.isArray(parsed.analyticsEvents)
+                    ? parsed.analyticsEvents
+                    : [],
+                  settings: parsed.settings,
+                  _auth: {
+                    pendingOtp: parsed._auth?.pendingOtp ?? null,
+                    sessions: Array.isArray(parsed._auth?.sessions)
+                      ? parsed._auth.sessions.filter(
+                          (s: { expiresAt: number }) => s.expiresAt > Date.now()
+                        )
+                      : [],
+                  },
+                };
+              }
+            } catch {
+              // fall through to clean empty store
+            }
+            return {
+              version: 1,
+              updatedAt: new Date().toISOString(),
+              leads: [],
+              analyticsEvents: [],
+              _auth: { pendingOtp: null, sessions: [] as { token: string; email: string; expiresAt: number }[] },
+            };
+          };
+
+          const stripAuth = (store: Record<string, unknown>) => {
+            const { _auth: _ignored, ...pub } = store;
+            return pub;
+          };
+
+          const getLocalAdminEmail = (store: ReturnType<typeof readLocalStore>) => {
+            const fromEnv = (mergedEnv.ADMIN_EMAIL || '').trim();
+            if (fromEnv) return fromEnv.toLowerCase();
+            const fromSettings =
+              store.settings && typeof store.settings.adminEmail === 'string'
+                ? store.settings.adminEmail.trim()
+                : '';
+            return (fromSettings || DEFAULT_ADMIN_EMAIL).toLowerCase();
+          };
+
+          const safeEqual = (a: string, b: string) => {
+            const ha = crypto.createHash('sha256').update(a).digest();
+            const hb = crypto.createHash('sha256').update(b).digest();
+            return crypto.timingSafeEqual(ha, hb);
+          };
+
+          const writeLocalStore = (payload: Record<string, unknown>) => {
+            fs.mkdirSync(dataDir, { recursive: true });
+            const bounded = {
+              ...payload,
+              version: 1,
+              updatedAt: new Date().toISOString(),
+              analyticsEvents: Array.isArray(payload.analyticsEvents)
+                ? payload.analyticsEvents.slice(0, 5000)
+                : [],
+            };
+            fs.writeFileSync(storePath, JSON.stringify(bounded, null, 2), 'utf-8');
+            return bounded;
+          };
+
+          const readBody = (req: import('http').IncomingMessage): Promise<Record<string, unknown>> =>
+            new Promise((resolve, reject) => {
+              const chunks: Buffer[] = [];
+              req.on('data', (c) => chunks.push(typeof c === 'string' ? Buffer.from(c) : c));
+              req.on('end', () => {
+                try {
+                  const raw = Buffer.concat(chunks).toString('utf-8');
+                  resolve(raw ? (JSON.parse(raw) as Record<string, unknown>) : {});
+                } catch (err) {
+                  reject(err);
+                }
+              });
+              req.on('error', reject);
+            });
+
+          const sendJson = (res: import('http').ServerResponse, status: number, body: unknown) => {
+            res.statusCode = status;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.setHeader('Cache-Control', 'no-store');
+            res.end(JSON.stringify(body));
+          };
+
+          server.middlewares.use(async (req, res, next) => {
+            const urlPath = (req.url || '').split('?')[0];
+            if (!urlPath.startsWith('/api/')) return next();
+
+            try {
+              if (urlPath === '/api/store' && req.method === 'GET') {
+                return sendJson(res, 200, {
+                  mode: 'local-file',
+                  resendConfigured: Boolean((mergedEnv.RESEND_API_KEY || '').trim()),
+                  store: stripAuth(readLocalStore()),
+                });
+              }
+
+              if (urlPath === '/api/admin/login' && req.method === 'POST') {
+                const body = await readBody(req);
+                const username = String(body.username || '').trim();
+                const password = String(body.password || '');
+
+                const expectedUser = (mergedEnv.ADMIN_USERNAME || '').trim();
+                const expectedPass = (mergedEnv.ADMIN_PASSWORD || '').trim();
+
+                if (!expectedUser || !expectedPass) {
+                  return sendJson(res, 503, {
+                    error:
+                      'Admin credentials are not configured. Set ADMIN_USERNAME and ADMIN_PASSWORD in .env.local (and restart dev server).',
+                  });
+                }
+
+                const userMatch = safeEqual(username.toLowerCase(), expectedUser.toLowerCase());
+                const passMatch = safeEqual(password, expectedPass);
+                if (!userMatch || !passMatch) {
+                  return sendJson(res, 401, {
+                    error: 'Invalid username or password.',
+                  });
+                }
+
+                const current = readLocalStore();
+                const session = {
+                  token: crypto.randomBytes(32).toString('hex'),
+                  email: getLocalAdminEmail(current),
+                  expiresAt: Date.now() + 24 * 60 * 60 * 1000,
+                };
+                current._auth = {
+                  pendingOtp: null,
+                  sessions: [...(current._auth?.sessions || []), session].slice(-10),
+                };
+                writeLocalStore(current);
+
+                return sendJson(res, 200, {
+                  ok: true,
+                  token: session.token,
+                  expiresAt: session.expiresAt,
+                  username,
+                });
+              }
+
+              if (urlPath === '/api/store' && req.method === 'PUT') {
+                const current = readLocalStore();
+                const providedToken = String(req.headers['x-admin-token'] || '');
+                const valid = (current._auth?.sessions || []).some(
+                  (s: { token: string; expiresAt: number }) =>
+                    s.token === providedToken && s.expiresAt > Date.now()
+                );
+                if (!valid) {
+                  return sendJson(res, 401, {
+                    error: 'Unauthorized: please sign in to /awili-admin.',
+                  });
+                }
+                const incoming = await readBody(req);
+                const saved = writeLocalStore({
+                  ...current,
+                  ...incoming,
+                  leads: Array.isArray(incoming.leads) ? incoming.leads : current.leads,
+                  analyticsEvents: Array.isArray(incoming.analyticsEvents)
+                    ? incoming.analyticsEvents
+                    : current.analyticsEvents,
+                  _auth: current._auth,
+                });
+                return sendJson(res, 200, { ok: true, mode: 'local-file', store: stripAuth(saved) });
+              }
+
+              if (urlPath === '/api/analytics' && req.method === 'POST') {
+                const event = await readBody(req);
+                const current = readLocalStore();
+                const enriched = {
+                  ...event,
+                  id: typeof event.id === 'string' ? event.id : `evt-${Date.now().toString(36)}`,
+                  timestamp:
+                    typeof event.timestamp === 'string'
+                      ? event.timestamp
+                      : new Date().toISOString(),
+                };
+                current.analyticsEvents = [enriched, ...current.analyticsEvents];
+                writeLocalStore(current);
+                return sendJson(res, 200, { ok: true, event: enriched });
+              }
+
+              if (urlPath === '/api/leads' && req.method === 'POST') {
+                const lead = await readBody(req);
+                const current = readLocalStore();
+                const adminEmail = getLocalAdminEmail(current);
+                const enriched = {
+                  ...lead,
+                  id: typeof lead.id === 'string' ? lead.id : `lead-${Date.now().toString(36)}`,
+                  createdAt:
+                    typeof lead.createdAt === 'string'
+                      ? lead.createdAt
+                      : new Date().toISOString(),
+                  status: typeof lead.status === 'string' ? lead.status : 'new',
+                };
+                current.leads = [enriched, ...current.leads];
+                writeLocalStore(current);
+
+                const leadPayload = enriched as LeadEmailPayload;
+                const guestEmail =
+                  typeof leadPayload.email === 'string' ? leadPayload.email.trim() : '';
+
+                const adminMsg = buildAdminLeadNotificationEmail(leadPayload);
+                const adminResult = await sendResendEmail(
+                  {
+                    to: adminEmail,
+                    subject: adminMsg.subject,
+                    html: adminMsg.html,
+                    text: adminMsg.text,
+                    replyTo: guestEmail || undefined,
+                  },
+                  mergedEnv
+                );
+
+                let guestResult: { sent: boolean; reason?: string } = {
+                  sent: false,
+                  reason: 'No guest email provided',
+                };
+                if (guestEmail) {
+                  const guestMsg = buildGuestConfirmationEmail(leadPayload);
+                  guestResult = await sendResendEmail(
+                    {
+                      to: guestEmail,
+                      subject: guestMsg.subject,
+                      html: guestMsg.html,
+                      text: guestMsg.text,
+                      replyTo: adminEmail,
+                    },
+                    mergedEnv
+                  );
+                }
+
+                return sendJson(res, 200, {
+                  ok: true,
+                  lead: enriched,
+                  emailStatus: {
+                    adminSent: adminResult.sent,
+                    guestSent: guestResult.sent,
+                    adminReason: adminResult.reason,
+                    guestReason: guestResult.reason,
+                  },
+                });
+              }
+
+              return sendJson(res, 404, { error: 'Not found' });
+            } catch (err) {
+              return sendJson(res, 500, {
+                error: err instanceof Error ? err.message : 'Local API error',
+              });
+            }
+          });
+        },
+      },
       // Copies src/assets into dist/ if present
       {
         name: 'copy-unbundled-src-assets',

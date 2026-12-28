@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { BackToTopButton } from './components/BackToTopButton';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { Footer } from './components/Footer';
 import { HeroSlideshow } from './components/HeroSlideshow';
 import { ActivePage, CountryFilter, Navbar } from './components/Navbar';
@@ -8,7 +9,8 @@ import { SafariAssistantWidget } from './components/SafariAssistantWidget';
 import { WhatsAppIcon } from './components/SocialIcons';
 import { StatsAndFeatured } from './components/StatsAndFeatured';
 import { CurrencyProvider } from './context/CurrencyContext';
-import { JOURNAL_ARTICLES, JournalArticle, SAFARI_PACKAGES, SafariPackage } from './data/safaris';
+import { SiteDataProvider, useSiteData } from './context/SiteDataContext';
+import { JournalArticle, SafariPackage } from './data/safaris';
 import { useScrollReveal } from './hooks/useScrollReveal';
 
 // Lazy-load below-the-fold homepage sections and secondary pages for fast initial FCP/LCP
@@ -47,6 +49,9 @@ const ContactPage = lazy(() =>
 const LegalPage = lazy(() =>
   import('./components/LegalPage').then((m) => ({ default: m.LegalPage }))
 );
+const AdminPage = lazy(() =>
+  import('./components/admin/AdminPage').then((m) => ({ default: m.AdminPage }))
+);
 
 const SITE_ORIGIN = 'https://www.awiliuntamedsafaris.com';
 const VALID_REGIONS: CountryFilter[] = [
@@ -63,11 +68,18 @@ interface ParsedRoute {
   article: JournalArticle | null;
 }
 
-function parsePathname(rawPathname: string): ParsedRoute {
+function parsePathname(
+  rawPathname: string,
+  packages: SafariPackage[],
+  articles: JournalArticle[]
+): ParsedRoute {
   const pathname = rawPathname.replace(/\/+$/, '') || '/';
 
   if (pathname === '/') {
     return { page: 'home', country: 'all', pkg: null, article: null };
+  }
+  if (pathname === '/awili-admin' || pathname.startsWith('/awili-admin/')) {
+    return { page: 'admin', country: 'all', pkg: null, article: null };
   }
   if (pathname === '/book' || pathname === '/booking') {
     return { page: 'book', country: 'all', pkg: null, article: null };
@@ -81,7 +93,7 @@ function parsePathname(rawPathname: string): ParsedRoute {
       return { page: 'packages', country: segment as CountryFilter, pkg: null, article: null };
     }
     const matchedPkg =
-      SAFARI_PACKAGES.find((p) => p.slug === segment || p.id === segment) ?? null;
+      packages.find((p) => p.slug === segment || p.id === segment) ?? null;
     if (matchedPkg) {
       return {
         page: 'package-details',
@@ -98,7 +110,7 @@ function parsePathname(rawPathname: string): ParsedRoute {
   if (pathname.startsWith('/journal/')) {
     const slug = decodeURIComponent(pathname.slice('/journal/'.length));
     const matchedArticle =
-      JOURNAL_ARTICLES.find((a) => a.slug === slug || a.id === slug) ?? null;
+      articles.find((a) => a.slug === slug || a.id === slug) ?? null;
     return { page: 'journal', country: 'all', pkg: null, article: matchedArticle };
   }
   if (pathname === '/about') {
@@ -123,6 +135,7 @@ function buildRoutePath(
   pkg: SafariPackage | null,
   article: JournalArticle | null
 ): string {
+  if (page === 'admin') return '/awili-admin';
   if (page === 'book') return '/book';
   if (page === 'package-details' && pkg) {
     return `/packages/${pkg.slug}`;
@@ -148,19 +161,31 @@ function PageFallback() {
   );
 }
 
-export default function App() {
+function AppContent() {
+  const { packages, articles, trackEvent } = useSiteData();
   const initialRoute = parsePathname(
-    typeof window !== 'undefined' ? window.location.pathname : '/'
+    typeof window !== 'undefined' ? window.location.pathname : '/',
+    packages,
+    articles
   );
 
   const [activePage, setActivePage] = useState<ActivePage>(initialRoute.page);
   const [previousPage, setPreviousPage] = useState<ActivePage>('packages');
   const [selectedCountry, setSelectedCountry] = useState<CountryFilter>(initialRoute.country);
-  const [selectedPackage, setSelectedPackage] = useState<SafariPackage | null>(initialRoute.pkg);
-  const [selectedArticle, setSelectedArticle] = useState<JournalArticle | null>(
-    initialRoute.article
+  const [selectedPackageId, setSelectedPackageId] = useState<string | null>(
+    initialRoute.pkg?.id ?? null
+  );
+  const [selectedArticleId, setSelectedArticleId] = useState<string | null>(
+    initialRoute.article?.id ?? null
   );
   const [bookingPrefill, setBookingPrefill] = useState<TripFinderSelection | null>(null);
+
+  const selectedPackage = selectedPackageId
+    ? packages.find((p) => p.id === selectedPackageId) ?? null
+    : null;
+  const selectedArticle = selectedArticleId
+    ? articles.find((a) => a.id === selectedArticleId) ?? null
+    : null;
 
   useScrollReveal(
     `${activePage}:${selectedCountry}:${selectedPackage?.id ?? ''}:${selectedArticle?.id ?? ''}`
@@ -169,15 +194,15 @@ export default function App() {
   // Handle browser Back / Forward buttons
   useEffect(() => {
     const handlePopState = () => {
-      const next = parsePathname(window.location.pathname);
+      const next = parsePathname(window.location.pathname, packages, articles);
       setActivePage(next.page);
       setSelectedCountry(next.country);
-      setSelectedPackage(next.pkg);
-      setSelectedArticle(next.article);
+      setSelectedPackageId(next.pkg?.id ?? null);
+      setSelectedArticleId(next.article?.id ?? null);
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+  }, [packages, articles]);
 
   // Dynamically update title, meta description, canonical URL, and Open Graph tags per route
   useEffect(() => {
@@ -193,7 +218,10 @@ export default function App() {
     let desc =
       'Private 4x4 Kenya safaris crafted by local Nairobi specialists. Book Maasai Mara Great Migration tours, Nairobi National Park day trips, Amboseli, Lake Nakuru, Samburu, and Diani Beach.';
 
-    if (activePage === 'package-details' && selectedPackage) {
+    if (activePage === 'admin') {
+      title = 'Admin Dashboard | Awili Untamed Safaris';
+      desc = 'Awili Untamed Safaris operations and content management console.';
+    } else if (activePage === 'package-details' && selectedPackage) {
       title = `${selectedPackage.title} ($${selectedPackage.price.toLocaleString()}) | Awili Untamed Safaris`;
       desc = selectedPackage.shortDescription;
     } else if (activePage === 'journal' && selectedArticle) {
@@ -253,11 +281,61 @@ export default function App() {
 
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
+    document
+      .querySelector('meta[name="robots"]')
+      ?.setAttribute(
+        'content',
+        activePage === 'admin' ? 'noindex, nofollow, noarchive' : 'index, follow, max-image-preview:large'
+      );
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', desc);
   }, [activePage, selectedCountry, selectedPackage, selectedArticle]);
+
+  // Record consent-gated page views & package views whenever the storefront route changes
+  useEffect(() => {
+    if (activePage === 'admin') return;
+    const currentPath = buildRoutePath(
+      activePage,
+      selectedCountry,
+      selectedPackage,
+      selectedArticle
+    );
+    const pageLabelMap: Record<ActivePage, string> = {
+      home: 'Home',
+      packages: selectedCountry === 'all' ? 'All Packages' : `Packages: ${selectedCountry}`,
+      'package-details': selectedPackage ? `Package: ${selectedPackage.title}` : 'Package Details',
+      book: 'Booking Page',
+      about: 'About Us',
+      journal: selectedArticle ? `Journal: ${selectedArticle.title}` : 'Safari Journal',
+      contact: 'Contact Us',
+      privacy: 'Privacy Policy',
+      terms: 'Booking Terms',
+      admin: 'Admin',
+    };
+
+    trackEvent({
+      type: 'page_view',
+      path: currentPath,
+      pageName: pageLabelMap[activePage],
+      packageId: selectedPackage?.id,
+      packageTitle: selectedPackage?.title,
+      region: selectedPackage?.filterCountry ?? (selectedCountry !== 'all' ? selectedCountry : undefined),
+    });
+
+    if (activePage === 'package-details' && selectedPackage) {
+      trackEvent({
+        type: 'package_view',
+        path: currentPath,
+        pageName: `Package: ${selectedPackage.title}`,
+        packageId: selectedPackage.id,
+        packageTitle: selectedPackage.title,
+        region: selectedPackage.filterCountry,
+        estimatedTotalUsd: selectedPackage.price,
+      });
+    }
+  }, [activePage, selectedCountry, selectedPackage?.id, selectedArticle?.id, trackEvent]);
 
   const pushUrl = (path: string, hash?: string) => {
     const target = hash ? `${path}${hash}` : path;
@@ -270,15 +348,15 @@ export default function App() {
     if (activePage !== 'package-details') {
       setPreviousPage(activePage);
     }
-    setSelectedPackage(pkg);
-    setSelectedArticle(null);
+    setSelectedPackageId(pkg.id);
+    setSelectedArticleId(null);
     setActivePage('package-details');
     pushUrl(`/packages/${pkg.slug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectArticle = (article: JournalArticle | null) => {
-    setSelectedArticle(article);
+    setSelectedArticleId(article?.id ?? null);
     setActivePage('journal');
     pushUrl(article ? `/journal/${article.slug}` : '/journal');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -295,12 +373,12 @@ export default function App() {
 
     setActivePage(page);
     if (page !== 'package-details') {
-      setSelectedPackage(null);
+      setSelectedPackageId(null);
     }
     if (page !== 'journal') {
-      setSelectedArticle(null);
+      setSelectedArticleId(null);
     } else {
-      setSelectedArticle(null);
+      setSelectedArticleId(null);
     }
     if (country) {
       setSelectedCountry(country);
@@ -332,12 +410,28 @@ export default function App() {
   };
 
   const handleStartBookingWithPrefill = (prefill: TripFinderSelection) => {
+    const matched = prefill.packageId ? packages.find((p) => p.id === prefill.packageId) : null;
+    trackEvent({
+      type: 'booking_start',
+      path: '/book',
+      pageName: 'Booking Started',
+      packageId: matched?.id ?? prefill.packageId,
+      packageTitle: matched?.title ?? 'Custom Kenya Safari Itinerary',
+      region: matched?.filterCountry,
+    });
     setBookingPrefill(prefill);
     handleNavigate('book');
   };
 
+  if (activePage === 'admin') {
+    return (
+      <Suspense fallback={<PageFallback />}>
+        <AdminPage onExitToSite={() => handleNavigate('home')} />
+      </Suspense>
+    );
+  }
+
   return (
-    <CurrencyProvider>
     <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#3D2F1F]">
       <Navbar activePage={activePage} onNavigate={handleNavigate} />
 
@@ -350,7 +444,7 @@ export default function App() {
               onSelectPackage={handleSelectPackage}
             />
             <StatsAndFeatured
-              packages={SAFARI_PACKAGES}
+              packages={packages}
               onSelectPackage={handleSelectPackage}
               onViewAllPackages={() => handleNavigate('packages', 'all')}
               afterStatsSlot={<QuickTripFinder onStartBooking={handleStartBookingWithPrefill} />}
@@ -381,7 +475,7 @@ export default function App() {
         {activePage === 'packages' && (
           <Suspense fallback={<PageFallback />}>
             <PackagesCatalog
-              packages={SAFARI_PACKAGES}
+              packages={packages}
               selectedCountry={selectedCountry}
               onChangeCountry={handleChangeCountry}
               onSelectPackage={handleSelectPackage}
@@ -394,7 +488,7 @@ export default function App() {
           <Suspense fallback={<PageFallback />}>
             <PackageDetailsPage
               pkg={selectedPackage}
-              allPackages={SAFARI_PACKAGES}
+              allPackages={packages}
               onBack={() =>
                 handleNavigate(previousPage === 'package-details' ? 'packages' : previousPage)
               }
@@ -467,12 +561,48 @@ export default function App() {
         href="https://wa.me/254722792069?text=Hi%20Awili%20Untamed%20Safaris%2C%20I%27m%20interested%20in%20booking%20a%20Kenya%20safari"
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() =>
+          trackEvent({
+            type: 'whatsapp_click',
+            pageName: 'Floating WhatsApp Button',
+            label: 'floating_whatsapp_cta',
+          })
+        }
         aria-label="Chat with Awili Untamed Safaris on WhatsApp"
         className="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-[0_8px_28px_rgba(37,211,102,0.45)] ring-2 ring-white/85 flex items-center justify-center hover:scale-105 transition-all"
       >
         <WhatsAppIcon className="w-7 h-7" />
       </a>
+
+      {/* Cookie Consent Banner (gates analytics until visitor consents) */}
+      <CookieConsentBanner
+        onOpenPrivacy={() => handleNavigate('privacy')}
+        onConsentAccepted={() => {
+          const currentPath = buildRoutePath(
+            activePage,
+            selectedCountry,
+            selectedPackage,
+            selectedArticle
+          );
+          trackEvent({
+            type: 'page_view',
+            path: currentPath,
+            pageName: activePage === 'home' ? 'Home' : activePage,
+            packageId: selectedPackage?.id,
+            packageTitle: selectedPackage?.title,
+          });
+        }}
+      />
     </div>
-    </CurrencyProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <SiteDataProvider>
+      <CurrencyProvider>
+        <AppContent />
+      </CurrencyProvider>
+    </SiteDataProvider>
   );
 }

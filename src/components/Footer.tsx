@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
+import { openCookieSettingsModal } from '../utils/cookieConsent';
 import { BrandMark } from './BrandMark';
 import { ActivePage, CountryFilter } from './Navbar';
 import { SOCIAL_HANDLES, SocialPlatformIcon, WhatsAppIcon } from './SocialIcons';
@@ -251,6 +252,13 @@ export function Footer({ onNavigate }: FooterProps) {
             >
               Booking Terms
             </a>
+            <button
+              type="button"
+              onClick={openCookieSettingsModal}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              Cookie Settings
+            </button>
             <span>Licensed Kenya Safari Operator</span>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { useSiteData } from './SiteDataContext';
 
 export type CurrencyCode = 'USD' | 'KES' | 'EUR';
 
@@ -28,6 +29,7 @@ const CurrencyContext = createContext<CurrencyContextValue | null>(null);
 const STORAGE_KEY = 'awili_currency';
 
 export function CurrencyProvider({ children }: { children: ReactNode }) {
+  const { settings } = useSiteData();
   const [currency, setCurrencyState] = useState<CurrencyCode>(() => {
     if (typeof window === 'undefined') return 'USD';
     const saved = window.localStorage.getItem(STORAGE_KEY) as CurrencyCode | null;
@@ -49,7 +51,13 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   const convertFromUsd = (usdAmount: number): number => {
     const cfg = CURRENCIES[currency];
     if (cfg.code === 'USD') return Math.round(usdAmount);
-    const raw = usdAmount * cfg.rateFromUsd;
+    const liveRate =
+      cfg.code === 'KES'
+        ? settings.kesRateFromUsd || cfg.rateFromUsd
+        : cfg.code === 'EUR'
+          ? settings.eurRateFromUsd || cfg.rateFromUsd
+          : cfg.rateFromUsd;
+    const raw = usdAmount * liveRate;
     return Math.round(raw / cfg.roundTo) * cfg.roundTo;
   };
 

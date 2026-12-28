@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, Star, X } from 'lucide-react';
+import { useSiteData } from '../context/SiteDataContext';
 import {
   formatGoogleRelativeTime,
   GOOGLE_BUSINESS_PROFILE,
-  GOOGLE_REVIEWS,
   GoogleReview,
 } from '../data/googleReviews';
 
@@ -108,6 +108,7 @@ function ReviewerAvatar({ review }: { review: GoogleReview }) {
 }
 
 export function GoogleReviewsSection() {
+  const { reviews } = useSiteData();
   const [perPage, setPerPage] = useState(4);
   const [pageIndex, setPageIndex] = useState(0);
   const [activeModalReview, setActiveModalReview] = useState<GoogleReview | null>(null);
@@ -124,7 +125,7 @@ export function GoogleReviewsSection() {
     return () => window.removeEventListener('resize', updatePerPage);
   }, []);
 
-  const totalPages = Math.ceil(GOOGLE_REVIEWS.length / perPage);
+  const totalPages = Math.max(1, Math.ceil(reviews.length / perPage));
 
   useEffect(() => {
     if (pageIndex >= totalPages) {
@@ -144,7 +145,7 @@ export function GoogleReviewsSection() {
   const goPrev = () => setPageIndex((prev) => (prev - 1 + totalPages) % totalPages);
   const goNext = () => setPageIndex((prev) => (prev + 1) % totalPages);
 
-  const visibleReviews = GOOGLE_REVIEWS.slice(
+  const visibleReviews = reviews.slice(
     pageIndex * perPage,
     pageIndex * perPage + perPage
   );

@@ -1,0 +1,69 @@
+import type { IncomingMessage, ServerResponse } from 'http';
+import {
+  getStorageMode,
+  isValidAdminToken,
+  readRemoteStore,
+  RemoteStorePayload,
+  stripPrivateAuth,
+  writeRemoteStore,
+} from './_storage';
+
+async function readJsonBody(req: IncomingMessage): Promise<unknown> {
+  const chunks: Buffer[] = [];
+  for await (const chunk of req) {
+    chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+  }
+  const raw = Buffer.concat(chunks).toString('utf-8');
+  return raw ? JSON.parse(raw) : {};
+}
+
+function sendJson(res: ServerResponse, status: number, body: unknown) {
+  res.statusCode = status;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.end(JSON.stringify(body));
+}
+
+export default async function handler(req: IncomingMessage, res: ServerResponse) {
+  try {
+    const mode = getStorageMode();
+
+    if (req.method === 'GET') {
+      const store = await readRemoteStore();
+      return sendJson(res, 200, { mode, store: stripPrivateAuth(store) });
+    }
+
+    if (req.method === 'PUT') {
+      const current = await readRemoteStore();
+      const providedToken = String(req.headers['x-admin-token'] || '');
+
+      if (!isValidAdminToken(current, providedToken)) {
+        return sendJson(res, 401, {
+          error: 'Unauthorized: please sign in to /awili-admin.',
+        });
+      }
+
+      const incoming = (await readJsonBody(req)) as Partial<RemoteStorePayload>;
+      const next: RemoteStorePayload = {
+        ...current,
+        ...incoming,
+        version: 1,
+        updatedAt: new Date().toISOString(),
+        leads: Array.isArray(incoming.leads) ? incoming.leads : current.leads,
+        analyticsEvents: Array.isArray(incoming.analyticsEvents)
+          ? incoming.analyticsEvents
+          : current.analyticsEvents,
+        _auth: current._auth,
+      };
+
+      await writeRemoteStore(next);
+      return sendJson(res, 200, { ok: true, mode, store: stripPrivateAuth(next) });
+    }
+
+    return sendJson(res, 405, { error: 'Method not allowed' });
+  } catch (err) {
+    return sendJson(res, 500, {
+      error: err instanceof Error ? err.message : 'Internal server error',
+    });
+  }
+}

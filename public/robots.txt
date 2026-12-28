@@ -31,5 +31,8 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /awili-admin
+Disallow: /awili-admin/
+Disallow: /api/
 
 Sitemap: https://www.awiliuntamedsafaris.com/sitemap.xml

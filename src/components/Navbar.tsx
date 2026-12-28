@@ -15,7 +15,8 @@ export type ActivePage =
   | 'journal'
   | 'contact'
   | 'privacy'
-  | 'terms';
+  | 'terms'
+  | 'admin';
 export type CountryFilter = 'all' | KenyaDestinationId;
 
 interface NavbarProps {

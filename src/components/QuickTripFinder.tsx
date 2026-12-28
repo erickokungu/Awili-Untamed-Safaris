@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, Calendar, Compass, Minus, Plus, ShieldCheck, Sparkles, Users } from 'lucide-react';
-import { SAFARI_PACKAGES } from '../data/safaris';
+import { useSiteData } from '../context/SiteDataContext';
 
 export interface TripFinderSelection {
   packageId?: string;
@@ -13,19 +13,8 @@ interface QuickTripFinderProps {
   onStartBooking: (prefill: TripFinderSelection) => void;
 }
 
-const DESTINATION_OPTIONS = [
-  { label: 'Maasai Mara, Naivasha & Amboseli (6 Days)', packageId: 'awili-001' },
-  { label: 'Nairobi National Park Day Safari (1 Day)', packageId: 'awili-nairobi-01' },
-  { label: 'Amboseli & Tsavo Red Elephants (3 Days)', packageId: 'awili-004' },
-  { label: 'Ol Pejeta Conservancy Rhino Sanctuary (2 Days)', packageId: 'awili-ol-pejeta' },
-  { label: 'Watamu & Diani Mombasa Coast Holiday (4 Days)', packageId: 'awili-watamu-diani' },
-  { label: 'Kenya Wildlife, Diani & Watamu Escape (13 Days)', packageId: 'awili-007' },
-  { label: 'Samburu Wild Frontier & Leopards (4 Days)', packageId: 'awili-009' },
-  { label: 'Maasai Mara & Amboseli Honeymoon (5 Days)', packageId: 'awili-honeymoon-01' },
-  { label: 'Custom Kenya Safari Itinerary', packageId: 'custom' },
-];
-
 export function QuickTripFinder({ onStartBooking }: QuickTripFinderProps) {
+  const { packages } = useSiteData();
   const todayStr = useMemo(() => {
     const now = new Date();
     const year = now.getFullYear();
@@ -34,7 +23,7 @@ export function QuickTripFinder({ onStartBooking }: QuickTripFinderProps) {
     return `${year}-${month}-${day}`;
   }, []);
 
-  const [packageId, setPackageId] = useState(SAFARI_PACKAGES[1]?.id || 'awili-001');
+  const [packageId, setPackageId] = useState(packages[1]?.id || packages[0]?.id || 'awili-001');
   const [arrivalDate, setArrivalDate] = useState('');
   const [adults, setAdults] = useState(1);
   const [lodgeTier, setLodgeTier] = useState<'Budget' | 'Mid-range' | 'Luxury'>('Mid-range');
@@ -93,11 +82,12 @@ export function QuickTripFinder({ onStartBooking }: QuickTripFinderProps) {
                 onChange={(e) => setPackageId(e.target.value)}
                 className="w-full px-3.5 py-3 rounded-xl bg-[#FAF7F2] border border-[#8B6F47]/30 text-[#2C3B1F] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
               >
-                {DESTINATION_OPTIONS.map((opt) => (
-                  <option key={opt.packageId} value={opt.packageId}>
-                    {opt.label}
+                {packages.map((pkg) => (
+                  <option key={pkg.id} value={pkg.id}>
+                    {pkg.title} ({pkg.duration})
                   </option>
                 ))}
+                <option value="custom">Custom Kenya Safari Itinerary</option>
               </select>
             </div>
 

@@ -1,6 +1,6 @@
 export const config = {
   matcher: [
-    '/((?!assets/|src/|md/|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|google58bb705fe49f637e\\.html|favicon\\.ico).*)',
+    '/((?!api/|awili-admin|assets/|src/|md/|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|google58bb705fe49f637e\\.html|favicon\\.ico).*)',
   ],
 };
 

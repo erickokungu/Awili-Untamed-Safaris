@@ -1,9 +1,12 @@
 import { FormEvent, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { useSiteData } from '../context/SiteDataContext';
 import { SOCIAL_HANDLES, SocialPlatformIcon, WhatsAppIcon } from './SocialIcons';
 
 export function ContactSection() {
+  const { addLead, settings, trackEvent } = useSiteData();
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [travelDates, setTravelDates] = useState('');
   const [groupSize, setGroupSize] = useState('');
@@ -19,6 +22,7 @@ export function ContactSection() {
 
     const missing: string[] = [];
     if (!name.trim()) missing.push('Full Name');
+    if (!email.trim()) missing.push('Email Address');
     if (!phone.trim()) missing.push('Phone / WhatsApp');
     if (!travelDates.trim()) missing.push('Preferred Travel Dates');
     if (!groupSize) missing.push('Group Size');
@@ -32,6 +36,7 @@ export function ContactSection() {
     const whatsappText = [
       'Hi Awili Untamed Safaris, I would like to submit a safari inquiry:',
       `Full Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
       `Phone / WhatsApp: ${phone.trim()}`,
       `Preferred Travel Dates: ${travelDates.trim()}`,
       `Group Size: ${groupSize}`,
@@ -41,11 +46,32 @@ export function ContactSection() {
       .filter(Boolean)
       .join('\n');
 
-    const waUrl = `https://wa.me/254722792069?text=${encodeURIComponent(whatsappText)}`;
+    const parsedGuests = parseInt(groupSize, 10);
+    addLead({
+      type: 'inquiry',
+      fullName: name.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      packageTitle: interest,
+      arrivalDate: travelDates.trim(),
+      adults: Number.isNaN(parsedGuests) ? 2 : parsedGuests,
+      children: 0,
+      notes: message.trim() || undefined,
+    });
+
+    trackEvent({
+      type: 'inquiry_submit',
+      path: '/contact',
+      pageName: 'Contact Inquiry Submitted',
+      packageTitle: interest,
+    });
+
+    const waUrl = `https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
     window.open(waUrl, '_blank', 'noopener,noreferrer');
 
     setSubmitted(true);
     setName('');
+    setEmail('');
     setPhone('');
     setTravelDates('');
     setGroupSize('');
@@ -223,6 +249,21 @@ export function ContactSection() {
                   className="w-full px-4 py-3 rounded-xl bg-white/8 border border-white/15 text-white placeholder-white/55 text-sm focus:outline-none focus:border-[#D4AF37]/70 focus:ring-2 focus:ring-[#D4AF37]/40 transition-all"
                 />
               </div>
+            </div>
+
+            <div>
+              <label htmlFor="contact-email" className="block text-xs font-semibold text-[#F0E6D2] mb-1.5">
+                Email Address (for instant confirmation) <span className="text-[#D4AF37]">*</span>
+              </label>
+              <input
+                id="contact-email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full px-4 py-3 rounded-xl bg-white/8 border border-white/15 text-white placeholder-white/55 text-sm focus:outline-none focus:border-[#D4AF37]/70 focus:ring-2 focus:ring-[#D4AF37]/40 transition-all"
+              />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

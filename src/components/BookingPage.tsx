@@ -16,10 +16,10 @@ import {
   Users,
 } from 'lucide-react';
 import { useCurrency } from '../context/CurrencyContext';
+import { useSiteData } from '../context/SiteDataContext';
 import {
   getPerPersonRateForGuests,
   IMAGES,
-  SAFARI_PACKAGES,
   SafariPackage,
 } from '../data/safaris';
 import { TripFinderSelection } from './QuickTripFinder';
@@ -39,11 +39,12 @@ const BOOKING_STEPS = [
 
 export function BookingPage({ initialPackageId, initialPrefill }: BookingPageProps) {
   const { formatPrice, currency } = useCurrency();
+  const { packages, settings, addLead, trackEvent } = useSiteData();
   const [step, setStep] = useState<number>(1);
   const [highestStep, setHighestStep] = useState<number>(1);
 
   const [selectedPackageId, setSelectedPackageId] = useState<string>(
-    initialPrefill?.packageId || initialPackageId || SAFARI_PACKAGES[1]?.id || 'custom'
+    initialPrefill?.packageId || initialPackageId || packages[1]?.id || packages[0]?.id || 'custom'
   );
   const todayStr = useMemo(() => {
     const now = new Date();
@@ -74,8 +75,8 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
   const [submitted, setSubmitted] = useState(false);
 
   const activePackage: SafariPackage | null = useMemo(
-    () => SAFARI_PACKAGES.find((p) => p.id === selectedPackageId) ?? null,
-    [selectedPackageId]
+    () => packages.find((p) => p.id === selectedPackageId) ?? null,
+    [packages, selectedPackageId]
   );
 
   const totalGuests = adults + children;
@@ -161,8 +162,36 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
       return;
     }
 
+    addLead({
+      type: 'booking',
+      fullName: fullName.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      countryOfResidence: countryOfResidence.trim() || undefined,
+      packageId: activePackage?.id,
+      packageTitle: activePackage ? activePackage.title : 'Custom Kenya Safari Itinerary',
+      arrivalDate: arrivalDate || 'Flexible',
+      flexibleDates,
+      adults,
+      children,
+      vehicle,
+      lodgeTier,
+      estimatedTotalUsd: estimatedTotal?.total,
+      notes: specialNotes.trim() || undefined,
+    });
+
+    trackEvent({
+      type: 'booking_submit',
+      path: '/book',
+      pageName: 'Booking Submitted (WhatsApp)',
+      packageId: activePackage?.id,
+      packageTitle: activePackage ? activePackage.title : 'Custom Kenya Safari Itinerary',
+      region: activePackage?.filterCountry,
+      estimatedTotalUsd: estimatedTotal?.total,
+    });
+
     const summaryText = buildBookingSummaryText();
-    const waUrl = `https://wa.me/254722792069?text=${encodeURIComponent(summaryText)}`;
+    const waUrl = `https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(summaryText)}`;
     window.open(waUrl, '_blank', 'noopener,noreferrer');
     setSubmitted(true);
   };
@@ -173,11 +202,38 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
       setErrorMsg('Please enter your Full Name and Email Address before sending via email.');
       return;
     }
+    addLead({
+      type: 'booking',
+      fullName: fullName.trim(),
+      email: email.trim(),
+      phone: phone.trim() || 'Email only',
+      countryOfResidence: countryOfResidence.trim() || undefined,
+      packageId: activePackage?.id,
+      packageTitle: activePackage ? activePackage.title : 'Custom Kenya Safari Itinerary',
+      arrivalDate: arrivalDate || 'Flexible',
+      flexibleDates,
+      adults,
+      children,
+      vehicle,
+      lodgeTier,
+      estimatedTotalUsd: estimatedTotal?.total,
+      notes: specialNotes.trim() || undefined,
+    });
+
+    trackEvent({
+      type: 'booking_submit',
+      path: '/book',
+      pageName: 'Booking Submitted (Email)',
+      packageId: activePackage?.id,
+      packageTitle: activePackage ? activePackage.title : 'Custom Kenya Safari Itinerary',
+      region: activePackage?.filterCountry,
+      estimatedTotalUsd: estimatedTotal?.total,
+    });
     const subject = `Kenya Safari Booking Request — ${
       activePackage ? activePackage.title : 'Custom Kenya Itinerary'
     }`;
     const body = buildBookingSummaryText();
-    window.location.href = `mailto:awiliuntamedsafaris@gmail.com?subject=${encodeURIComponent(
+    window.location.href = `mailto:${settings.email}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`;
     setSubmitted(true);
@@ -309,10 +365,23 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
                     <select
                       id="booking-package"
                       value={selectedPackageId}
-                      onChange={(e) => setSelectedPackageId(e.target.value)}
+                      onChange={(e) => {
+                        const nextId = e.target.value;
+                        setSelectedPackageId(nextId);
+                        const chosen = packages.find((p) => p.id === nextId);
+                        trackEvent({
+                          type: 'booking_package_select',
+                          path: '/book',
+                          pageName: 'Booking Package Selected',
+                          packageId: chosen?.id ?? nextId,
+                          packageTitle: chosen?.title ?? 'Custom Kenya Safari Itinerary',
+                          region: chosen?.filterCountry,
+                          estimatedTotalUsd: chosen?.price,
+                        });
+                      }}
                       className="w-full px-4 py-3.5 rounded-xl bg-[#FAF7F2] border border-[#8B6F47]/35 text-[#2C3B1F] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
                     >
-                      {SAFARI_PACKAGES.map((pkg) => (
+                      {packages.map((pkg) => (
                         <option key={pkg.id} value={pkg.id}>
                           {pkg.title} ({pkg.duration} · From {formatPrice(pkg.price)} pp)
                         </option>

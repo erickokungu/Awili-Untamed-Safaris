@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useCurrency } from '../context/CurrencyContext';
-import { HERO_SLIDES, SAFARI_PACKAGES, SafariPackage } from '../data/safaris';
+import { useSiteData } from '../context/SiteDataContext';
+import { SafariPackage } from '../data/safaris';
 import { SafeImage } from './SafeImage';
 
 interface HeroSlideshowProps {
@@ -26,35 +27,41 @@ export function HeroSlideshow({
   onSelectPackage,
 }: HeroSlideshowProps) {
   const { formatPrice } = useCurrency();
+  const { heroSlides, packages } = useSiteData();
   const [current, setCurrent] = useState(0);
+  const safeCurrent = heroSlides.length > 0 ? current % heroSlides.length : 0;
   const featuredList = HERO_FEATURED_IDS.map((id) =>
-    SAFARI_PACKAGES.find((p) => p.id === id)
+    packages.find((p) => p.id === id)
   ).filter((p): p is SafariPackage => Boolean(p));
-  const activeFeatured = featuredList[current % featuredList.length] ?? SAFARI_PACKAGES[0];
-  const activeFeaturedNumber = String((current % featuredList.length) + 1).padStart(2, '0');
+  const fallbackFeatured = packages.filter((p) => p.isFeatured);
+  const activeList = featuredList.length > 0 ? featuredList : fallbackFeatured.length > 0 ? fallbackFeatured : packages;
+  const activeFeatured = activeList[safeCurrent % Math.max(1, activeList.length)] ?? packages[0];
+  const activeFeaturedNumber = String((safeCurrent % Math.max(1, activeList.length)) + 1).padStart(2, '0');
   const [mountedSlides, setMountedSlides] = useState<Set<number>>(() => new Set([0]));
   const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
+    if (heroSlides.length <= 1) return;
     const timer = window.setInterval(() => {
-      setCurrent((prev) => (prev + 1) % HERO_SLIDES.length);
+      setCurrent((prev) => (prev + 1) % heroSlides.length);
     }, 4500);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [heroSlides.length]);
 
   // Only mount current slide and preload next slide after initial paint so LCP isn't competing with 9 other images
   useEffect(() => {
+    if (heroSlides.length === 0) return;
     setMountedSlides((prev) => {
-      const nextIdx = (current + 1) % HERO_SLIDES.length;
-      if (prev.has(current) && prev.has(nextIdx)) return prev;
+      const nextIdx = (safeCurrent + 1) % heroSlides.length;
+      if (prev.has(safeCurrent) && prev.has(nextIdx)) return prev;
       const updated = new Set(prev);
-      updated.add(current);
-      if (current > 0) {
+      updated.add(safeCurrent);
+      if (safeCurrent > 0) {
         updated.add(nextIdx);
       }
       return updated;
     });
-  }, [current]);
+  }, [safeCurrent, heroSlides.length]);
 
   useEffect(() => {
     const preloadNext = window.setTimeout(() => {
@@ -69,11 +76,13 @@ export function HeroSlideshow({
   }, []);
 
   const goPrev = () => {
-    setCurrent((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+    if (heroSlides.length === 0) return;
+    setCurrent((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
   };
 
   const goNext = () => {
-    setCurrent((prev) => (prev + 1) % HERO_SLIDES.length);
+    if (heroSlides.length === 0) return;
+    setCurrent((prev) => (prev + 1) % heroSlides.length);
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -99,9 +108,9 @@ export function HeroSlideshow({
     >
       {/* Ken Burns Slideshow */}
       <div className="absolute inset-0">
-        {HERO_SLIDES.map((slide, index) => {
+        {heroSlides.map((slide, index) => {
           if (!mountedSlides.has(index)) return null;
-          const isActive = index === current;
+          const isActive = index === safeCurrent;
           return (
             <div
               key={slide.id}
@@ -216,7 +225,7 @@ export function HeroSlideshow({
             </h1>
 
             <p
-              className="hero-fade-up text-white/95 text-sm sm:text-lg leading-relaxed max-w-xl mb-6 sm:mb-9"
+              className="hero-fade-up text-white text-sm sm:text-lg leading-relaxed max-w-xl mb-6 sm:mb-9"
               style={{
                 marginLeft: 'clamp(0rem, 6vw, 6.5rem)',
                 textShadow: '0 2px 14px rgba(0,0,0,0.85), 0 1px 4px rgba(0,0,0,0.95)',
@@ -320,18 +329,18 @@ export function HeroSlideshow({
       {/* Bottom Slide Indicators + Scroll Indicator */}
       <div className="absolute bottom-6 left-0 right-0 z-20 max-w-7xl mx-auto px-6 sm:px-10 flex items-center justify-between">
         <div className="flex items-center gap-0.5 sm:gap-1" role="group" aria-label="Hero slide navigation">
-          {HERO_SLIDES.map((slide, idx) => (
+          {heroSlides.map((slide, idx) => (
             <button
               key={slide.id}
               type="button"
-              aria-current={idx === current ? 'true' : undefined}
+              aria-current={idx === safeCurrent ? 'true' : undefined}
               aria-label={`Slide ${idx + 1}: ${slide.location}`}
               onClick={() => setCurrent(idx)}
               className="py-3 px-1.5 min-w-[24px] min-h-[24px] flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4AF37] rounded"
             >
               <span
                 className={`block h-1.5 rounded-full transition-all ${
-                  idx === current
+                  idx === safeCurrent
                     ? 'w-9 bg-[#D4AF37]'
                     : 'w-2.5 bg-white/45 hover:bg-white/75'
                 }`}
@@ -347,7 +356,7 @@ export function HeroSlideshow({
           }}
           className="hidden md:inline-flex items-center gap-3 text-[11px] tracking-[0.22em] uppercase text-[#F0E6D2]/90 hover:text-[#F2D49B] transition-colors cursor-pointer py-2 px-1"
         >
-          <span>{HERO_SLIDES[current].location}</span>
+          <span>{heroSlides[safeCurrent]?.location ?? 'Kenya'}</span>
           <span aria-hidden="true">·</span>
           <span>Explore Safaris</span>
         </button>
