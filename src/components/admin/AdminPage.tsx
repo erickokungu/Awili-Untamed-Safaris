@@ -1,10 +1,11 @@
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   BarChart3,
   BookOpen,
   CheckCircle2,
   Compass,
+  Download,
   Eye,
   EyeOff,
   Image as ImageIcon,
@@ -14,7 +15,9 @@ import {
   LogOut,
   Menu,
   Settings,
+  Share,
   ShieldCheck,
+  Smartphone,
   Star,
   User,
   X,
@@ -45,6 +48,11 @@ type AdminSection =
   | 'reviews'
   | 'settings';
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
+
 export function AdminPage({ onExitToSite }: AdminPageProps) {
   const {
     packages,
@@ -70,6 +78,67 @@ export function AdminPage({ onExitToSite }: AdminPageProps) {
   const [activeSection, setActiveSection] = useState<AdminSection>('overview');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [deferredInstallPrompt, setDeferredInstallPrompt] =
+    useState<BeforeInstallPromptEvent | null>(null);
+  const [isInstalledApp, setIsInstalledApp] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    const nav = window.navigator as Navigator & { standalone?: boolean };
+    return (
+      window.matchMedia?.('(display-mode: standalone)').matches || Boolean(nav.standalone)
+    );
+  });
+  const [showInstallModal, setShowInstallModal] = useState(false);
+
+  // Register Admin PWA manifest & service worker and listen for native install prompt
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    // Ensure manifest link is present even when navigating client-side
+    let manifestLink = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
+    if (!manifestLink) {
+      manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      document.head.appendChild(manifestLink);
+    }
+    manifestLink.href = '/manifest-admin.json';
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {
+        // ignore SW registration errors in private browsing
+      });
+    }
+
+    const onBeforeInstallPrompt = (e: Event) => {
+      e.preventDefault();
+      setDeferredInstallPrompt(e as BeforeInstallPromptEvent);
+    };
+    const onAppInstalled = () => {
+      setIsInstalledApp(true);
+      setDeferredInstallPrompt(null);
+      setShowInstallModal(false);
+    };
+
+    window.addEventListener('beforeinstallprompt', onBeforeInstallPrompt);
+    window.addEventListener('appinstalled', onAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstallPrompt);
+      window.removeEventListener('appinstalled', onAppInstalled);
+    };
+  }, []);
+
+  const handleGetAppClick = async () => {
+    if (deferredInstallPrompt) {
+      await deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice.outcome === 'accepted') {
+        setIsInstalledApp(true);
+        notify('Installing Awili Admin App...');
+      }
+      setDeferredInstallPrompt(null);
+      return;
+    }
+    setShowInstallModal(true);
+  };
 
   const notify = (msg: string) => {
     setToast(msg);
@@ -338,6 +407,16 @@ export function AdminPage({ onExitToSite }: AdminPageProps) {
         </nav>
 
         <div className="p-3 border-t border-white/10 space-y-1.5">
+          {!isInstalledApp && (
+            <button
+              type="button"
+              onClick={() => void handleGetAppClick()}
+              className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#D2691E] to-[#B85414] hover:from-[#B85414] hover:to-[#9A430D] text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
+            >
+              <Download className="w-4 h-4" />
+              <span>Get Mobile App</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={onExitToSite}
@@ -377,8 +456,8 @@ export function AdminPage({ onExitToSite }: AdminPageProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <span className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               {storageMode === 'local-file'
                 ? 'Local Data Store (Gitignored)'
@@ -386,6 +465,21 @@ export function AdminPage({ onExitToSite }: AdminPageProps) {
                   ? 'Cloud DB Synced'
                   : 'Live Sync Active'}
             </span>
+            {isInstalledApp ? (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2C3B1F]/10 text-[#2C3B1F] text-xs font-bold">
+                <Smartphone className="w-3.5 h-3.5 text-[#D2691E]" />
+                <span>App Mode</span>
+              </span>
+            ) : (
+              <button
+                type="button"
+                onClick={() => void handleGetAppClick()}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#B85414] to-[#9A430D] hover:from-[#9A430D] hover:to-[#7F3609] text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Get App</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={onExitToSite}
@@ -547,6 +641,70 @@ export function AdminPage({ onExitToSite }: AdminPageProps) {
           {activeSection === 'settings' && <AdminSettingsTab onNotify={notify} />}
         </main>
       </div>
+
+      {/* Install Mobile App Guide Modal (iOS Safari / Manual Add to Home Screen) */}
+      {showInstallModal && (
+        <div
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setShowInstallModal(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-3xl w-full max-w-md overflow-hidden shadow-2xl border border-black/10"
+          >
+            <div className="px-6 py-4 bg-[#182016] text-white flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <Smartphone className="w-5 h-5 text-[#D4AF37]" />
+                <h2 className="text-base font-bold">Install Awili Admin Mobile App</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowInstallModal(false)}
+                className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-6 space-y-4 text-sm text-[#3D2F1F]">
+              <p className="text-xs text-[#6B4E2A] leading-relaxed">
+                Install <strong>Awili Admin</strong> directly onto your phone&apos;s home screen for
+                instant full-screen access to bookings, leads, and analytics — just like a native app.
+              </p>
+
+              <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-black/8 space-y-2">
+                <div className="text-xs font-extrabold uppercase tracking-wider text-[#9A430D]">
+                  Android (Chrome / Edge)
+                </div>
+                <ol className="text-xs space-y-1.5 list-decimal list-inside text-[#2C3B1F]">
+                  <li>Tap the <strong>⋮ Menu</strong> icon in the top-right corner of Chrome.</li>
+                  <li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+                  <li>Tap <strong>Install</strong> to add <strong>Awili Admin</strong> to your phone.</li>
+                </ol>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-black/8 space-y-2">
+                <div className="text-xs font-extrabold uppercase tracking-wider text-[#9A430D] flex items-center gap-1.5">
+                  <Share className="w-3.5 h-3.5" />
+                  <span>iPhone / iPad (Safari)</span>
+                </div>
+                <ol className="text-xs space-y-1.5 list-decimal list-inside text-[#2C3B1F]">
+                  <li>Tap the <strong>Share</strong> icon at the bottom of Safari.</li>
+                  <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+                  <li>Tap <strong>Add</strong> in the top-right corner.</li>
+                </ol>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowInstallModal(false)}
+                className="w-full py-2.5 rounded-xl bg-[#2C3B1F] hover:bg-[#1E2A15] text-white text-xs font-bold cursor-pointer"
+              >
+                Got It
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Live Toast Notification */}
       {toast && (

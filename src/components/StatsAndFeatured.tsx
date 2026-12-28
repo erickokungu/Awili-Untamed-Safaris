@@ -6,6 +6,7 @@ import { SafariPackageCard } from './SafariPackageCard';
 interface StatsAndFeaturedProps {
   packages: SafariPackage[];
   onSelectPackage: (pkg: SafariPackage) => void;
+  onBookPackage?: (pkg: SafariPackage) => void;
   onViewAllPackages: () => void;
   afterStatsSlot?: ReactNode;
 }
@@ -45,6 +46,7 @@ function formatStatValue(stat: StatItem, current: number): string {
 export function StatsAndFeatured({
   packages,
   onSelectPackage,
+  onBookPackage,
   onViewAllPackages,
   afterStatsSlot,
 }: StatsAndFeaturedProps) {
@@ -202,6 +204,7 @@ export function StatsAndFeatured({
                   pkg={pkg}
                   variant="grid"
                   onSelectPackage={onSelectPackage}
+                  onBookPackage={onBookPackage}
                 />
               </div>
             ))}

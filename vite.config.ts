@@ -937,6 +937,10 @@ export default defineConfig(({ mode }) => {
               '<meta name="robots" content="noindex, nofollow, noarchive" />'
             )
             .replace(
+              '</head>',
+              '    <link rel="manifest" href="/manifest-admin.json" />\n    <link rel="apple-touch-icon" href="/assets/awili-logo.png" />\n    <meta name="apple-mobile-web-app-capable" content="yes" />\n    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />\n    <meta name="apple-mobile-web-app-title" content="Awili Admin" />\n  </head>'
+            )
+            .replace(
               /<div id="root">[\s\S]*?(?=\s*<\/body>)/,
               '<div id="root"><div style="min-height:100vh;background:#182016;"></div></div>'
             );

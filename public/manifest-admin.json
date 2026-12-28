@@ -1,0 +1,26 @@
+{
+  "id": "/awili-admin",
+  "name": "Awili Untamed Admin",
+  "short_name": "Awili Admin",
+  "description": "Awili Untamed Safaris mobile operations console for live bookings, leads, packages, and traffic analytics.",
+  "start_url": "/awili-admin",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#182016",
+  "theme_color": "#182016",
+  "icons": [
+    {
+      "src": "/assets/awili-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/awili-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -360,23 +360,23 @@ export function PackageDetailsPage({
 
               {/* Primary Booking Actions */}
               <div className="space-y-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => onCustomizeAndBook(pkg, selectedGuests)}
+                  className="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#B85414] to-[#9A430D] hover:from-[#9A430D] hover:to-[#7F3609] shadow-[0_6px_20px_rgba(184,84,20,0.3)] transition-all cursor-pointer"
+                >
+                  Book Now ({activeTier.label})
+                </button>
+
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-sm text-white bg-[#15803D] hover:bg-[#166534] shadow-[0_6px_20px_rgba(21,128,61,0.3)] transition-all cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-bold text-sm text-[#15803D] bg-[#15803D]/8 hover:bg-[#15803D] hover:text-white border border-[#15803D]/25 transition-all cursor-pointer"
                 >
-                  <WhatsAppIcon className="w-5 h-5" />
-                  <span>Book {activeTier.label} via WhatsApp</span>
+                  <WhatsAppIcon className="w-4 h-4" />
+                  <span>Ask on WhatsApp</span>
                 </a>
-
-                <button
-                  type="button"
-                  onClick={() => onCustomizeAndBook(pkg, selectedGuests)}
-                  className="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#B85414] to-[#9A430D] hover:from-[#9A430D] hover:to-[#7F3609] shadow-[0_4px_16px_rgba(184,84,20,0.26)] transition-all cursor-pointer"
-                >
-                  Customize &amp; Book
-                </button>
               </div>
 
               {/* Reassurance Notes */}

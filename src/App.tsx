@@ -446,6 +446,13 @@ function AppContent() {
             <StatsAndFeatured
               packages={packages}
               onSelectPackage={handleSelectPackage}
+              onBookPackage={(pkg) =>
+                handleStartBookingWithPrefill({
+                  packageId: pkg.id,
+                  adults: 2,
+                  lodgeTier: pkg.type,
+                })
+              }
               onViewAllPackages={() => handleNavigate('packages', 'all')}
               afterStatsSlot={<QuickTripFinder onStartBooking={handleStartBookingWithPrefill} />}
             />
@@ -479,6 +486,13 @@ function AppContent() {
               selectedCountry={selectedCountry}
               onChangeCountry={handleChangeCountry}
               onSelectPackage={handleSelectPackage}
+              onBookPackage={(pkg) =>
+                handleStartBookingWithPrefill({
+                  packageId: pkg.id,
+                  adults: 2,
+                  lodgeTier: pkg.type,
+                })
+              }
             />
             <ContactSection />
           </Suspense>

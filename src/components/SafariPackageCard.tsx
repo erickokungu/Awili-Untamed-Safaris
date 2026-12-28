@@ -8,12 +8,14 @@ interface SafariPackageCardProps {
   pkg: SafariPackage;
   variant?: 'grid' | 'list';
   onSelectPackage: (pkg: SafariPackage) => void;
+  onBookPackage?: (pkg: SafariPackage) => void;
 }
 
 export function SafariPackageCard({
   pkg,
   variant = 'grid',
   onSelectPackage,
+  onBookPackage,
 }: SafariPackageCardProps) {
   const { formatPrice, currency } = useCurrency();
   const isList = variant === 'list';
@@ -302,14 +304,24 @@ export function SafariPackageCard({
             >
               Details
             </button>
-            <a
-              href={directWhatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold rounded-xl text-white bg-gradient-to-r from-[#B85414] to-[#9A430D] hover:from-[#9A430D] hover:to-[#7F3609] shadow-sm hover:shadow-md transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
-            >
-              Book Now
-            </a>
+            {onBookPackage ? (
+              <button
+                type="button"
+                onClick={() => onBookPackage(pkg)}
+                className="flex-1 inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold rounded-xl text-white bg-gradient-to-r from-[#B85414] to-[#9A430D] hover:from-[#9A430D] hover:to-[#7F3609] shadow-sm hover:shadow-md transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
+              >
+                Book Now
+              </button>
+            ) : (
+              <a
+                href={directWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold rounded-xl text-white bg-gradient-to-r from-[#B85414] to-[#9A430D] hover:from-[#9A430D] hover:to-[#7F3609] shadow-sm hover:shadow-md transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
+              >
+                Book Now
+              </a>
+            )}
           </div>
         </div>
       </div>
