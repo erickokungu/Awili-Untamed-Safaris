@@ -149,8 +149,7 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
       .join('\n');
   };
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
+  const handleWhatsAppBooking = async () => {
     setErrorMsg('');
     setSubmitted(false);
     setSubmittedEmailMsg('');
@@ -207,7 +206,8 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
     setSubmitted(true);
   };
 
-  const handleEmailBooking = async () => {
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
     setErrorMsg('');
     setSubmitted(false);
     setSubmittedEmailMsg('');
@@ -245,7 +245,7 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
     if (!result.ok) {
       setErrorMsg(
         result.error ||
-          'We could not send your booking email right now. Please try again or use WhatsApp.'
+          'We could not submit your booking right now. Please try again or use WhatsApp.'
       );
       return;
     }
@@ -253,7 +253,7 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
     trackEvent({
       type: 'booking_submit',
       path: '/book',
-      pageName: 'Booking Submitted (Email)',
+      pageName: 'Booking Submitted (Direct)',
       packageId: activePackage?.id,
       packageTitle: activePackage ? activePackage.title : 'Custom Kenya Safari Itinerary',
       region: activePackage?.filterCountry,
@@ -805,24 +805,24 @@ export function BookingPage({ initialPackageId, initialPrefill }: BookingPagePro
                 ) : (
                   <div className="flex flex-col sm:flex-row gap-3 flex-1 sm:justify-end">
                     <button
-                      type="button"
-                      disabled={submitting !== 'idle'}
-                      onClick={() => void handleEmailBooking()}
-                      className="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl font-bold text-sm text-[#2C3B1F] bg-[#FAF7F2] hover:bg-[#F0E6D2] disabled:opacity-60 border border-[#8B6F47]/35 transition-all cursor-pointer"
-                    >
-                      <Mail className="w-4 h-4" />
-                      <span>{submitting === 'email' ? 'Sending Email...' : 'Submit Booking via Email'}</span>
-                    </button>
-                    <button
                       type="submit"
                       disabled={submitting !== 'idle'}
-                      className="inline-flex items-center justify-center gap-2.5 py-3.5 px-7 rounded-xl font-bold text-sm sm:text-base text-white bg-[#15803D] hover:bg-[#166534] disabled:opacity-60 shadow-[0_6px_22px_rgba(21,128,61,0.3)] transition-all cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 py-3.5 px-7 rounded-xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-[#B85414] to-[#9A430D] hover:from-[#9A430D] hover:to-[#7F3609] disabled:opacity-60 shadow-[0_6px_20px_rgba(184,84,20,0.3)] transition-all cursor-pointer"
+                    >
+                      <CheckCircle2 className="w-4 h-4" />
+                      <span>{submitting === 'email' ? 'Submitting...' : 'Submit Booking'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={submitting !== 'idle'}
+                      onClick={() => void handleWhatsAppBooking()}
+                      className="inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base text-white bg-[#15803D] hover:bg-[#166534] disabled:opacity-60 shadow-[0_6px_22px_rgba(21,128,61,0.3)] transition-all cursor-pointer"
                     >
                       <WhatsAppIcon className="w-5 h-5" />
                       <span>
                         {submitting === 'whatsapp'
                           ? 'Saving Booking...'
-                          : 'Confirm Booking via WhatsApp'}
+                          : 'Confirm via WhatsApp'}
                       </span>
                     </button>
                   </div>

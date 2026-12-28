@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { ArrowUpRight, CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Clock, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext';
 import { SOCIAL_HANDLES, SocialPlatformIcon, WhatsAppIcon } from './SocialIcons';
 
@@ -12,13 +12,15 @@ export function ContactSection() {
   const [groupSize, setGroupSize] = useState('');
   const [interest, setInterest] = useState('');
   const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState<'idle' | 'direct' | 'whatsapp'>('idle');
   const [submitted, setSubmitted] = useState(false);
+  const [submittedMessage, setSubmittedMessage] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
+  const submitInquiry = async (channel: 'direct' | 'whatsapp') => {
     setErrorMsg('');
     setSubmitted(false);
+    setSubmittedMessage('');
 
     const missing: string[] = [];
     if (!name.trim()) missing.push('Full Name');
@@ -33,10 +35,11 @@ export function ContactSection() {
       return;
     }
 
+    const guestEmail = email.trim();
     const whatsappText = [
       'Hi Awili Untamed Safaris, I would like to submit a safari inquiry:',
       `Full Name: ${name.trim()}`,
-      `Email: ${email.trim()}`,
+      `Email: ${guestEmail}`,
       `Phone / WhatsApp: ${phone.trim()}`,
       `Preferred Travel Dates: ${travelDates.trim()}`,
       `Group Size: ${groupSize}`,
@@ -46,11 +49,12 @@ export function ContactSection() {
       .filter(Boolean)
       .join('\n');
 
+    setSubmitting(channel);
     const parsedGuests = parseInt(groupSize, 10);
-    await submitLead({
+    const result = await submitLead({
       type: 'inquiry',
       fullName: name.trim(),
-      email: email.trim(),
+      email: guestEmail,
       phone: phone.trim(),
       packageTitle: interest,
       arrivalDate: travelDates.trim(),
@@ -58,16 +62,37 @@ export function ContactSection() {
       children: 0,
       notes: message.trim() || undefined,
     });
+    setSubmitting('idle');
+
+    if (channel === 'direct' && !result.ok) {
+      setErrorMsg(
+        result.error || 'We could not send your inquiry right now. Please try again or use WhatsApp.'
+      );
+      return;
+    }
 
     trackEvent({
       type: 'inquiry_submit',
       path: '/contact',
-      pageName: 'Contact Inquiry Submitted',
+      pageName: channel === 'whatsapp' ? 'Contact Inquiry (WhatsApp)' : 'Contact Inquiry (Direct)',
       packageTitle: interest,
     });
 
-    const waUrl = `https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    if (channel === 'whatsapp') {
+      const waUrl = `https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      setSubmittedMessage(
+        result.emailStatus?.guestSent
+          ? `Asante! Your inquiry has been sent (confirmation emailed to ${guestEmail}) and WhatsApp has opened for instant chat.`
+          : 'Asante! Your inquiry has been saved and WhatsApp has opened with your safari details.'
+      );
+    } else {
+      setSubmittedMessage(
+        result.emailStatus?.guestSent
+          ? `Asante! Your safari inquiry has been received and a confirmation email has been sent to ${guestEmail}. Our Nairobi team will reply within 24 hours.`
+          : 'Asante! Your safari inquiry has been received by our Nairobi team. We will reply within 24 hours.'
+      );
+    }
 
     setSubmitted(true);
     setName('');
@@ -77,6 +102,11 @@ export function ContactSection() {
     setGroupSize('');
     setInterest('');
     setMessage('');
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    void submitInquiry('direct');
   };
 
   return (
@@ -216,7 +246,7 @@ export function ContactSection() {
                 Plan Your Custom Safari
               </h3>
               <p className="text-xs text-[#F0E6D2]/75 mt-1">
-                Fill in your trip details below to send your inquiry directly to our Nairobi team on WhatsApp.
+                Fill in your trip details below to send your inquiry directly or chat with our Nairobi team on WhatsApp.
               </p>
             </div>
 
@@ -345,22 +375,29 @@ export function ContactSection() {
             )}
 
             {submitted && (
-              <div className="p-4 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-100 text-sm flex items-center justify-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-emerald-300 shrink-0" />
-                <span>
-                  Asante! WhatsApp has opened with your safari inquiry details. Send the message
-                  there and our Nairobi specialists will reply shortly.
-                </span>
+              <div className="p-4 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-100 text-sm flex items-start gap-2.5">
+                <CheckCircle2 className="w-5 h-5 text-emerald-300 shrink-0 mt-0.5" />
+                <span>{submittedMessage}</span>
               </div>
             )}
 
-            <div className="pt-1">
+            <div className="pt-1 flex flex-col sm:flex-row gap-3">
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-xl font-bold text-base text-white bg-[#15803D] hover:bg-[#166534] shadow-[0_6px_22px_rgba(21,128,61,0.35)] transition-all cursor-pointer"
+                disabled={submitting !== 'idle'}
+                className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-[#D2691E] to-[#B85414] hover:from-[#B85414] hover:to-[#9A430D] disabled:opacity-60 shadow-[0_6px_22px_rgba(210,105,30,0.32)] transition-all cursor-pointer"
+              >
+                <Send className="w-4 h-4" />
+                <span>{submitting === 'direct' ? 'Sending...' : 'Send Inquiry'}</span>
+              </button>
+              <button
+                type="button"
+                disabled={submitting !== 'idle'}
+                onClick={() => void submitInquiry('whatsapp')}
+                className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base text-white bg-[#15803D] hover:bg-[#166534] disabled:opacity-60 shadow-[0_6px_22px_rgba(21,128,61,0.35)] transition-all cursor-pointer"
               >
                 <WhatsAppIcon className="w-5 h-5" />
-                <span>Send Safari Inquiry via WhatsApp</span>
+                <span>{submitting === 'whatsapp' ? 'Opening...' : 'Send via WhatsApp'}</span>
               </button>
             </div>
           </form>
