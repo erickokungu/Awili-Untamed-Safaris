@@ -147,16 +147,30 @@ export function getAdminEmail(store: RemoteStorePayload): string {
 }
 
 function getRedisCredentials(): { url: string; token: string } | null {
-  const url =
+  let url =
     process.env.UPSTASH_REDIS_REST_URL ||
     process.env.KV_REST_API_URL ||
     process.env.REDIS_REST_URL ||
     '';
-  const token =
+  let token =
     process.env.UPSTASH_REDIS_REST_TOKEN ||
     process.env.KV_REST_API_TOKEN ||
     process.env.REDIS_REST_TOKEN ||
     '';
+
+  // Also auto-detect prefixed Vercel Marketplace Upstash/KV variables (e.g. AWILI_KV_REST_API_URL)
+  if (!url || !token) {
+    for (const [key, val] of Object.entries(process.env)) {
+      if (!val) continue;
+      if (!url && (key.endsWith('_REST_API_URL') || key.endsWith('_REDIS_REST_URL'))) {
+        url = val;
+      }
+      if (!token && (key.endsWith('_REST_API_TOKEN') || key.endsWith('_REDIS_REST_TOKEN'))) {
+        token = val;
+      }
+    }
+  }
+
   if (!url || !token) return null;
   return { url: url.replace(/\/+$/, ''), token };
 }
