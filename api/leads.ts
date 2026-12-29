@@ -6,7 +6,7 @@ import {
   ResendSendResult,
   sendResendEmail,
 } from './_resend.js';
-import { getAdminEmail, getStorageMode, readRemoteStore, writeRemoteStore } from './_storage.js';
+import { appendLead, getAdminEmail, getStorageMode, readCmsState } from './_storage.js';
 
 async function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
   const chunks: Buffer[] = [];
@@ -38,15 +38,14 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       status: typeof lead.status === 'string' ? lead.status : 'new',
     };
 
-    const store = await readRemoteStore();
-    const adminEmail = getAdminEmail(store);
-
+    // Atomic LPUSH onto awili:prod:leads:v1 — zero race conditions with analytics or CMS writes!
     if (getStorageMode() === 'cloud-redis') {
-      store.leads = [enriched, ...store.leads];
-      await writeRemoteStore(store);
+      await appendLead(enriched);
     }
 
-    // Fire automated Resend emails (Guest confirmation + Admin alert to erickokungu90@gmail.com)
+    const cms = await readCmsState();
+    const adminEmail = getAdminEmail(cms);
+
     const leadPayload = enriched as LeadEmailPayload;
     const guestEmail = typeof leadPayload.email === 'string' ? leadPayload.email.trim() : '';
 
@@ -67,7 +66,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         subject: guestMsg.subject,
         html: guestMsg.html,
         text: guestMsg.text,
-        replyTo: 'awiliuntamedsafaris@gmail.com',
+        replyTo: adminEmail,
       });
     }
 

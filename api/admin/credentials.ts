@@ -4,9 +4,9 @@ import {
   createSessionRecord,
   getStorageMode,
   isValidAdminToken,
-  readRemoteStore,
+  readAuthState,
   verifyAdminCredentials,
-  writeRemoteStore,
+  writeAuthState,
 } from '../_storage.js';
 
 async function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
@@ -31,10 +31,10 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   }
 
   try {
-    const store = await readRemoteStore();
+    const auth = await readAuthState();
     const providedToken = String(req.headers['x-admin-token'] || '');
 
-    if (!isValidAdminToken(store, providedToken)) {
+    if (!isValidAdminToken(auth, providedToken)) {
       return sendJson(res, 401, {
         error: 'Session expired. Please sign in again before changing credentials.',
       });
@@ -60,7 +60,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       return sendJson(res, 400, { error: 'New password must be at least 8 characters.' });
     }
 
-    const check = verifyAdminCredentials(currentUsername, currentPassword, store);
+    const check = verifyAdminCredentials(currentUsername, currentPassword, auth);
     if (!check.ok) {
       return sendJson(res, 401, { error: 'Current username or password is incorrect.' });
     }
@@ -68,11 +68,10 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     const hashed = createHashedCredentials(newUsername, newPassword);
     const freshSession = createSessionRecord(newUsername);
 
-    store._auth = {
+    await writeAuthState({
       credentials: hashed,
       sessions: [freshSession],
-    };
-    await writeRemoteStore(store);
+    });
 
     return sendJson(res, 200, {
       ok: true,

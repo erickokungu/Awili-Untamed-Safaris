@@ -2,9 +2,9 @@ import type { IncomingMessage, ServerResponse } from 'http';
 import {
   createSessionRecord,
   getStorageMode,
-  readRemoteStore,
+  readAuthState,
   verifyAdminCredentials,
-  writeRemoteStore,
+  writeAuthState,
 } from '../_storage.js';
 
 async function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
@@ -33,8 +33,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     const username = String(body.username || '').trim();
     const password = String(body.password || '');
 
-    const store = await readRemoteStore();
-    const check = verifyAdminCredentials(username, password, store);
+    const auth = await readAuthState();
+    const check = verifyAdminCredentials(username, password, auth);
     if (!check.configured) {
       return sendJson(res, 503, {
         error:
@@ -48,12 +48,12 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
     const session = createSessionRecord(username);
 
+    // Only touches awili:prod:auth:v1 — can NEVER race with leads or analytics!
     if (getStorageMode() === 'cloud-redis') {
-      store._auth = {
-        sessions: [...(store._auth?.sessions || []), session].slice(-10),
-        credentials: store._auth?.credentials ?? null,
-      };
-      await writeRemoteStore(store);
+      await writeAuthState({
+        sessions: [...(auth.sessions || []), session].slice(-10),
+        credentials: auth.credentials ?? null,
+      });
     }
 
     return sendJson(res, 200, {

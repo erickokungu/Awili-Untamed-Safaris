@@ -6,7 +6,7 @@ import {
   ItineraryEmailPayload,
   sendResendEmail,
 } from '../_resend.js';
-import { getAdminEmail, isValidAdminToken, readRemoteStore } from '../_storage.js';
+import { getAdminEmail, isValidAdminToken, readAuthState, readCmsState } from '../_storage.js';
 
 async function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
   const chunks: Buffer[] = [];
@@ -30,9 +30,9 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   }
 
   try {
-    const store = await readRemoteStore();
+    const auth = await readAuthState();
     const providedToken = String(req.headers['x-admin-token'] || '');
-    if (!isValidAdminToken(store, providedToken)) {
+    if (!isValidAdminToken(auth, providedToken)) {
       return sendJson(res, 401, {
         error: 'Session expired. Please sign in again before sending documents.',
       });
@@ -40,7 +40,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
     const body = await readJsonBody(req);
     const kind = String(body.kind || '');
-    const adminEmail = getAdminEmail(store);
+    const cms = await readCmsState();
+    const adminEmail = getAdminEmail(cms);
 
     if (kind === 'invoice') {
       const payload = body.payload as InvoiceEmailPayload;
@@ -62,7 +63,6 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         });
       }
 
-      // Send a copy to the admin inbox for accounting records
       void sendResendEmail({
         to: adminEmail,
         subject: `[Copy] ${msg.subject}`,

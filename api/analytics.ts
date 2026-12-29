@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { getStorageMode, readRemoteStore, writeRemoteStore } from './_storage.js';
+import { appendAnalyticsEvent, getStorageMode } from './_storage.js';
 
 async function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
   const chunks: Buffer[] = [];
@@ -45,10 +45,9 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
             : undefined,
     };
 
+    // Atomic LPUSH + LTRIM onto awili:prod:analytics:v1 — can NEVER overwrite leads!
     if (getStorageMode() === 'cloud-redis') {
-      const store = await readRemoteStore();
-      store.analyticsEvents = [enriched, ...store.analyticsEvents].slice(0, 5000);
-      await writeRemoteStore(store);
+      await appendAnalyticsEvent(enriched);
     }
 
     return sendJson(res, 200, { ok: true, event: enriched });

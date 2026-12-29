@@ -2,12 +2,14 @@ import crypto from 'crypto';
 import { DEFAULT_ADMIN_EMAIL } from './_resend.js';
 
 /**
- * Persistent external storage & secure admin session adapter for Vercel Serverless Functions.
+ * Atomic, race-free Upstash Redis storage adapter for Vercel Serverless Functions.
  *
- * Production data (leads, bookings, analytics events, admin CMS overrides, sessions,
- * and live-updated admin credentials) lives OUTSIDE of Git and Vercel build artifacts
- * so pushing code updates to GitHub / Vercel NEVER overwrites live bookings,
- * statistics, or admin changes.
+ * Data is split into 4 independent Redis keys so concurrent traffic analytics,
+ * admin logins, CMS edits, and customer bookings can NEVER overwrite each other:
+ *  - awili:prod:leads:v1      (Redis LIST — atomic LPUSH on every booking/inquiry)
+ *  - awili:prod:analytics:v1  (Redis LIST — atomic LPUSH + LTRIM on every event)
+ *  - awili:prod:cms:v1        (JSON string — packages, heroSlides, articles, reviews, settings)
+ *  - awili:prod:auth:v1       (JSON string — admin sessions & hashed credentials)
  */
 
 export interface StoredSession {
@@ -28,6 +30,15 @@ export interface AuthState {
   credentials?: StoredCredentials | null;
 }
 
+export interface CmsState {
+  packages?: unknown[];
+  heroSlides?: unknown[];
+  articles?: unknown[];
+  reviews?: unknown[];
+  settings?: Record<string, unknown>;
+  updatedAt: string;
+}
+
 export interface RemoteStorePayload {
   version: number;
   updatedAt: string;
@@ -41,7 +52,11 @@ export interface RemoteStorePayload {
   _auth?: AuthState;
 }
 
-const STORE_KEY = 'awili:production:store:v1';
+const LEGACY_STORE_KEY = 'awili:production:store:v1';
+const LEADS_KEY = 'awili:prod:leads:v1';
+const ANALYTICS_KEY = 'awili:prod:analytics:v1';
+const CMS_KEY = 'awili:prod:cms:v1';
+const AUTH_KEY = 'awili:prod:auth:v1';
 const MAX_ANALYTICS_EVENTS = 5000;
 
 export function createEmptyStore(): RemoteStorePayload {
@@ -67,9 +82,7 @@ function safeEqual(a: string, b: string): boolean {
 
 export function createHashedCredentials(username: string, password: string): StoredCredentials {
   const passwordSalt = crypto.randomBytes(16).toString('hex');
-  const passwordHash = crypto
-    .scryptSync(password, passwordSalt, 64)
-    .toString('hex');
+  const passwordHash = crypto.scryptSync(password, passwordSalt, 64).toString('hex');
   return {
     username: username.trim(),
     passwordSalt,
@@ -83,29 +96,19 @@ function verifyHashedPassword(password: string, salt: string, expectedHash: stri
   return safeEqual(derived, expectedHash);
 }
 
-/**
- * Verifies admin username & password:
- * 1. If the admin has changed credentials live inside /awili-admin, checks store._auth.credentials.
- * 2. Otherwise checks server-side environment variables (ADMIN_USERNAME and ADMIN_PASSWORD).
- * Zero credentials ever exist in client bundles.
- */
 export function verifyAdminCredentials(
   username: string,
   password: string,
-  store?: RemoteStorePayload,
+  auth?: AuthState,
   env: Record<string, string | undefined> = process.env
 ): { ok: boolean; configured: boolean } {
-  const liveCreds = store?._auth?.credentials;
+  const liveCreds = auth?.credentials;
   if (liveCreds && liveCreds.username && liveCreds.passwordHash && liveCreds.passwordSalt) {
     const userMatch = safeEqual(
       username.trim().toLowerCase(),
       liveCreds.username.trim().toLowerCase()
     );
-    const passMatch = verifyHashedPassword(
-      password,
-      liveCreds.passwordSalt,
-      liveCreds.passwordHash
-    );
+    const passMatch = verifyHashedPassword(password, liveCreds.passwordSalt, liveCreds.passwordHash);
     return { ok: userMatch && passMatch, configured: true };
   }
 
@@ -125,23 +128,23 @@ export function createSessionRecord(username: string): StoredSession {
   return {
     token: crypto.randomBytes(32).toString('hex'),
     username: username.trim(),
-    expiresAt: Date.now() + 24 * 60 * 60 * 1000, // 24 hours
+    expiresAt: Date.now() + 24 * 60 * 60 * 1000,
   };
 }
 
-export function isValidAdminToken(store: RemoteStorePayload, token: string): boolean {
+export function isValidAdminToken(auth: AuthState | undefined, token: string): boolean {
   if (!token) return false;
-  const sessions = store._auth?.sessions || [];
+  const sessions = auth?.sessions || [];
   const now = Date.now();
   return sessions.some((s) => s.token === token && s.expiresAt > now);
 }
 
-export function getAdminEmail(store: RemoteStorePayload): string {
+export function getAdminEmail(cms?: CmsState): string {
   const fromEnv = (process.env.ADMIN_EMAIL || '').trim();
   if (fromEnv) return fromEnv.toLowerCase();
   const fromSettings =
-    store.settings && typeof store.settings.adminEmail === 'string'
-      ? store.settings.adminEmail.trim()
+    cms?.settings && typeof cms.settings.adminEmail === 'string'
+      ? cms.settings.adminEmail.trim()
       : '';
   return (fromSettings || DEFAULT_ADMIN_EMAIL).toLowerCase();
 }
@@ -158,7 +161,6 @@ function getRedisCredentials(): { url: string; token: string } | null {
     process.env.REDIS_REST_TOKEN ||
     '';
 
-  // Also auto-detect prefixed Vercel Marketplace Upstash/KV variables (e.g. AWILI_KV_REST_API_URL)
   if (!url || !token) {
     for (const [key, val] of Object.entries(process.env)) {
       if (!val) continue;
@@ -179,99 +181,219 @@ export function getStorageMode(): 'cloud-redis' | 'unconfigured' {
   return getRedisCredentials() ? 'cloud-redis' : 'unconfigured';
 }
 
+async function redisCommand<T = unknown>(command: unknown[]): Promise<T> {
+  const creds = getRedisCredentials();
+  if (!creds) {
+    throw new Error('External cloud database not configured.');
+  }
+  const res = await fetch(creds.url, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${creds.token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(command),
+  });
+  if (!res.ok) {
+    throw new Error(`Redis command ${String(command[0])} failed (${res.status})`);
+  }
+  const json = (await res.json()) as { result: T };
+  return json.result;
+}
+
+async function redisPipeline(commands: unknown[][]): Promise<{ result: unknown }[]> {
+  const creds = getRedisCredentials();
+  if (!creds) {
+    throw new Error('External cloud database not configured.');
+  }
+  const res = await fetch(`${creds.url}/pipeline`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${creds.token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(commands),
+  });
+  if (!res.ok) {
+    throw new Error(`Redis pipeline failed (${res.status})`);
+  }
+  return (await res.json()) as { result: unknown }[];
+}
+
 export async function pingRemoteStore(): Promise<boolean> {
-  const creds = getRedisCredentials();
-  if (!creds) return false;
-  const res = await fetch(creds.url, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${creds.token}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(['PING']),
-  });
-  return res.ok;
+  if (!getRedisCredentials()) return false;
+  const pong = await redisCommand<string>(['PING']);
+  return pong === 'PONG';
 }
 
-export async function readRemoteStore(): Promise<RemoteStorePayload> {
-  const creds = getRedisCredentials();
-  if (!creds) {
-    return createEmptyStore();
-  }
-
-  const res = await fetch(`${creds.url}/get/${encodeURIComponent(STORE_KEY)}`, {
-    headers: { Authorization: `Bearer ${creds.token}` },
-  });
-
-  if (!res.ok) {
-    throw new Error(`Storage read failed (${res.status})`);
-  }
-
-  const json = (await res.json()) as { result?: string | null };
-  if (!json.result) {
-    return createEmptyStore();
-  }
-
+function safeParseJson<T>(raw: unknown): T | null {
+  if (typeof raw !== 'string' || !raw) return null;
   try {
-    let parsed: unknown = JSON.parse(json.result);
-    // Recover any record previously double-stringified by /set/<key>
-    if (typeof parsed === 'string') {
-      parsed = JSON.parse(parsed);
-    }
-    const obj = (parsed && typeof parsed === 'object' ? parsed : {}) as Partial<RemoteStorePayload>;
-    return {
-      version: 1,
-      updatedAt: obj.updatedAt || new Date().toISOString(),
-      packages: obj.packages,
-      heroSlides: obj.heroSlides,
-      articles: obj.articles,
-      reviews: obj.reviews,
-      leads: Array.isArray(obj.leads) ? obj.leads : [],
-      analyticsEvents: Array.isArray(obj.analyticsEvents) ? obj.analyticsEvents : [],
-      settings: obj.settings,
-      _auth: {
-        sessions: Array.isArray(obj._auth?.sessions)
-          ? obj._auth.sessions.filter((s) => s.expiresAt > Date.now())
-          : [],
-        credentials: obj._auth?.credentials ?? null,
-      },
-    };
+    let parsed: unknown = JSON.parse(raw);
+    if (typeof parsed === 'string') parsed = JSON.parse(parsed);
+    return parsed as T;
   } catch {
-    return createEmptyStore();
+    return null;
   }
 }
 
-export async function writeRemoteStore(payload: RemoteStorePayload): Promise<void> {
-  const creds = getRedisCredentials();
-  if (!creds) {
-    throw new Error(
-      'External cloud database not configured. Connect Upstash Redis / Vercel KV in Vercel project environment variables.'
-    );
+export async function readAuthState(): Promise<AuthState> {
+  if (!getRedisCredentials()) return { sessions: [], credentials: null };
+  const [authRaw, legacyRaw] = (
+    await redisPipeline([
+      ['GET', AUTH_KEY],
+      ['GET', LEGACY_STORE_KEY],
+    ])
+  ).map((r) => r.result);
+
+  const auth = safeParseJson<AuthState>(authRaw);
+  if (auth) {
+    return {
+      sessions: Array.isArray(auth.sessions)
+        ? auth.sessions.filter((s) => s.expiresAt > Date.now())
+        : [],
+      credentials: auth.credentials ?? null,
+    };
   }
 
-  const bounded: RemoteStorePayload = {
-    ...payload,
-    updatedAt: new Date().toISOString(),
-    analyticsEvents: (payload.analyticsEvents || []).slice(0, MAX_ANALYTICS_EVENTS),
-    _auth: {
-      sessions: (payload._auth?.sessions || [])
-        .filter((s) => s.expiresAt > Date.now())
-        .slice(-10),
-      credentials: payload._auth?.credentials ?? null,
-    },
+  // Fallback migration from legacy single-key blob if present
+  const legacy = safeParseJson<RemoteStorePayload>(legacyRaw);
+  return {
+    sessions: Array.isArray(legacy?._auth?.sessions)
+      ? legacy!._auth!.sessions.filter((s) => s.expiresAt > Date.now())
+      : [],
+    credentials: legacy?._auth?.credentials ?? null,
   };
+}
 
-  // Use official Upstash REST command array format: POST / with ["SET", key, value]
-  const res = await fetch(creds.url, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${creds.token}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(['SET', STORE_KEY, JSON.stringify(bounded)]),
-  });
+export async function writeAuthState(auth: AuthState): Promise<void> {
+  if (!getRedisCredentials()) return;
+  const clean: AuthState = {
+    sessions: (auth.sessions || []).filter((s) => s.expiresAt > Date.now()).slice(-10),
+    credentials: auth.credentials ?? null,
+  };
+  await redisCommand(['SET', AUTH_KEY, JSON.stringify(clean)]);
+}
 
-  if (!res.ok) {
-    throw new Error(`Storage write failed (${res.status})`);
+export async function readCmsState(): Promise<CmsState> {
+  if (!getRedisCredentials()) return { updatedAt: new Date().toISOString() };
+  const [cmsRaw, legacyRaw] = (
+    await redisPipeline([
+      ['GET', CMS_KEY],
+      ['GET', LEGACY_STORE_KEY],
+    ])
+  ).map((r) => r.result);
+
+  const cms = safeParseJson<CmsState>(cmsRaw);
+  if (cms) return cms;
+
+  const legacy = safeParseJson<RemoteStorePayload>(legacyRaw);
+  if (legacy) {
+    return {
+      packages: legacy.packages,
+      heroSlides: legacy.heroSlides,
+      articles: legacy.articles,
+      reviews: legacy.reviews,
+      settings: legacy.settings,
+      updatedAt: legacy.updatedAt || new Date().toISOString(),
+    };
   }
+  return { updatedAt: new Date().toISOString() };
+}
+
+export async function writeCmsState(cms: CmsState): Promise<void> {
+  if (!getRedisCredentials()) return;
+  const clean: CmsState = {
+    ...cms,
+    updatedAt: new Date().toISOString(),
+  };
+  await redisCommand(['SET', CMS_KEY, JSON.stringify(clean)]);
+}
+
+/**
+ * Atomic LPUSH onto awili:prod:leads:v1 — can NEVER be overwritten by analytics, logins, or CMS edits!
+ */
+export async function appendLead(lead: Record<string, unknown>): Promise<void> {
+  if (!getRedisCredentials()) return;
+  await redisCommand(['LPUSH', LEADS_KEY, JSON.stringify(lead)]);
+}
+
+export async function replaceLeads(leads: Record<string, unknown>[]): Promise<void> {
+  if (!getRedisCredentials()) return;
+  const cmds: unknown[][] = [['DEL', LEADS_KEY]];
+  if (leads.length > 0) {
+    // RPUSH preserves newest-first order of leads array
+    cmds.push(['RPUSH', LEADS_KEY, ...leads.map((l) => JSON.stringify(l))]);
+  }
+  await redisPipeline(cmds);
+}
+
+/**
+ * Atomic LPUSH + LTRIM onto awili:prod:analytics:v1 — completely isolated from leads!
+ */
+export async function appendAnalyticsEvent(event: Record<string, unknown>): Promise<void> {
+  if (!getRedisCredentials()) return;
+  await redisPipeline([
+    ['LPUSH', ANALYTICS_KEY, JSON.stringify(event)],
+    ['LTRIM', ANALYTICS_KEY, 0, MAX_ANALYTICS_EVENTS - 1],
+  ]);
+}
+
+export async function clearAnalyticsEvents(): Promise<void> {
+  if (!getRedisCredentials()) return;
+  await redisCommand(['DEL', ANALYTICS_KEY]);
+}
+
+export async function readRemoteStore(includePrivate = true): Promise<RemoteStorePayload> {
+  if (!getRedisCredentials()) return createEmptyStore();
+
+  const commands: unknown[][] = [
+    ['GET', CMS_KEY],
+    ['GET', AUTH_KEY],
+    ['GET', LEGACY_STORE_KEY],
+  ];
+  if (includePrivate) {
+    commands.push(['LRANGE', LEADS_KEY, 0, 999]);
+    commands.push(['LRANGE', ANALYTICS_KEY, 0, MAX_ANALYTICS_EVENTS - 1]);
+  }
+
+  const results = await redisPipeline(commands);
+  const cms = safeParseJson<CmsState>(results[0]?.result);
+  const auth = safeParseJson<AuthState>(results[1]?.result);
+  const legacy = safeParseJson<RemoteStorePayload>(results[2]?.result);
+
+  const rawLeads = includePrivate && Array.isArray(results[3]?.result) ? results[3].result : [];
+  const rawAnalytics =
+    includePrivate && Array.isArray(results[4]?.result) ? results[4].result : [];
+
+  const leads =
+    rawLeads.length > 0
+      ? rawLeads
+          .map((item) => safeParseJson<Record<string, unknown>>(item))
+          .filter((x): x is Record<string, unknown> => Boolean(x))
+      : includePrivate && Array.isArray(legacy?.leads)
+        ? legacy!.leads
+        : [];
+
+  const analyticsEvents =
+    rawAnalytics.length > 0
+      ? rawAnalytics
+          .map((item) => safeParseJson<Record<string, unknown>>(item))
+          .filter((x): x is Record<string, unknown> => Boolean(x))
+      : includePrivate && Array.isArray(legacy?.analyticsEvents)
+        ? legacy!.analyticsEvents
+        : [];
+
+  return {
+    version: 2,
+    updatedAt: cms?.updatedAt || legacy?.updatedAt || new Date().toISOString(),
+    packages: cms?.packages ?? legacy?.packages,
+    heroSlides: cms?.heroSlides ?? legacy?.heroSlides,
+    articles: cms?.articles ?? legacy?.articles,
+    reviews: cms?.reviews ?? legacy?.reviews,
+    settings: cms?.settings ?? legacy?.settings,
+    leads,
+    analyticsEvents,
+    _auth: auth ?? legacy?._auth ?? { sessions: [], credentials: null },
+  };
 }

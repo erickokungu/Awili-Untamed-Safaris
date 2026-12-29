@@ -290,7 +290,10 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const persistAdminMutation = useCallback(
-    (updater: (prev: PersistedSiteData) => PersistedSiteData) => {
+    (
+      updater: (prev: PersistedSiteData) => PersistedSiteData,
+      scope: 'cms' | 'leads' | 'analytics-clear' | 'all' = 'cms'
+    ) => {
       setData((prev) => {
         const next = updater(prev);
         let token = '';
@@ -300,7 +303,23 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
           token = '';
         }
 
-        // Fire-and-forget sync to /api/store so external DB / local file stays authoritative
+        // Only send the exact scoped fields so CMS/analytics edits NEVER touch leads!
+        const payload =
+          scope === 'leads'
+            ? { scope: 'leads', leads: next.leads }
+            : scope === 'analytics-clear'
+              ? { scope: 'analytics-clear' }
+              : scope === 'all'
+                ? { scope: 'all', ...next }
+                : {
+                    scope: 'cms',
+                    packages: next.packages,
+                    heroSlides: next.heroSlides,
+                    articles: next.articles,
+                    reviews: next.reviews,
+                    settings: next.settings,
+                  };
+
         setIsSyncing(true);
         void fetch('/api/store', {
           method: 'PUT',
@@ -308,7 +327,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
             'Content-Type': 'application/json',
             'x-admin-token': token,
           },
-          body: JSON.stringify(next),
+          body: JSON.stringify(payload),
         })
           .then((res) => {
             if (res.ok) setLastSyncedAt(new Date().toISOString());
@@ -505,31 +524,43 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
   };
 
   const updateLeadStatus = (id: string, status: LeadStatus) => {
-    persistAdminMutation((prev) => ({
-      ...prev,
-      leads: prev.leads.map((l) => (l.id === id ? { ...l, status } : l)),
-    }));
+    persistAdminMutation(
+      (prev) => ({
+        ...prev,
+        leads: prev.leads.map((l) => (l.id === id ? { ...l, status } : l)),
+      }),
+      'leads'
+    );
   };
 
   const updateLeadAdminNotes = (id: string, adminNotes: string) => {
-    persistAdminMutation((prev) => ({
-      ...prev,
-      leads: prev.leads.map((l) => (l.id === id ? { ...l, adminNotes } : l)),
-    }));
+    persistAdminMutation(
+      (prev) => ({
+        ...prev,
+        leads: prev.leads.map((l) => (l.id === id ? { ...l, adminNotes } : l)),
+      }),
+      'leads'
+    );
   };
 
   const updateLead = (id: string, patch: Partial<SafariLead>) => {
-    persistAdminMutation((prev) => ({
-      ...prev,
-      leads: prev.leads.map((l) => (l.id === id ? { ...l, ...patch } : l)),
-    }));
+    persistAdminMutation(
+      (prev) => ({
+        ...prev,
+        leads: prev.leads.map((l) => (l.id === id ? { ...l, ...patch } : l)),
+      }),
+      'leads'
+    );
   };
 
   const deleteLead = (id: string) => {
-    persistAdminMutation((prev) => ({
-      ...prev,
-      leads: prev.leads.filter((l) => l.id !== id),
-    }));
+    persistAdminMutation(
+      (prev) => ({
+        ...prev,
+        leads: prev.leads.filter((l) => l.id !== id),
+      }),
+      'leads'
+    );
   };
 
   const trackEvent = useCallback((input: TrackEventInput) => {
@@ -552,10 +583,13 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const clearAnalytics = () => {
-    persistAdminMutation((prev) => ({
-      ...prev,
-      analyticsEvents: [],
-    }));
+    persistAdminMutation(
+      (prev) => ({
+        ...prev,
+        analyticsEvents: [],
+      }),
+      'analytics-clear'
+    );
   };
 
   const updateSettings = (partial: Partial<SiteSettings>) => {
@@ -573,18 +607,21 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
       if (!parsed || typeof parsed !== 'object') {
         return { ok: false, error: 'Invalid JSON backup structure.' };
       }
-      persistAdminMutation((prev) => ({
-        version: 2,
-        packages: Array.isArray(parsed.packages) ? parsed.packages : prev.packages,
-        heroSlides: Array.isArray(parsed.heroSlides) ? parsed.heroSlides : prev.heroSlides,
-        articles: Array.isArray(parsed.articles) ? parsed.articles : prev.articles,
-        reviews: Array.isArray(parsed.reviews) ? parsed.reviews : prev.reviews,
-        leads: Array.isArray(parsed.leads) ? parsed.leads : prev.leads,
-        analyticsEvents: Array.isArray(parsed.analyticsEvents)
-          ? parsed.analyticsEvents
-          : prev.analyticsEvents,
-        settings: { ...prev.settings, ...(parsed.settings ?? {}) },
-      }));
+      persistAdminMutation(
+        (prev) => ({
+          version: 2,
+          packages: Array.isArray(parsed.packages) ? parsed.packages : prev.packages,
+          heroSlides: Array.isArray(parsed.heroSlides) ? parsed.heroSlides : prev.heroSlides,
+          articles: Array.isArray(parsed.articles) ? parsed.articles : prev.articles,
+          reviews: Array.isArray(parsed.reviews) ? parsed.reviews : prev.reviews,
+          leads: Array.isArray(parsed.leads) ? parsed.leads : prev.leads,
+          analyticsEvents: Array.isArray(parsed.analyticsEvents)
+            ? parsed.analyticsEvents
+            : prev.analyticsEvents,
+          settings: { ...prev.settings, ...(parsed.settings ?? {}) },
+        }),
+        'all'
+      );
       return { ok: true };
     } catch (err) {
       return {
@@ -595,7 +632,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
   };
 
   const resetToDefaults = () => {
-    persistAdminMutation(() => getFactoryDefaults());
+    persistAdminMutation(() => getFactoryDefaults(), 'cms');
   };
 
   return (
